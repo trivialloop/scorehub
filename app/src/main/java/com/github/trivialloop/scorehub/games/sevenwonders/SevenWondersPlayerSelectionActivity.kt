@@ -199,7 +199,7 @@ class SevenWondersPlayerSelectionActivity : AppCompatActivity() {
                 Toast.makeText(this@SevenWondersPlayerSelectionActivity, R.string.player_name_already_exists, Toast.LENGTH_SHORT).show()
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
-                selectedPlayers.add(Player(id = playerId, name = name, color = color))
+                if (selectedPlayers.size < MAX_PLAYERS) selectedPlayers.add(Player(id = playerId, name = name, color = color))
                 Toast.makeText(this@SevenWondersPlayerSelectionActivity, getString(R.string.player_added, name), Toast.LENGTH_SHORT).show()
             }
         }

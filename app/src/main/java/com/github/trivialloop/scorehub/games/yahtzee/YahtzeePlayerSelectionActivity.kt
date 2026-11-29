@@ -243,7 +243,7 @@ class YahtzeePlayerSelectionActivity : AppCompatActivity() {
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
                 val newPlayer = Player(id = playerId, name = name, color = color)
-                selectedPlayers.add(newPlayer)
+                if (selectedPlayers.size < MAX_PLAYERS) selectedPlayers.add(newPlayer)
                 Toast.makeText(
                     this@YahtzeePlayerSelectionActivity,
                     getString(R.string.player_added, name),

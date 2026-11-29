@@ -212,7 +212,7 @@ class EscobaPlayerSelectionActivity : AppCompatActivity() {
                 Toast.makeText(this@EscobaPlayerSelectionActivity, R.string.player_name_already_exists, Toast.LENGTH_SHORT).show()
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
-                selectedPlayers.add(Player(id = playerId, name = name, color = color))
+                if (selectedPlayers.size < REQUIRED_PLAYERS) selectedPlayers.add(Player(id = playerId, name = name, color = color))
                 Toast.makeText(this@EscobaPlayerSelectionActivity, getString(R.string.player_added, name), Toast.LENGTH_SHORT).show()
             }
         }
