@@ -213,7 +213,7 @@ class Flip7PlayerSelectionActivity : AppCompatActivity() {
                 Toast.makeText(this@Flip7PlayerSelectionActivity, R.string.player_name_already_exists, Toast.LENGTH_SHORT).show()
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
-                if (selectedPlayers.size < MAX_PLAYERS) selectedPlayers.add(Player(id = playerId, name = name, color = color))
+                if (selectedPlayers.size < MAX_PLAYERS) database.playerDao().getPlayerById(playerId)?.let { selectedPlayers.add(it) }
                 Toast.makeText(this@Flip7PlayerSelectionActivity, getString(R.string.player_added, name), Toast.LENGTH_SHORT).show()
             }
         }
