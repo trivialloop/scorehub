@@ -144,6 +144,10 @@ class HarmoniesPlayerSelectionActivity : AppCompatActivity() {
                 val isFirstLoad = allPlayers.isEmpty()
                 allPlayers.clear()
                 allPlayers.addAll(players)
+                // Re-bind selection to fresh DB instances (Player equality includes uuid/createdAt/name)
+                val selectedIds = selectedPlayers.map { it.id }.toSet()
+                selectedPlayers.clear()
+                selectedPlayers.addAll(players.filter { it.id in selectedIds })
                 if (isFirstLoad) loadLastPlayerOrder()
                 adapter.notifyDataSetChanged()
             }

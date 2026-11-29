@@ -154,7 +154,7 @@ object GameRegistry {
             iconResId      = R.drawable.ic_flip7_game,
             activityClass  = Flip7PlayerSelectionActivity::class.java,
             minPlayers     = 3,
-            maxPlayers     = 10,
+            maxPlayers     = 18,
             teamMode       = false,
             equipment      = setOf(Equipment.BOARD)
         ),

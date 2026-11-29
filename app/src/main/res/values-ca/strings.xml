@@ -213,7 +213,7 @@
     <string name="flip7_game">Flip 7</string>
     <string name="flip7_score_preview">Puntuació: %1$d (%2$d/%3$d targetes%4$s)</string>
     <string name="flip7_minimum_players">Cal un mínim de 3 jugadors</string>
-    <string name="flip7_maximum_players">Màxim de 10 jugadors permesos</string>
+    <string name="flip7_maximum_players">Màxim de 18 jugadors permesos</string>
     <string name="flip7_game_over_confirm">Un jugador ha arribat a 200 punts. Voleu finalitzar la partida?</string>
     <string name="flip7_quit_game_message">Esteu segur que voleu sortir? La partida no es desarà.</string>
     <string name="freegame_game">Joc lliure</string>
