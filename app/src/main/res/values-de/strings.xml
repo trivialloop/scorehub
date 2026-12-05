@@ -127,7 +127,7 @@
     <string name="tarot_game_over_confirm">Ein Spieler hat 1.000 Punkte erreicht. Spiel beenden?</string>
     <string name="escoba_maximum_players">Genau 2 Spieler benötigt</string>
     <string name="farkle_maximum_players">Maximal 8 Spieler erlaubt</string>
-    <string name="flip7_maximum_players">Maximal 10 Spieler erlaubt</string>
+    <string name="flip7_maximum_players">Maximal 18 Spieler erlaubt</string>
     <string name="qwixx_maximum_players">Maximal 5 Spieler erlaubt</string>
     <string name="skyjo_maximum_players">Maximal 8 Spieler erlaubt</string>
     <string name="tarot_maximum_players">Maximal 5 Spieler erlaubt</string>

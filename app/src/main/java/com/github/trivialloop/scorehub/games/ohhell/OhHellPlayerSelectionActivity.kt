@@ -144,6 +144,10 @@ class OhHellPlayerSelectionActivity : AppCompatActivity() {
                 val isFirstLoad = allPlayers.isEmpty()
                 allPlayers.clear()
                 allPlayers.addAll(players)
+                // Re-bind selection to fresh DB instances (Player equality includes uuid/createdAt/name)
+                val selectedIds = selectedPlayers.map { it.id }.toSet()
+                selectedPlayers.clear()
+                selectedPlayers.addAll(players.filter { it.id in selectedIds })
                 if (isFirstLoad) loadLastPlayerOrder()
                 adapter.notifyDataSetChanged()
             }
@@ -210,7 +214,7 @@ class OhHellPlayerSelectionActivity : AppCompatActivity() {
                     R.string.player_name_already_exists, Toast.LENGTH_SHORT).show()
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
-                selectedPlayers.add(Player(id = playerId, name = name, color = color))
+                if (selectedPlayers.size < MAX_PLAYERS) database.playerDao().getPlayerById(playerId)?.let { selectedPlayers.add(it) }
                 Toast.makeText(this@OhHellPlayerSelectionActivity,
                     getString(R.string.player_added, name), Toast.LENGTH_SHORT).show()
             }

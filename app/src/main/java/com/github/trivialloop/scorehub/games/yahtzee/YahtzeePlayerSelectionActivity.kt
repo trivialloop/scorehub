@@ -162,6 +162,10 @@ class YahtzeePlayerSelectionActivity : AppCompatActivity() {
                 val isFirstLoad = allPlayers.isEmpty()
                 allPlayers.clear()
                 allPlayers.addAll(players)
+                // Re-bind selection to fresh DB instances (Player equality includes uuid/createdAt/name)
+                val selectedIds = selectedPlayers.map { it.id }.toSet()
+                selectedPlayers.clear()
+                selectedPlayers.addAll(players.filter { it.id in selectedIds })
 
                 if (isFirstLoad) {
                     loadLastPlayerOrder()
@@ -238,8 +242,7 @@ class YahtzeePlayerSelectionActivity : AppCompatActivity() {
                 ).show()
             } else {
                 val playerId = database.playerDao().insertPlayer(Player(name = name, color = color))
-                val newPlayer = Player(id = playerId, name = name, color = color)
-                selectedPlayers.add(newPlayer)
+                if (selectedPlayers.size < MAX_PLAYERS) database.playerDao().getPlayerById(playerId)?.let { selectedPlayers.add(it) }
                 Toast.makeText(
                     this@YahtzeePlayerSelectionActivity,
                     getString(R.string.player_added, name),

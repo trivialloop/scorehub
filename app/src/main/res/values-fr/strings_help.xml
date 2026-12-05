@@ -106,7 +106,7 @@
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!--  HELP — Flip 7                                                  -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <string name="help_flip7_players">3 à 10 joueurs.</string>
+    <string name="help_flip7_players">3 à 18 joueurs.</string>
     <string name="help_flip7_objective">Accumulez le plus de points en sélectionnant des valeurs de cartes (0–12) à chaque tour, jusqu\'à 7 cartes. Utilisez les cartes bonus pour multiplier ou ajouter à votre score.</string>
     <string name="help_flip7_scoring">Additionnez les valeurs des cartes choisies. Appliquez ensuite ×2 si sélectionné. Ajoutez ensuite 15 points bonus si vous avez sélectionné exactement 7 cartes (Flip 7 !). Enfin, ajoutez les bonus +. Choisir 0 vous donne 0 point pour ce tour. Le premier joueur tourne à chaque manche.</string>
     <string name="help_flip7_end">La partie se termine après une manche où au moins un joueur atteint ou dépasse 200 points. Le joueur avec le total le plus élevé gagne.</string>
