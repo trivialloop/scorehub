@@ -24,6 +24,10 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".PlayerSelectionActivity"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".GameStatsActivity" />
 
         <activity
@@ -45,9 +49,6 @@
             android:name=".AboutActivity"
             android:parentActivityName=".MainActivity" />
 
-        <activity
-            android:name=".games.akropolis.AkropolisPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".BackupImportActivity"
@@ -56,71 +57,45 @@
 
         <activity
             android:name=".games.akropolis.AkropolisGameActivity"
-            android:parentActivityName=".games.akropolis.AkropolisPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.belote.BelotePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
-            android:name=".games.belote.BeloteTeamAssignmentActivity"
-            android:parentActivityName=".games.belote.BelotePlayerSelectionActivity" />
+            android:name=".games.belote.BeloteTeamAssignmentActivity" />
 
         <activity
             android:name=".games.belote.BeloteGameActivity"
-            android:parentActivityName=".games.belote.BelotePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.cactus.CactusPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.cactus.CactusGameActivity"
-            android:parentActivityName=".games.cactus.CactusPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.cribbage.CribbagePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.cribbage.CribbageGameActivity"
-            android:parentActivityName=".games.cribbage.CribbagePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.escoba.EscobaPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.escoba.EscobaGameActivity"
-            android:parentActivityName=".games.escoba.EscobaPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.farkle.FarklePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.farkle.FarkleGameActivity"
-            android:parentActivityName=".games.farkle.FarklePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.flip7.Flip7PlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.flip7.Flip7GameActivity"
-            android:parentActivityName=".games.flip7.Flip7PlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
@@ -133,123 +108,75 @@
             android:parentActivityName=".games.freegame.FreeGamePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.hanginggardens.HangingGardensPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.hanginggardens.HangingGardensGameActivity"
-            android:parentActivityName=".games.hanginggardens.HangingGardensPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.harmonies.HarmoniesPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.harmonies.HarmoniesGameActivity"
-            android:parentActivityName=".games.harmonies.HarmoniesPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.ligretto.LigrettoPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.ligretto.LigrettoGameActivity"
-            android:parentActivityName=".games.ligretto.LigrettoPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
             
-        <activity
-            android:name=".games.ohhell.OhHellPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.ohhell.OhHellGameActivity"
-            android:parentActivityName=".games.ohhell.OhHellPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.qwixx.QwixxPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.qwixx.QwixxGameActivity"
-            android:parentActivityName=".games.qwixx.QwixxPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.scrabble.ScrabblePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity 
             android:name=".games.scrabble.ScrabbleGameActivity"
-            android:parentActivityName=".games.scrabble.ScrabblePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
             
-        <activity
-            android:name=".games.sevenwonders.SevenWondersPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
             
         <activity
             android:name=".games.sevenwonders.SevenWondersGameActivity"
-            android:parentActivityName=".games.sevenwonders.SevenWondersPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.skyjo.SkyjoPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.skyjo.SkyjoGameActivity"
-            android:parentActivityName=".games.skyjo.SkyjoPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.tarot.TarotPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.tarot.TarotGameActivity"
-            android:parentActivityName=".games.tarot.TarotPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.tickettoride.TicketToRidePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.tickettoride.TicketToRideGameActivity"
-            android:parentActivityName=".games.tickettoride.TicketToRidePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
             
-        <activity
-            android:name=".games.wingspan.WingspanPlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.wingspan.WingspanGameActivity"
-            android:parentActivityName=".games.wingspan.WingspanPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
 
-        <activity
-            android:name=".games.yahtzee.YahtzeePlayerSelectionActivity"
-            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".games.yahtzee.YahtzeeGameActivity"
-            android:parentActivityName=".games.yahtzee.YahtzeePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
     </application>

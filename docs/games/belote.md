@@ -23,7 +23,7 @@
 - Team totals are computed via `BeloteScoring.computeRoundScores(rounds)`, which threads the
   litige carry through the round list — always recompute from round 1, never store the carry
   standalone.
-- **Player selection**: `BelotePlayerSelectionActivity` requires exactly 4 players, then opens
+- **Player selection**: The shared `PlayerSelectionActivity` (min = max = 4 in `GameRegistry`) requires exactly 4 players, then opens `BeloteTeamAssignmentActivity` (`gameActivityClass`), which shows
   a team-assignment dialog (`BeloteTeamAssignmentDialog`) where the user checks which 2 players
   form "Team 2" (the remaining 2 form "Team 1"). Both must have exactly 2 members.
 - **Statistics quirk**: `GameResult` is still stored per player (schema-wide constraint), so

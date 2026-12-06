@@ -172,7 +172,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
         adapter = GameListAdapter(filteredGames) { game ->
-            startActivity(Intent(this, game.definition.activityClass))
+            startActivity(game.definition.createPlayerSelectionIntent(this))
         }
         binding.recyclerViewGames.layoutManager = LinearLayoutManager(this)
         binding.recyclerViewGames.adapter = adapter

@@ -7,7 +7,7 @@
   Two players are "the same" when their identity sets intersect.
 - Import, empty database: imported directly (overwrite), uuids kept.
 - Import, non-empty database: the user chooses **Overwrite** (confirmation, then everything replaced,
-  `last_player_order` prefs reset) or **Merge**.
+  `last_player_order` reset in every `<gameType>_prefs` file, derived from `GameRegistry`) or **Merge**.
 - Merge (`BackupImportActivity`, logic in `BackupMergePlanner`):
   1. 1 source <-> 1 local sharing an identity: linked automatically (shown as "same UUID" or "linked").
   2. Other sources (no match, or 1->many / many->1): the user links to a local player or creates a new one

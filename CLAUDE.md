@@ -26,6 +26,7 @@ This file covers rules that apply to the **whole project**. Specific topics live
 app/src/main/java/com/github/trivialloop/scorehub/
 ├── MainActivity.kt                  # Home screen, game selection
 ├── GeneralStatsActivity.kt          # Cross-game general statistics
+├── PlayerSelectionActivity.kt       # Shared player selection (all games but Free Game)
 ├── GameStatsActivity.kt             # Shared per-game statistics (all games but Free Game)
 ├── GameTop20Activity.kt             # Shared per-game Top 20 (all games but Free Game)
 ├── SettingsActivity.kt              # Language, theme, score sheets limit, backup
@@ -188,7 +189,7 @@ This applies to **every screen with a toolbar/appBarLayout**, including one-off 
 
 ## Player selection — uniform behaviour
 
-All `PlayerSelectionActivity` classes must follow this behaviour (same as Cribbage):
+The shared `PlayerSelectionActivity` (every game except Free Game, which keeps `FreeGamePlayerSelectionActivity`) implements this behaviour; min/max come from `GameRegistry`:
 
 - **Maximum exceeded**: if the user tries to check a player when the maximum is already reached, uncheck it immediately and show a Toast with the max-players message.
 - **Minimum not met**: if the user taps "Start game" with fewer than the minimum, show a Toast with the min-players message; do not start the game.
@@ -432,10 +433,10 @@ The main screen reads its game list from a **central registry** — no change to
 `MainActivity` or `activity_main.xml` is needed when adding a game.
 
 ### Steps
-1. **Register the game** in `GameRegistry.kt` — add one `GameDefinition` entry to `ALL_GAMES`.
+1. **Register the game** in `GameRegistry.kt` — add one `GameDefinition` entry to `ALL_GAMES`. `gameActivityClass` is the activity launched with the chosen players (the game screen; Belote uses its team-assignment step). Prefs name is derived automatically as `<gameType>_prefs`, and `BackupPrefs` reads it from the registry.
 2. **Create the game package** `games/<gamename>/` with:
    - `<Game>ScoreManager.kt` — data model and business rules
-   - `<Game>PlayerSelectionActivity.kt` — reuse `ActivityPlayerSelectionBinding`; enforce min/max player rules with Toast messages
+   - No player-selection activity needed: the shared `PlayerSelectionActivity` is driven by `GameRegistry` (title, `minPlayers`/`maxPlayers`, `gameActivityClass`, and the `<gameType>_prefs` file that stores `last_player_order`)
    - `<Game>GameActivity.kt` — grid built in code; use shared color names; open keyboard immediately on dialogs
    - No Stats / Top 20 activity needed: the shared `GameStatsActivity` and `GameTop20Activity` are driven by `GameRegistry` (`lowerIsBetter` flips best/worst and the Top 20 order).
 3. **Add the layout** `activity_<game>_game.xml` (stats / Top 20 layouts are shared).
@@ -443,7 +444,7 @@ The main screen reads its game list from a **central registry** — no change to
    - If the game has **no rounds** (one-shot scoring like Wingspan/Akropolis): use a single scrollable or horizontal container as appropriate.
 4. **Declare the activities** (player selection and game) in `AndroidManifest.xml`.
 5. **Add menus**:
-   - `menu_<game>_player_selection.xml` — game statistics, top 20 and score sheets (`action_score_sheets`), all with `app:showAsAction="never"` (3-dot menu), plus the help item (`always`). In `onOptionsItemSelected`, call `GameStatsActivity.start(this, GAME_TYPE)`, `GameTop20Activity.start(this, GAME_TYPE)` and `ScoreSheetsActivity.start(this, GAME_TYPE)`.
+   - The player-selection menu is shared (`menu_player_selection.xml`: stats, top 20, score sheets with `showAsAction="never"`, help `always`) — nothing to add.
    - `menu_<game>_game.xml` — contains only the help item.
 6. **Add strings** in `values/strings.xml` and `values-fr/strings.xml`.
 7. **Add a drawable icon** referenced by `GameDefinition.iconResId`.
