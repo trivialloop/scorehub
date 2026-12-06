@@ -18,6 +18,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.github.trivialloop.scorehub.GameStatsActivity
+import com.github.trivialloop.scorehub.GameTop20Activity
 import com.github.trivialloop.scorehub.R
 import com.github.trivialloop.scorehub.ScoreSheetsActivity
 import com.github.trivialloop.scorehub.data.AppDatabase
@@ -285,8 +287,8 @@ class AkropolisPlayerSelectionActivity : AppCompatActivity() {
         return when (item.itemId) {
             android.R.id.home -> { finish(); true }
             R.id.action_score_sheets         -> { ScoreSheetsActivity.start(this, GAME_TYPE); true }
-            R.id.action_akropolis_game_stats -> { startActivity(Intent(this, AkropolisStatsActivity::class.java)); true }
-            R.id.action_akropolis_top20      -> { startActivity(Intent(this, AkropolisTop20Activity::class.java)); true }
+            R.id.action_akropolis_game_stats -> { GameStatsActivity.start(this, GAME_TYPE); true }
+            R.id.action_akropolis_top20      -> { GameTop20Activity.start(this, GAME_TYPE); true }
             R.id.action_help                 -> { HelpDialogs.showGameHelp(this, GAME_TYPE); true }
             else -> super.onOptionsItemSelected(item)
         }

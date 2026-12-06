@@ -5,4 +5,4 @@
 - **Finisher penalty**: if the round finisher is not strictly the lowest scorer alone, their raw score is **doubled**.
 - **Coloring**: finisher cell uses background color (green/red), other players use text color.
 - Uses the fixed header / scrollable content pattern — **reference implementation** for all other round-based games.
-- **Statistics exception**: `getBestScoreByPlayer` is inverted in `SkyjoStatsActivity` (MIN instead of MAX) because lower is better.
+- **Lower is better**: `lowerIsBetter = true` in `GameRegistry`, so the shared `GameStatsActivity` uses MIN as best score and `GameTop20Activity` orders ascending.

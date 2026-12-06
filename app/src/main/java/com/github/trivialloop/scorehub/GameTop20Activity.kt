@@ -1,10 +1,13 @@
-package com.github.trivialloop.scorehub.games.cactus
+package com.github.trivialloop.scorehub
 
 import android.content.Context
+import android.content.Intent
+import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -12,22 +15,36 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.github.trivialloop.scorehub.R
 import com.github.trivialloop.scorehub.data.AppDatabase
 import com.github.trivialloop.scorehub.data.GameResult
-import com.github.trivialloop.scorehub.databinding.ActivityCactusTop20Binding
+import com.github.trivialloop.scorehub.databinding.ActivityGameTop20Binding
 import com.github.trivialloop.scorehub.utils.LocaleHelper
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 
-class CactusTop20Activity : AppCompatActivity() {
+/**
+ * Generic Top 20 screen shared by every game (except Free Game).
+ *
+ * Order is ascending when [GameRegistry.GameDefinition.lowerIsBetter] is true
+ * (e.g. Skyjo), descending otherwise.
+ */
+class GameTop20Activity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityCactusTop20Binding
+    private lateinit var binding: ActivityGameTop20Binding
     private lateinit var database: AppDatabase
+    private lateinit var gameType: String
+    private var lowerIsBetter = false
 
     companion object {
-        const val GAME_TYPE = "cactus"
+        const val EXTRA_GAME_TYPE = "GAME_TYPE"
+
+        fun start(context: Context, gameType: String) {
+            context.startActivity(
+                Intent(context, GameTop20Activity::class.java).putExtra(EXTRA_GAME_TYPE, gameType)
+            )
+        }
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -37,29 +54,25 @@ class CactusTop20Activity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityCactusTop20Binding.inflate(layoutInflater)
+
+        val type = intent.getStringExtra(EXTRA_GAME_TYPE)
+        val definition = type?.let { GameRegistry.findByType(it) }
+        if (definition == null) {
+            finish()
+            return
+        }
+        gameType = definition.gameType
+        lowerIsBetter = definition.lowerIsBetter
+
+        binding = ActivityGameTop20Binding.inflate(layoutInflater)
         setContentView(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
-            binding.appBarLayout.setPadding(
-                0,
-                systemBars.top,
-                0,
-                0
-            )
-
-            binding.root.setPadding(
-                systemBars.left,
-                0,
-                systemBars.right,
-                systemBars.bottom
-            )
-
+            binding.appBarLayout.setPadding(0, systemBars.top, 0, 0)
+            binding.root.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
             insets
         }
 
@@ -74,12 +87,15 @@ class CactusTop20Activity : AppCompatActivity() {
 
     private fun loadTop20() {
         lifecycleScope.launch {
-            // In Cactus, highest score = best — getTop20ByGameType already orders DESC
-            val entries = database.gameResultDao().getTop20ByGameType(GAME_TYPE).map { result ->
+            val dao = database.gameResultDao()
+            val results = if (lowerIsBetter) dao.getTop20ByGameTypeAsc(gameType)
+            else dao.getTop20ByGameType(gameType)
+
+            val entries = results.map { result ->
                 val player = database.playerDao().getPlayerById(result.playerId)
-                CactusTop20Entry(result, player?.color ?: android.graphics.Color.GRAY)
+                GameTop20Entry(result, player?.color ?: Color.GRAY)
             }
-            binding.recyclerView.adapter = CactusTop20Adapter(entries)
+            binding.recyclerView.adapter = GameTop20Adapter(entries)
         }
     }
 
@@ -91,17 +107,17 @@ class CactusTop20Activity : AppCompatActivity() {
     }
 }
 
-data class CactusTop20Entry(val result: GameResult, val color: Int)
+data class GameTop20Entry(val result: GameResult, val color: Int)
 
-class CactusTop20Adapter(private val entries: List<CactusTop20Entry>) :
-    RecyclerView.Adapter<CactusTop20Adapter.ViewHolder>() {
+class GameTop20Adapter(private val entries: List<GameTop20Entry>) :
+    RecyclerView.Adapter<GameTop20Adapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val textPosition: android.widget.TextView = view.findViewById(R.id.textPosition)
+        val textPosition: TextView = view.findViewById(R.id.textPosition)
         val colorIndicator: View = view.findViewById(R.id.colorIndicator)
-        val textPlayerName: android.widget.TextView = view.findViewById(R.id.textPlayerName)
-        val textDate: android.widget.TextView = view.findViewById(R.id.textDate)
-        val textScore: android.widget.TextView = view.findViewById(R.id.textScore)
+        val textPlayerName: TextView = view.findViewById(R.id.textPlayerName)
+        val textDate: TextView = view.findViewById(R.id.textDate)
+        val textScore: TextView = view.findViewById(R.id.textScore)
     }
 
     override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): ViewHolder {

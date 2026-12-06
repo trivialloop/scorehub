@@ -136,7 +136,6 @@
     <string name="freegame_round_label">#</string>
     <string name="qwixx_penalty_symbol">✗</string>
     <string name="escoba_score_hint">0–20</string>
-    <string name="skyjo_best_score_short">Bester: %1$d</string>
     <string name="best_score_short">Bester: %1$d</string>
     <string name="best_score">Bester Score</string>
     <string name="best_score_label">Bester Score</string>
@@ -248,7 +247,6 @@
     <string name="skyjo_score_hint">Bsp.: -2 oder 7</string>
     <string name="tarot_game">Tarot/Tarock</string>
     <string name="tarot_round_title">Runde %1$d</string>
-    <string name="skyjo_worst_score_short">Schlechtester: %1$d</string>
     <string name="tarot_next">Weiter →</string>
     <string name="tarot_back">← Zurück</string>
     <string name="tarot_delete_round">Runde löschen</string>

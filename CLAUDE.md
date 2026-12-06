@@ -26,6 +26,8 @@ This file covers rules that apply to the **whole project**. Specific topics live
 app/src/main/java/com/github/trivialloop/scorehub/
 ├── MainActivity.kt                  # Home screen, game selection
 ├── GeneralStatsActivity.kt          # Cross-game general statistics
+├── GameStatsActivity.kt             # Shared per-game statistics (all games but Free Game)
+├── GameTop20Activity.kt             # Shared per-game Top 20 (all games but Free Game)
 ├── SettingsActivity.kt              # Language, theme, score sheets limit, backup
 ├── ScoreSheetsActivity.kt           # List of saved score sheets (filters: game / player)
 ├── ScoreSheetViewerActivity.kt      # Browse, zoom and delete score sheets
@@ -435,14 +437,13 @@ The main screen reads its game list from a **central registry** — no change to
    - `<Game>ScoreManager.kt` — data model and business rules
    - `<Game>PlayerSelectionActivity.kt` — reuse `ActivityPlayerSelectionBinding`; enforce min/max player rules with Toast messages
    - `<Game>GameActivity.kt` — grid built in code; use shared color names; open keyboard immediately on dialogs
-   - `<Game>StatsActivity.kt` — reuse `item_player_stats.xml`
-   - `<Game>Top20Activity.kt` — reuse `item_top20.xml`
-3. **Add layouts** `activity_<game>_game.xml`, `activity_<game>_stats.xml`, `activity_<game>_top20.xml`.
+   - No Stats / Top 20 activity needed: the shared `GameStatsActivity` and `GameTop20Activity` are driven by `GameRegistry` (`lowerIsBetter` flips best/worst and the Top 20 order).
+3. **Add the layout** `activity_<game>_game.xml` (stats / Top 20 layouts are shared).
    - If the game has **rounds**: use the **fixed header / scrollable content** XML structure described in the "Game grids" section. The layout must declare `headerContainer`, `scrollView`, and `tableContainer`. There is **no `totalContainer`** — the total row is added inside `tableContainer` at the end of `buildTable()`.
    - If the game has **no rounds** (one-shot scoring like Wingspan/Akropolis): use a single scrollable or horizontal container as appropriate.
-4. **Declare the activities** in `AndroidManifest.xml`.
+4. **Declare the activities** (player selection and game) in `AndroidManifest.xml`.
 5. **Add menus**:
-   - `menu_<game>_player_selection.xml` — game statistics, top 20 and score sheets (`action_score_sheets`), all with `app:showAsAction="never"` (3-dot menu), plus the help item (`always`). Handle `R.id.action_score_sheets` with `ScoreSheetsActivity.start(this, GAME_TYPE)` in `onOptionsItemSelected`.
+   - `menu_<game>_player_selection.xml` — game statistics, top 20 and score sheets (`action_score_sheets`), all with `app:showAsAction="never"` (3-dot menu), plus the help item (`always`). In `onOptionsItemSelected`, call `GameStatsActivity.start(this, GAME_TYPE)`, `GameTop20Activity.start(this, GAME_TYPE)` and `ScoreSheetsActivity.start(this, GAME_TYPE)`.
    - `menu_<game>_game.xml` — contains only the help item.
 6. **Add strings** in `values/strings.xml` and `values-fr/strings.xml`.
 7. **Add a drawable icon** referenced by `GameDefinition.iconResId`.

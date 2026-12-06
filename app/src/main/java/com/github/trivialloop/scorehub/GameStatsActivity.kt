@@ -1,11 +1,13 @@
-package com.github.trivialloop.scorehub.games.wingspan
+package com.github.trivialloop.scorehub
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -13,20 +15,33 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.github.trivialloop.scorehub.R
 import com.github.trivialloop.scorehub.data.AppDatabase
 import com.github.trivialloop.scorehub.data.Player
-import com.github.trivialloop.scorehub.databinding.ActivityWingspanStatsBinding
+import com.github.trivialloop.scorehub.databinding.ActivityGameStatsBinding
 import com.github.trivialloop.scorehub.utils.LocaleHelper
 import kotlinx.coroutines.launch
 
-class WingspanStatsActivity : AppCompatActivity() {
+/**
+ * Generic per-game statistics screen shared by every game (except Free Game).
+ *
+ * Behaviour is driven by [GameRegistry.GameDefinition]: when `lowerIsBetter` is true
+ * (e.g. Skyjo) the "best" score is the minimum and the "worst" the maximum.
+ */
+class GameStatsActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityWingspanStatsBinding
+    private lateinit var binding: ActivityGameStatsBinding
     private lateinit var database: AppDatabase
+    private lateinit var gameType: String
+    private var lowerIsBetter = false
 
     companion object {
-        const val GAME_TYPE = "wingspan"
+        const val EXTRA_GAME_TYPE = "GAME_TYPE"
+
+        fun start(context: Context, gameType: String) {
+            context.startActivity(
+                Intent(context, GameStatsActivity::class.java).putExtra(EXTRA_GAME_TYPE, gameType)
+            )
+        }
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -36,29 +51,25 @@ class WingspanStatsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityWingspanStatsBinding.inflate(layoutInflater)
+
+        val type = intent.getStringExtra(EXTRA_GAME_TYPE)
+        val definition = type?.let { GameRegistry.findByType(it) }
+        if (definition == null) {
+            finish()
+            return
+        }
+        gameType = definition.gameType
+        lowerIsBetter = definition.lowerIsBetter
+
+        binding = ActivityGameStatsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
-            binding.appBarLayout.setPadding(
-                0,
-                systemBars.top,
-                0,
-                0
-            )
-
-            binding.root.setPadding(
-                systemBars.left,
-                0,
-                systemBars.right,
-                systemBars.bottom
-            )
-
+            binding.appBarLayout.setPadding(0, systemBars.top, 0, 0)
+            binding.root.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
             insets
         }
 
@@ -73,43 +84,49 @@ class WingspanStatsActivity : AppCompatActivity() {
 
     private fun loadStats() {
         lifecycleScope.launch {
+            val statsByPlayer = database.gameResultDao()
+                .getPlayerGameStatsForGame(gameType)
+                .associateBy { it.playerId }
+
             database.playerDao().getAllPlayers().collect { players ->
-                val statsList = mutableListOf<WingspanPlayerStatsEntry>()
-
-                for (player in players) {
-                    val totalGames = database.gameResultDao().getGamesPlayedByPlayer(player.id, GAME_TYPE)
-                    if (totalGames > 0) {
-                        val countedGames = database.gameResultDao().getCountedGamesPlayedByPlayer(player.id, GAME_TYPE)
-                        val wins = database.gameResultDao().getWinsByPlayer(player.id, GAME_TYPE)
-                        val draws = database.gameResultDao().getDrawsByPlayer(player.id, GAME_TYPE)
-                        val losses = countedGames - wins - draws
-                        val bestScore = database.gameResultDao().getBestScoreByPlayer(player.id, GAME_TYPE) ?: 0
-                        val worstScore = database.gameResultDao().getWorstScoreByPlayer(player.id, GAME_TYPE) ?: 0
-
-                        val winPct = if (countedGames > 0) wins * 100f / countedGames else 0f
-                        val drawPct = if (countedGames > 0) draws * 100f / countedGames else 0f
-                        val lossPct = if (countedGames > 0) losses * 100f / countedGames else 0f
-
-                        statsList.add(
-                            WingspanPlayerStatsEntry(
-                                player, totalGames, countedGames,
-                                winPct, drawPct, lossPct, bestScore, worstScore
-                            )
-                        )
-                    }
+                val statsList = players.mapNotNull { player ->
+                    val s = statsByPlayer[player.id] ?: return@mapNotNull null
+                    val losses = s.countedGames - s.wins - s.draws
+                    val counted = s.countedGames
+                    GameStatsEntry(
+                        player = player,
+                        totalGames = s.totalGames,
+                        countedGames = counted,
+                        wins = s.wins,
+                        losses = losses,
+                        winPercentage = if (counted > 0) s.wins * 100f / counted else 0f,
+                        drawPercentage = if (counted > 0) s.draws * 100f / counted else 0f,
+                        lossPercentage = if (counted > 0) losses * 100f / counted else 0f,
+                        bestScore = if (lowerIsBetter) s.minScore else s.maxScore,
+                        worstScore = if (lowerIsBetter) s.maxScore else s.minScore
+                    )
                 }
 
-                statsList.sortWith(
-                    compareByDescending<WingspanPlayerStatsEntry> { it.winPercentage }
-                        .thenByDescending { it.drawPercentage }
-                        .thenByDescending { (it.winPercentage / 100f * it.countedGames).toInt() }
-                        .thenBy { (it.lossPercentage / 100f * it.countedGames).toInt() }
-                        .thenByDescending { it.bestScore }
-                        .thenByDescending { it.worstScore }
-                        .thenBy { it.player.id }
-                )
+                // Ranking: win %, draw %, wins, losses, best score, worst score, then player id.
+                val base = compareByDescending<GameStatsEntry> { it.winPercentage }
+                    .thenByDescending { it.drawPercentage }
+                    .thenByDescending { it.wins }
+                    .thenBy { it.losses }
+                val sorted = if (lowerIsBetter) {
+                    statsList.sortedWith(
+                        base.thenBy { it.bestScore }
+                            .thenByDescending { it.worstScore }
+                            .thenBy { it.player.id }
+                    )
+                } else {
+                    statsList.sortedWith(
+                        base.thenByDescending { it.bestScore }
+                            .thenByDescending { it.worstScore }
+                            .thenBy { it.player.id }
+                    )
+                }
 
-                binding.recyclerView.adapter = WingspanStatsAdapter(statsList)
+                binding.recyclerView.adapter = GameStatsAdapter(sorted)
             }
         }
     }
@@ -122,10 +139,12 @@ class WingspanStatsActivity : AppCompatActivity() {
     }
 }
 
-data class WingspanPlayerStatsEntry(
+data class GameStatsEntry(
     val player: Player,
     val totalGames: Int,
     val countedGames: Int,
+    val wins: Int,
+    val losses: Int,
     val winPercentage: Float,
     val drawPercentage: Float,
     val lossPercentage: Float,
@@ -133,22 +152,22 @@ data class WingspanPlayerStatsEntry(
     val worstScore: Int
 )
 
-class WingspanStatsAdapter(private val stats: List<WingspanPlayerStatsEntry>) :
-    RecyclerView.Adapter<WingspanStatsAdapter.ViewHolder>() {
+class GameStatsAdapter(private val stats: List<GameStatsEntry>) :
+    RecyclerView.Adapter<GameStatsAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val textPosition: android.widget.TextView = view.findViewById(R.id.textPosition)
+        val textPosition: TextView = view.findViewById(R.id.textPosition)
         val colorIndicator: View = view.findViewById(R.id.colorIndicator)
-        val textPlayerName: android.widget.TextView = view.findViewById(R.id.textPlayerName)
-        val textGamesInfo: android.widget.TextView = view.findViewById(R.id.textGamesInfo)
-        val textBestScore: android.widget.TextView = view.findViewById(R.id.textBestScore)
-        val textWorstScore: android.widget.TextView = view.findViewById(R.id.textWorstScore)
+        val textPlayerName: TextView = view.findViewById(R.id.textPlayerName)
+        val textGamesInfo: TextView = view.findViewById(R.id.textGamesInfo)
+        val textBestScore: TextView = view.findViewById(R.id.textBestScore)
+        val textWorstScore: TextView = view.findViewById(R.id.textWorstScore)
         val barWin: View = view.findViewById(R.id.barWin)
         val barDraw: View = view.findViewById(R.id.barDraw)
         val barLoss: View = view.findViewById(R.id.barLoss)
-        val textWinPercentage: android.widget.TextView = view.findViewById(R.id.textWinPercentage)
-        val textDrawPercentage: android.widget.TextView = view.findViewById(R.id.textDrawPercentage)
-        val textLossPercentage: android.widget.TextView = view.findViewById(R.id.textLossPercentage)
+        val textWinPercentage: TextView = view.findViewById(R.id.textWinPercentage)
+        val textDrawPercentage: TextView = view.findViewById(R.id.textDrawPercentage)
+        val textLossPercentage: TextView = view.findViewById(R.id.textLossPercentage)
     }
 
     override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): ViewHolder {
@@ -164,7 +183,6 @@ class WingspanStatsAdapter(private val stats: List<WingspanPlayerStatsEntry>) :
         holder.textPosition.text = when (position) {
             0 -> "🥇"; 1 -> "🥈"; 2 -> "🥉"; else -> "${position + 1}"
         }
-
         (holder.colorIndicator.background as? GradientDrawable)?.setColor(stat.player.color)
         holder.textPlayerName.text = stat.player.name
         holder.textGamesInfo.text = ctx.getString(R.string.games_info, stat.totalGames, stat.countedGames)
