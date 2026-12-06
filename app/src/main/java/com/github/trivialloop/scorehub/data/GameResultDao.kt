@@ -66,6 +66,26 @@ interface GameResultDao {
     """)
     suspend fun getAllPlayerGameStats(): List<PlayerGameStats>
 
+    /** Same aggregate as [getAllPlayerGameStats], restricted to one game (used by the generic stats screen). */
+    @Query("""
+        SELECT r.playerId AS playerId, r.gameType AS gameType,
+               COUNT(*) AS totalGames,
+               COUNT(s.playedAt) AS countedGames,
+               SUM(r.isWinner) AS wins,
+               SUM(r.isDraw) AS draws,
+               MAX(r.score) AS maxScore,
+               MIN(r.score) AS minScore
+        FROM game_results r
+        LEFT JOIN (
+            SELECT gameType, playedAt FROM game_results
+            WHERE gameType = :gameType
+            GROUP BY gameType, playedAt HAVING COUNT(*) > 1
+        ) s ON s.gameType = r.gameType AND s.playedAt = r.playedAt
+        WHERE r.gameType = :gameType
+        GROUP BY r.playerId, r.gameType
+    """)
+    suspend fun getPlayerGameStatsForGame(gameType: String): List<PlayerGameStats>
+
     @Query("""
         SELECT gameType, MAX(playedAt) AS lastPlayedAt, COUNT(DISTINCT playedAt) AS sessions
         FROM game_results GROUP BY gameType

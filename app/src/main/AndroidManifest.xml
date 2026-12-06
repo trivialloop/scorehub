@@ -24,6 +24,12 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".GameStatsActivity" />
+
+        <activity
+            android:name=".GameTop20Activity" />
+
+        <activity
             android:name=".ScoreSheetsActivity"
             android:parentActivityName=".MainActivity" />
 
@@ -53,13 +59,6 @@
             android:parentActivityName=".games.akropolis.AkropolisPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.akropolis.AkropolisStatsActivity"
-            android:parentActivityName=".games.akropolis.AkropolisPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.akropolis.AkropolisTop20Activity"
-            android:parentActivityName=".games.akropolis.AkropolisPlayerSelectionActivity" />
 
         <activity
             android:name=".games.belote.BelotePlayerSelectionActivity"
@@ -74,13 +73,6 @@
             android:parentActivityName=".games.belote.BelotePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.belote.BeloteStatsActivity"
-            android:parentActivityName=".games.belote.BelotePlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.belote.BeloteTop20Activity"
-            android:parentActivityName=".games.belote.BelotePlayerSelectionActivity" />
 
         <activity
             android:name=".games.cactus.CactusPlayerSelectionActivity"
@@ -91,13 +83,6 @@
             android:parentActivityName=".games.cactus.CactusPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.cactus.CactusStatsActivity"
-            android:parentActivityName=".games.cactus.CactusPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.cactus.CactusTop20Activity"
-            android:parentActivityName=".games.cactus.CactusPlayerSelectionActivity" />
 
         <activity
             android:name=".games.cribbage.CribbagePlayerSelectionActivity"
@@ -108,13 +93,6 @@
             android:parentActivityName=".games.cribbage.CribbagePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.cribbage.CribbageStatsActivity"
-            android:parentActivityName=".games.cribbage.CribbagePlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.cribbage.CribbageTop20Activity"
-            android:parentActivityName=".games.cribbage.CribbagePlayerSelectionActivity" />
 
         <activity
             android:name=".games.escoba.EscobaPlayerSelectionActivity"
@@ -125,13 +103,6 @@
             android:parentActivityName=".games.escoba.EscobaPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.escoba.EscobaStatsActivity"
-            android:parentActivityName=".games.escoba.EscobaPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.escoba.EscobaTop20Activity"
-            android:parentActivityName=".games.escoba.EscobaPlayerSelectionActivity" />
 
         <activity
             android:name=".games.farkle.FarklePlayerSelectionActivity"
@@ -142,13 +113,6 @@
             android:parentActivityName=".games.farkle.FarklePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.farkle.FarkleStatsActivity"
-            android:parentActivityName=".games.farkle.FarklePlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.farkle.FarkleTop20Activity"
-            android:parentActivityName=".games.farkle.FarklePlayerSelectionActivity" />
 
         <activity
             android:name=".games.flip7.Flip7PlayerSelectionActivity"
@@ -159,13 +123,6 @@
             android:parentActivityName=".games.flip7.Flip7PlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.flip7.Flip7StatsActivity"
-            android:parentActivityName=".games.flip7.Flip7PlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.flip7.Flip7Top20Activity"
-            android:parentActivityName=".games.flip7.Flip7PlayerSelectionActivity" />
 
         <activity
             android:name=".games.freegame.FreeGamePlayerSelectionActivity"
@@ -185,13 +142,6 @@
             android:parentActivityName=".games.hanginggardens.HangingGardensPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.hanginggardens.HangingGardensStatsActivity"
-            android:parentActivityName=".games.hanginggardens.HangingGardensPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.hanginggardens.HangingGardensTop20Activity"
-            android:parentActivityName=".games.hanginggardens.HangingGardensPlayerSelectionActivity" />
 
         <activity
             android:name=".games.harmonies.HarmoniesPlayerSelectionActivity"
@@ -202,13 +152,6 @@
             android:parentActivityName=".games.harmonies.HarmoniesPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.harmonies.HarmoniesStatsActivity"
-            android:parentActivityName=".games.harmonies.HarmoniesPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.harmonies.HarmoniesTop20Activity"
-            android:parentActivityName=".games.harmonies.HarmoniesPlayerSelectionActivity" />
 
         <activity
             android:name=".games.ligretto.LigrettoPlayerSelectionActivity"
@@ -219,13 +162,6 @@
             android:parentActivityName=".games.ligretto.LigrettoPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.ligretto.LigrettoStatsActivity"
-            android:parentActivityName=".games.ligretto.LigrettoPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.ligretto.LigrettoTop20Activity"
-            android:parentActivityName=".games.ligretto.LigrettoPlayerSelectionActivity" />
             
         <activity
             android:name=".games.ohhell.OhHellPlayerSelectionActivity"
@@ -236,13 +172,6 @@
             android:parentActivityName=".games.ohhell.OhHellPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.ohhell.OhHellStatsActivity"
-            android:parentActivityName=".games.ohhell.OhHellPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.ohhell.OhHellTop20Activity"
-            android:parentActivityName=".games.ohhell.OhHellPlayerSelectionActivity" />
 
         <activity
             android:name=".games.qwixx.QwixxPlayerSelectionActivity"
@@ -253,13 +182,6 @@
             android:parentActivityName=".games.qwixx.QwixxPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.qwixx.QwixxStatsActivity"
-            android:parentActivityName=".games.qwixx.QwixxPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.qwixx.QwixxTop20Activity"
-            android:parentActivityName=".games.qwixx.QwixxPlayerSelectionActivity" />
 
         <activity
             android:name=".games.scrabble.ScrabblePlayerSelectionActivity"
@@ -270,13 +192,6 @@
             android:parentActivityName=".games.scrabble.ScrabblePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity 
-            android:name=".games.scrabble.ScrabbleStatsActivity"
-            android:parentActivityName=".games.scrabble.ScrabblePlayerSelectionActivity" />
-
-        <activity 
-            android:name=".games.scrabble.ScrabbleTop20Activity"
-            android:parentActivityName=".games.scrabble.ScrabblePlayerSelectionActivity" />
             
         <activity
             android:name=".games.sevenwonders.SevenWondersPlayerSelectionActivity"
@@ -287,13 +202,6 @@
             android:parentActivityName=".games.sevenwonders.SevenWondersPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.sevenwonders.SevenWondersStatsActivity"
-            android:parentActivityName=".games.sevenwonders.SevenWondersPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.sevenwonders.SevenWondersTop20Activity"
-            android:parentActivityName=".games.sevenwonders.SevenWondersPlayerSelectionActivity" />
 
         <activity
             android:name=".games.skyjo.SkyjoPlayerSelectionActivity"
@@ -304,13 +212,6 @@
             android:parentActivityName=".games.skyjo.SkyjoPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.skyjo.SkyjoStatsActivity"
-            android:parentActivityName=".games.skyjo.SkyjoPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.skyjo.SkyjoTop20Activity"
-            android:parentActivityName=".games.skyjo.SkyjoPlayerSelectionActivity" />
 
         <activity
             android:name=".games.tarot.TarotPlayerSelectionActivity"
@@ -321,13 +222,6 @@
             android:parentActivityName=".games.tarot.TarotPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.tarot.TarotStatsActivity"
-            android:parentActivityName=".games.tarot.TarotPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.tarot.TarotTop20Activity"
-            android:parentActivityName=".games.tarot.TarotPlayerSelectionActivity" />
 
         <activity
             android:name=".games.tickettoride.TicketToRidePlayerSelectionActivity"
@@ -338,13 +232,6 @@
             android:parentActivityName=".games.tickettoride.TicketToRidePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.tickettoride.TicketToRideStatsActivity"
-            android:parentActivityName=".games.tickettoride.TicketToRidePlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.tickettoride.TicketToRideTop20Activity"
-            android:parentActivityName=".games.tickettoride.TicketToRidePlayerSelectionActivity" />
             
         <activity
             android:name=".games.wingspan.WingspanPlayerSelectionActivity"
@@ -355,13 +242,6 @@
             android:parentActivityName=".games.wingspan.WingspanPlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.wingspan.WingspanStatsActivity"
-            android:parentActivityName=".games.wingspan.WingspanPlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.wingspan.WingspanTop20Activity"
-            android:parentActivityName=".games.wingspan.WingspanPlayerSelectionActivity" />
 
         <activity
             android:name=".games.yahtzee.YahtzeePlayerSelectionActivity"
@@ -372,13 +252,6 @@
             android:parentActivityName=".games.yahtzee.YahtzeePlayerSelectionActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
-        <activity
-            android:name=".games.yahtzee.YahtzeeStatsActivity"
-            android:parentActivityName=".games.yahtzee.YahtzeePlayerSelectionActivity" />
-
-        <activity
-            android:name=".games.yahtzee.YahtzeeTop20Activity"
-            android:parentActivityName=".games.yahtzee.YahtzeePlayerSelectionActivity" />
     </application>
 
 </manifest>
