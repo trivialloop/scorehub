@@ -12,7 +12,7 @@ class GeneralStatsCalculatorTest {
 
     private fun game(type: String, lowerIsBetter: Boolean = false) = GameRegistry.GameDefinition(
         gameType = type, nameEnFallback = type, nameResId = 0, iconResId = 0,
-        activityClass = Any::class.java, minPlayers = 2, maxPlayers = 4,
+        gameActivityClass = Any::class.java, minPlayers = 2, maxPlayers = 4,
         lowerIsBetter = lowerIsBetter, equipment = setOf(Equipment.CARDS)
     )
 

@@ -1,25 +1,26 @@
 package com.github.trivialloop.scorehub
 
-import com.github.trivialloop.scorehub.games.akropolis.AkropolisPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.belote.BelotePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.cactus.CactusPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.cribbage.CribbagePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.escoba.EscobaPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.farkle.FarklePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.flip7.Flip7PlayerSelectionActivity
+import com.github.trivialloop.scorehub.games.akropolis.AkropolisGameActivity
+import com.github.trivialloop.scorehub.games.belote.BeloteTeamAssignmentActivity
+import com.github.trivialloop.scorehub.games.cactus.CactusGameActivity
+import com.github.trivialloop.scorehub.games.cribbage.CribbageGameActivity
+import com.github.trivialloop.scorehub.games.escoba.EscobaGameActivity
+import com.github.trivialloop.scorehub.games.farkle.FarkleGameActivity
+import com.github.trivialloop.scorehub.games.flip7.Flip7GameActivity
+import com.github.trivialloop.scorehub.games.freegame.FreeGameActivity
 import com.github.trivialloop.scorehub.games.freegame.FreeGamePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.hanginggardens.HangingGardensPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.harmonies.HarmoniesPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.ligretto.LigrettoPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.ohhell.OhHellPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.qwixx.QwixxPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.scrabble.ScrabblePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.sevenwonders.SevenWondersPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.skyjo.SkyjoPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.tarot.TarotPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.tickettoride.TicketToRidePlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.wingspan.WingspanPlayerSelectionActivity
-import com.github.trivialloop.scorehub.games.yahtzee.YahtzeePlayerSelectionActivity
+import com.github.trivialloop.scorehub.games.hanginggardens.HangingGardensGameActivity
+import com.github.trivialloop.scorehub.games.harmonies.HarmoniesGameActivity
+import com.github.trivialloop.scorehub.games.ligretto.LigrettoGameActivity
+import com.github.trivialloop.scorehub.games.ohhell.OhHellGameActivity
+import com.github.trivialloop.scorehub.games.qwixx.QwixxGameActivity
+import com.github.trivialloop.scorehub.games.scrabble.ScrabbleGameActivity
+import com.github.trivialloop.scorehub.games.sevenwonders.SevenWondersGameActivity
+import com.github.trivialloop.scorehub.games.skyjo.SkyjoGameActivity
+import com.github.trivialloop.scorehub.games.tarot.TarotGameActivity
+import com.github.trivialloop.scorehub.games.tickettoride.TicketToRideGameActivity
+import com.github.trivialloop.scorehub.games.wingspan.WingspanGameActivity
+import com.github.trivialloop.scorehub.games.yahtzee.YahtzeeGameActivity
 
 /**
  * Types of physical equipment required to play a game.
@@ -54,8 +55,16 @@ object GameRegistry {
         val nameResId: Int,
         /** Drawable resource id for the game icon. */
         val iconResId: Int,
-        /** Activity that handles player selection / game launch. */
-        val activityClass: Class<*>,
+        /**
+         * Activity launched with the chosen players (`PLAYER_IDS`, `PLAYER_NAMES`, `PLAYER_COLORS`).
+         * Usually the game screen itself; for Belote it is the team-assignment step.
+         */
+        val gameActivityClass: Class<*>,
+        /**
+         * Player-selection screen. Defaults to the shared [PlayerSelectionActivity];
+         * only Free Game overrides it (it has no fixed player range or stats).
+         */
+        val playerSelectionClass: Class<*> = PlayerSelectionActivity::class.java,
         /** Minimum number of players supported. */
         val minPlayers: Int,
         /** Maximum number of players supported. */
@@ -70,6 +79,17 @@ object GameRegistry {
         /** Physical equipment required to play. */
         val equipment: Set<Equipment>
     ) {
+        /**
+         * SharedPreferences file holding per-game settings (e.g. the last player order).
+         * Same format for every game: `<gameType>_prefs`.
+         */
+        val prefsName: String get() = "${gameType}_prefs"
+
+        /** Intent opening this game's player-selection screen. */
+        fun createPlayerSelectionIntent(context: android.content.Context): android.content.Intent =
+            android.content.Intent(context, playerSelectionClass)
+                .putExtra(PlayerSelectionActivity.EXTRA_GAME_TYPE, gameType)
+
         /** Returns true if [playerCount] is within the supported range. */
         fun supportsPlayerCount(playerCount: Int): Boolean =
             playerCount in minPlayers..maxPlayers
@@ -86,7 +106,7 @@ object GameRegistry {
             nameEnFallback = "Akropolis",
             nameResId      = R.string.akropolis_game,
             iconResId      = R.drawable.ic_akropolis_game,
-            activityClass  = AkropolisPlayerSelectionActivity::class.java,
+            gameActivityClass = AkropolisGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 4,
             teamMode       = false,
@@ -97,7 +117,7 @@ object GameRegistry {
             nameEnFallback = "Belote",
             nameResId      = R.string.belote_game,
             iconResId      = R.drawable.ic_belote_game,
-            activityClass  = BelotePlayerSelectionActivity::class.java,
+            gameActivityClass = BeloteTeamAssignmentActivity::class.java,
             minPlayers     = 4,
             maxPlayers     = 4,
             teamMode       = true,
@@ -108,7 +128,7 @@ object GameRegistry {
             nameEnFallback = "Cactus",
             nameResId      = R.string.cactus_game,
             iconResId      = R.drawable.ic_cactus_game,
-            activityClass  = CactusPlayerSelectionActivity::class.java,
+            gameActivityClass = CactusGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 8,
             teamMode       = false,
@@ -119,7 +139,7 @@ object GameRegistry {
             nameEnFallback = "Cribbage",
             nameResId      = R.string.cribbage_game,
             iconResId      = R.drawable.ic_cribbage_game,
-            activityClass  = CribbagePlayerSelectionActivity::class.java,
+            gameActivityClass = CribbageGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 2,
             teamMode       = false,
@@ -130,7 +150,7 @@ object GameRegistry {
             nameEnFallback = "Escoba",
             nameResId      = R.string.escoba_game,
             iconResId      = R.drawable.ic_escoba_game,
-            activityClass  = EscobaPlayerSelectionActivity::class.java,
+            gameActivityClass = EscobaGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 2,
             teamMode       = false,
@@ -141,7 +161,7 @@ object GameRegistry {
             nameEnFallback = "Farkle",
             nameResId      = R.string.farkle_game,
             iconResId      = R.drawable.ic_farkle_game,
-            activityClass  = FarklePlayerSelectionActivity::class.java,
+            gameActivityClass = FarkleGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 8,
             teamMode       = false,
@@ -152,7 +172,7 @@ object GameRegistry {
             nameEnFallback = "Flip 7",
             nameResId      = R.string.flip7_game,
             iconResId      = R.drawable.ic_flip7_game,
-            activityClass  = Flip7PlayerSelectionActivity::class.java,
+            gameActivityClass = Flip7GameActivity::class.java,
             minPlayers     = 3,
             maxPlayers     = 18,
             teamMode       = false,
@@ -163,7 +183,8 @@ object GameRegistry {
             nameEnFallback = "Free Game",
             nameResId      = R.string.freegame_game,
             iconResId      = R.drawable.ic_freegame_game,
-            activityClass  = FreeGamePlayerSelectionActivity::class.java,
+            gameActivityClass = FreeGameActivity::class.java,
+            playerSelectionClass = FreeGamePlayerSelectionActivity::class.java,
             minPlayers     = 1,
             maxPlayers     = 10,
             teamMode       = false,
@@ -174,7 +195,7 @@ object GameRegistry {
             nameEnFallback = "Hanging Gardens",
             nameResId      = R.string.hanginggardens_game,
             iconResId      = R.drawable.ic_hanginggardens_game,
-            activityClass  = HangingGardensPlayerSelectionActivity::class.java,
+            gameActivityClass = HangingGardensGameActivity::class.java,
             minPlayers     = 1,
             maxPlayers     = 5,
             teamMode       = false,
@@ -185,7 +206,7 @@ object GameRegistry {
             nameEnFallback = "Harmonies",
             nameResId      = R.string.harmonies_game,
             iconResId      = R.drawable.ic_harmonies_game,
-            activityClass  = HarmoniesPlayerSelectionActivity::class.java,
+            gameActivityClass = HarmoniesGameActivity::class.java,
             minPlayers     = 1,
             maxPlayers     = 4,
             teamMode       = false,
@@ -196,7 +217,7 @@ object GameRegistry {
             nameEnFallback = "Ligretto",
             nameResId      = R.string.ligretto_game,
             iconResId      = R.drawable.ic_ligretto_game,
-            activityClass  = LigrettoPlayerSelectionActivity::class.java,
+            gameActivityClass = LigrettoGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 12,
             teamMode       = false,
@@ -207,7 +228,7 @@ object GameRegistry {
             nameEnFallback = "Oh Hell",
             nameResId      = R.string.ohhell_game,
             iconResId      = R.drawable.ic_ohhell_game,
-            activityClass  = OhHellPlayerSelectionActivity::class.java,
+            gameActivityClass = OhHellGameActivity::class.java,
             minPlayers     = 3,
             maxPlayers     = 8,
             teamMode       = false,
@@ -218,7 +239,7 @@ object GameRegistry {
             nameEnFallback = "Qwixx",
             nameResId      = R.string.qwixx_game,
             iconResId      = R.drawable.ic_qwixx_game,
-            activityClass  = QwixxPlayerSelectionActivity::class.java,
+            gameActivityClass = QwixxGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 5,
             teamMode       = false,
@@ -229,7 +250,7 @@ object GameRegistry {
             nameEnFallback = "Scrabble",
             nameResId      = R.string.scrabble_game,
             iconResId      = R.drawable.ic_scrabble_game,
-            activityClass  = ScrabblePlayerSelectionActivity::class.java,
+            gameActivityClass = ScrabbleGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 4,
             teamMode       = false,
@@ -240,7 +261,7 @@ object GameRegistry {
             nameEnFallback = "7 Wonders",
             nameResId      = R.string.sevenwonders_game,
             iconResId      = R.drawable.ic_sevenwonders_game,   // à créer (vector 64dp)
-            activityClass  = SevenWondersPlayerSelectionActivity::class.java,
+            gameActivityClass = SevenWondersGameActivity::class.java,
             minPlayers     = 3,
             maxPlayers     = 7,
             teamMode       = false,
@@ -251,7 +272,7 @@ object GameRegistry {
             nameEnFallback = "Skyjo",
             nameResId      = R.string.skyjo_game,
             iconResId      = R.drawable.ic_skyjo_game,
-            activityClass  = SkyjoPlayerSelectionActivity::class.java,
+            gameActivityClass = SkyjoGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 8,
             teamMode       = false,
@@ -263,7 +284,7 @@ object GameRegistry {
             nameEnFallback = "Tarot",
             nameResId      = R.string.tarot_game,
             iconResId      = R.drawable.ic_tarot_game,
-            activityClass  = TarotPlayerSelectionActivity::class.java,
+            gameActivityClass = TarotGameActivity::class.java,
             minPlayers     = 3,
             maxPlayers     = 5,
             teamMode       = false,
@@ -274,7 +295,7 @@ object GameRegistry {
             nameEnFallback = "Ticket to Ride",
             nameResId      = R.string.tickettoride_game,
             iconResId      = R.drawable.ic_tickettoride_game,
-            activityClass  = TicketToRidePlayerSelectionActivity::class.java,
+            gameActivityClass = TicketToRideGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 5,
             teamMode       = false,
@@ -285,7 +306,7 @@ object GameRegistry {
             nameEnFallback = "Wingspan",
             nameResId      = R.string.wingspan_game,
             iconResId      = R.drawable.ic_wingspan_game,
-            activityClass  = WingspanPlayerSelectionActivity::class.java,
+            gameActivityClass = WingspanGameActivity::class.java,
             minPlayers     = 2,
             maxPlayers     = 5,
             teamMode       = false,
@@ -296,7 +317,7 @@ object GameRegistry {
             nameEnFallback = "Yahtzee",
             nameResId      = R.string.yahtzee_game,
             iconResId      = R.drawable.ic_yahtzee_game,
-            activityClass  = YahtzeePlayerSelectionActivity::class.java,
+            gameActivityClass = YahtzeeGameActivity::class.java,
             minPlayers     = 1,
             maxPlayers     = 8,
             teamMode       = false,

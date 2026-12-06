@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_harmonies_game_stats"
+        android:id="@+id/action_game_stats"
         android:title="@string/game_statistics"
         android:icon="@drawable/ic_leaderboard"
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/action_harmonies_top20"
+        android:id="@+id/action_top20"
         android:title="@string/top_20"
         android:icon="@drawable/ic_trophy"
         app:showAsAction="never" />
@@ -19,7 +19,7 @@
         android:title="@string/score_sheets_title"
         android:icon="@drawable/ic_sheet"
         app:showAsAction="never" />
-
+        
     <item
         android:id="@+id/action_help"
         android:title="@string/help_game_title"

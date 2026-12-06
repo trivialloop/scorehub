@@ -149,15 +149,11 @@ object BackupFiles {
 
 /** Local player ids change after an overwrite, so the saved "last player order" becomes meaningless. */
 object BackupPrefs {
-    private val PREFS = listOf(
-        "akropolis_prefs", "belote_prefs", "cactus_prefs", "cribbage_prefs", "escoba_prefs",
-        "farkle_prefs", "flip7_prefs", "freegame_prefs", "hanginggardens_prefs", "harmonies_prefs",
-        "ligretto_prefs", "ohhell_prefs", "qwixx_prefs", "scrabble_prefs", "sevenwonders_prefs", "skyjo_prefs",
-        "tarot_prefs", "tickettoride_prefs", "wingspan_prefs", "yahtzee_prefs"
-    )
+    /** One prefs file per game, named `<gameType>_prefs` — derived from the registry, nothing to maintain. */
+    private fun prefsNames() = com.github.trivialloop.scorehub.GameRegistry.ALL_GAMES.map { it.prefsName }
 
     fun resetPlayerOrders(context: Context) {
-        PREFS.forEach { name ->
+        prefsNames().forEach { name ->
             context.getSharedPreferences(name, Context.MODE_PRIVATE)
                 .edit().remove("last_player_order").apply()
         }
