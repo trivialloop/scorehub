@@ -33,8 +33,29 @@
     <string name="filter_active_players">%1$d players</string>
     <string name="filter_active_summary">Filters: %1$s</string>
 
+    <!-- Common -->
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="save">Save</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_github_button">View on GitHub</string>
+    <string name="about_description">ScoreHub is a simple and intuitive application for tracking board game scores across multiple players.\n\nFeatures:\n• Multi-game support\n• Player management with custom colors\n• Comprehensive statistics and rankings\n• Top 20 high scores leaderboard\n• Win / loss / draw tracking\n• Multi-language support\n• Fully offline\n\nPerfect for board game enthusiasts who want to keep detailed records of their sessions!</string>
+    <plurals name="games_count">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
+    </plurals>
+    <plurals name="filter_players_hint">
+        <item quantity="one">%d compatible game</item>
+        <item quantity="other">%d compatible games</item>
+    </plurals>
+
     <!-- Player Selection -->
-    <string name="player_selection_title">Select Players</string>
     <string name="selected_players">Selected Players</string>
     <string name="add_player">Add Player</string>
     <string name="player_name">Player Name</string>
@@ -42,10 +63,6 @@
     <string name="select_color">Select a color</string>
     <string name="selected_color_preview">Selected color</string>
     <string name="start_game">Start Game</string>
-    <string name="minimum_two_players">Minimum 2 players required</string>
-    <string name="minimum_one_player">Minimum 1 player required</string>
-    <string name="player_already_added">Player already added</string>
-    <string name="player_already_exists">Player already exists in the list</string>
     <string name="player_name_already_exists">A player with this name already exists</string>
     <string name="player_name_empty">Player name cannot be empty</string>
     <string name="player_added">Player %1$s added</string>
@@ -53,335 +70,10 @@
     <string name="player_deleted">Player %1$s deleted</string>
     <string name="player_count_min_error">Minimum %1$d players required (max. %2$d)</string>
     <string name="player_count_max_error">Maximum %2$d players allowed (min. %1$d)</string>
-    <string name="delete">Delete</string>
-    <string name="edit">Edit</string>
     <string name="edit_player">Edit Player</string>
-    <string name="save">Save</string>
     <string name="delete_player">Delete Player</string>
     <string name="delete_player_message">Are you sure you want to delete %1$s? This will remove all their statistics.</string>
     <string name="reorder">Reorder</string>
-
-    <!-- 7 Wonders Game -->
-    <string name="sevenwonders_game">7 Wonders</string>
-    <string name="sevenwonders_edit_entry">Edit (currently %1$d)</string>
-    <string name="sevenwonders_delete_entry">Delete</string>
-    <string name="sevenwonders_finish_game">Finish game</string>
-    <string name="sevenwonders_finish_game_title">Finish the game?</string>
-    <string name="sevenwonders_finish_game_message">This will lock all scores and save the results. Continue?</string>
-    <string name="sevenwonders_minimum_players">Minimum 3 players required</string>
-    <string name="sevenwonders_maximum_players">Maximum 7 players allowed</string>
-    <string name="sevenwonders_quit_game">Quit Game</string>
-    <string name="sevenwonders_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Akropolis Game -->
-    <string name="akropolis_game">Akropolis</string>
-    <string name="akropolis_total">Total</string>
-    <string name="akropolis_stones">Stones</string>
-    <string name="akropolis_stars">Stars</string>
-    <string name="akropolis_districts">Districts</string>
-    <string name="akropolis_stars_hint">★</string>
-    <string name="akropolis_districts_hint">⬡</string>
-    <string name="akropolis_color_blue">Blue</string>
-    <string name="akropolis_color_yellow">Yellow</string>
-    <string name="akropolis_color_red">Red</string>
-    <string name="akropolis_color_purple">Purple</string>
-    <string name="akropolis_color_green">Green</string>
-    <string name="akropolis_minimum_players">Minimum 2 players required</string>
-    <string name="akropolis_maximum_players">Maximum 4 players allowed</string>
-    <string name="akropolis_game_complete">Game Complete?</string>
-    <string name="akropolis_game_complete_message">Are all scores filled and is the game complete?</string>
-    <string name="akropolis_quit_game">Quit Game</string>
-    <string name="akropolis_quit_game_message">Are you sure you want to quit? The game will not be saved.</string>
-
-    <!-- Belote Game -->
-    <string name="belote_game">Belote</string>
-    <string name="belote_total">Total</string>
-    <string name="belote_round_title">Round %1$d</string>
-    <string name="belote_who_took">Which team took the contract?</string>
-    <string name="belote_capot">Capot (that team won all 8 tricks)</string>
-    <string name="belote_capot_team">Which team achieved the capot?</string>
-    <string name="belote_points_made">Points made by the attacking team</string>
-    <string name="belote_points_hint">0–162</string>
-    <string name="belote_points_error">Enter a value between 0 and 162</string>
-    <string name="belote_belote_label">Belote-Rebelote announced by</string>
-    <string name="belote_team_mode_title">Team assignment</string>
-    <string name="belote_team_mode_random">🎲 Random teams</string>
-    <string name="belote_team_mode_manual">✋ Choose teams manually</string>
-    <string name="belote_team_1">Team 1</string>
-    <string name="belote_team_2">Team 2</string>
-    <string name="belote_drag_hint">Drag a player to move them to the other team, or tap "Random teams"</string>
-    <string name="belote_confirm_teams">Start game</string>
-    <string name="belote_teams_error">Each team must have exactly 2 players</string>
-    <string name="belote_game_over_title">Game Over?</string>
-    <string name="belote_game_over_confirm">A team reached 501 points. End the game?</string>
-    <string name="belote_quit_game">Quit Game</string>
-    <string name="belote_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Cactus Game -->
-    <string name="cactus_game">Cactus</string>
-    <string name="cactus_total">Total</string>
-    <string name="cactus_who_finished">Who finished the round?</string>
-    <string name="cactus_enter_score">Enter round score</string>
-    <string name="cactus_score_hint">0–40</string>
-    <string name="cactus_minimum_players">Minimum 2 players required</string>
-    <string name="cactus_maximum_players">Maximum 8 players allowed</string>
-    <string name="cactus_game_over_title">Game Over?</string>
-    <string name="cactus_game_over_confirm">A player reached 10 points. End the game?</string>
-    <string name="cactus_best_score_short">Best: %1$d</string>
-    <string name="cactus_worst_score_short">Worst: %1$d</string>
-    <string name="cactus_quit_game">Quit Game</string>
-    <string name="cactus_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Cribbage Game  -->
-    <string name="cribbage_game">Cribbage</string>
-    <string name="cribbage_round_label">#</string>
-    <string name="cribbage_total">Total</string>
-    <string name="cribbage_in_play">In play</string>
-    <string name="cribbage_hand">End of round</string>
-    <string name="cribbage_crib">Crib</string>
-    <string name="cribbage_hand_score">End of round score</string>
-    <string name="cribbage_crib_score">Crib score</string>
-    <string name="cribbage_minimum_players">Exactly 2 players required</string>
-    <string name="cribbage_maximum_players">Exactly 2 players required</string>
-    <string name="cribbage_quit_game">Quit Game</string>
-    <string name="cribbage_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Escoba Game -->
-    <string name="escoba_game">Escoba</string>
-    <string name="escoba_round_label">#</string>
-    <string name="escoba_total">Total</string>
-    <string name="escoba_in_play">In play</string>
-    <string name="escoba_hand">End of round</string>
-    <string name="escoba_hand_score">End of round score</string>
-    <string name="escoba_enter_score">Enter score</string>
-    <string name="escoba_score_hint">0–20</string>
-    <string name="escoba_minimum_players">Exactly 2 players required</string>
-    <string name="escoba_maximum_players">Exactly 2 players required</string>
-    <string name="escoba_game_over_title">Game Over?</string>
-    <string name="escoba_game_over_confirm">A player reached 21 points. End the game?</string>
-    <string name="escoba_quit_game">Quit Game</string>
-    <string name="escoba_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Farkle Game -->
-    <string name="farkle_game">Farkle</string>
-    <string name="farkle_total">Total</string>
-    <string name="farkle_minimum_players">Minimum 2 players required</string>
-    <string name="farkle_maximum_players">Maximum 8 players allowed</string>
-    <string name="farkle_game_over_title">Game Over?</string>
-    <string name="farkle_game_over_confirm">A player reached 10,000 points. End the game?</string>
-    <string name="farkle_quit_game">Quit Game</string>
-    <string name="farkle_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-    <string name="farkle_score_hint">Score (e.g. 300)</string>
-    <string name="farkle_farkle_label">Farkle</string>
-
-    <!-- Flip 7 Game -->
-    <string name="flip7_game">Flip 7</string>
-    <string name="flip7_total">Total</string>
-    <string name="flip7_cards_label">Cards</string>
-    <string name="flip7_bonuses_label">Bonuses</string>
-    <string name="flip7_score_preview">Score: %1$d  (%2$d/%3$d cards%4$s)</string>
-    <string name="flip7_bonus_flip7">Flip 7!</string>
-    <string name="flip7_minimum_players">Minimum 3 players required</string>
-    <string name="flip7_maximum_players">Maximum 18 players allowed</string>
-    <string name="flip7_game_over_title">Game Over?</string>
-    <string name="flip7_game_over_confirm">A player reached 200 points. End the game?</string>
-    <string name="flip7_quit_game">Quit Game</string>
-    <string name="flip7_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Free Game -->
-    <string name="freegame_game">Free Game</string>
-    <string name="freegame_round_label">#</string>
-    <string name="freegame_total">Total</string>
-    <string name="freegame_current_round">Round</string>
-    <string name="freegame_quit_game">Quit Game</string>
-    <string name="freegame_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Hanging Gardens Game -->
-    <string name="hanginggardens_game">Hanging Gardens</string>
-    <string name="hanginggardens_edit_entry">Edit (currently %1$d)</string>
-    <string name="hanginggardens_delete_entry">Delete</string>
-    <string name="hanginggardens_finish_game">Finish game</string>
-    <string name="hanginggardens_finish_game_title">Finish the game?</string>
-    <string name="hanginggardens_finish_game_message">This will lock all scores and save the results. Continue?</string>
-    <string name="hanginggardens_minimum_players">Minimum 1 player required</string>
-    <string name="hanginggardens_maximum_players">Maximum 5 players allowed</string>
-    <string name="hanginggardens_quit_game">Quit Game</string>
-    <string name="hanginggardens_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Harmonies Game -->
-    <string name="harmonies_game">Harmonies</string>
-    <string name="harmonies_edit_entry">Edit (currently %1$d)</string>
-    <string name="harmonies_delete_entry">Delete</string>
-    <string name="harmonies_finish_game">Finish game</string>
-    <string name="harmonies_finish_game_title">Finish the game?</string>
-    <string name="harmonies_finish_game_message">This will lock all scores and save the results. Continue?</string>
-    <string name="harmonies_minimum_players">Minimum 1 player required</string>
-    <string name="harmonies_maximum_players">Maximum 4 players allowed</string>
-    <string name="harmonies_quit_game">Quit Game</string>
-    <string name="harmonies_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Ligretto Game -->
-    <string name="ligretto_game">Ligretto</string>
-    <string name="ligretto_round_label">#</string>
-    <string name="ligretto_total">Total</string>
-    <string name="ligretto_played">Played</string>
-    <string name="ligretto_left">Left</string>
-    <string name="ligretto_who_called">Who called "Ligretto!" first?</string>
-    <string name="ligretto_minimum_players">Minimum 2 players required</string>
-    <string name="ligretto_maximum_players">Maximum 12 players allowed</string>
-    <string name="ligretto_game_over_title">Game Over?</string>
-    <string name="ligretto_game_over_confirm">A player reached 99 points. End the game?</string>
-    <string name="ligretto_quit_game">Quit Game</string>
-    <string name="ligretto_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-    
-    <!-- Oh Hell Game -->
-    <string name="ohhell_game">Oh Hell</string>
-    <string name="ohhell_total">Total</string>
-    <string name="ohhell_round_label">R%1$d/%2$d</string>
-    <string name="ohhell_max_cards">max %1$d</string>
-    <string name="ohhell_choose_contract">Choose contract</string>
-    <string name="ohhell_choose_result">Result</string>
-    <string name="ohhell_quit_game">Quit Game</string>
-    <string name="ohhell_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Qwixx -->
-    <string name="qwixx_game">Qwixx</string>
-    <string name="qwixx_total">Total</string>
-    <string name="qwixx_penalty_symbol">✗</string>
-    <string name="qwixx_minimum_players">Minimum 2 players required</string>
-    <string name="qwixx_maximum_players">Maximum 5 players allowed</string>
-    <string name="qwixx_game_over_title">Game Over</string>
-    <string name="qwixx_game_over_penalties">A player has 4 penalties. Game over!</string>
-    <string name="qwixx_game_over_locks">2 colors are locked. Game over!</string>
-    <string name="qwixx_quit_game">Quit Game</string>
-    <string name="qwixx_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-    <string name="qwixx_phase_active_first">%1$s — choose a color (optional)</string>
-    <string name="qwixx_phase_others">%1$s — your turn (tap name to pass)</string>
-    <string name="qwixx_phase_active_second">%1$s — choose again%2$s</string>
-    <string name="qwixx_phase_active_second_mandatory"> (mandatory or penalty)</string>
-
-    <!-- Scrabble Game -->
-    <string name="scrabble_game">Scrabble</string>
-    <string name="scrabble_total">Total</string>
-    <string name="scrabble_enter_score">Enter score</string>
-    <string name="scrabble_score_hint">ex: 24</string>
-    <string name="scrabble_score_invalid">Enter a number between 1 and 999</string>
-    <string name="scrabble_edit_scores">Edit scores</string>
-    <string name="scrabble_edit_scores_hint">Clear a field to delete that score</string>
-    <string name="scrabble_finish_game">Finish game</string>
-    <string name="scrabble_finish_game_title">Finish the game?</string>
-    <string name="scrabble_finish_game_message">Select who went out first and the value of the tiles left on each rack. The end-of-game adjustment is computed automatically, then all scores are locked and the results saved.</string>
-    <string name="scrabble_end_went_out">Went out first</string>
-    <string name="scrabble_end_nobody">Nobody (blocked game)</string>
-    <string name="scrabble_end_rack">Points of the tiles left on each rack</string>
-    <string name="scrabble_minimum_players">Minimum 2 players required</string>
-    <string name="scrabble_maximum_players">Maximum 4 players allowed</string>
-    <string name="scrabble_quit_game">Quit Game</string>
-    <string name="scrabble_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-    
-    <!-- Skyjo Game -->
-    <string name="skyjo_game">Skyjo</string>
-    <string name="skyjo_total">Total</string>
-    <string name="skyjo_who_finished">Who finished the round?</string>
-    <string name="skyjo_enter_score">Enter score</string>
-    <string name="skyjo_minimum_players">Minimum 2 players required</string>
-    <string name="skyjo_maximum_players">Maximum 8 players allowed</string>
-    <string name="skyjo_game_over_title">Game Over?</string>
-    <string name="skyjo_game_over_confirm">A player reached 100 points. End the game?</string>
-    <string name="skyjo_score_hint">ex: -2 or 7</string>
-    <string name="skyjo_quit_game">Quit Game</string>
-    <string name="skyjo_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Tarot Game -->
-    <string name="tarot_game">Tarot</string>
-    <string name="tarot_total">Total</string>
-    <string name="tarot_round_title">Round %1$d</string>
-    <string name="tarot_who_declared">Who declared?</string>
-    <string name="tarot_choose_contract">Contract</string>
-    <string name="tarot_contract_prise">Prise  ∧</string>
-    <string name="tarot_contract_garde">Garde  ∧∧</string>
-    <string name="tarot_contract_garde_sans">Garde Sans  ∧∧∧</string>
-    <string name="tarot_contract_garde_contre">Garde Contre  ∧∧∧∧</string>
-    <string name="tarot_bouts_count">Number of Bouts (Oudlers)</string>
-    <string name="tarot_bouts_0">0 Bout  ○</string>
-    <string name="tarot_bouts_1">1 Bout  ☘</string>
-    <string name="tarot_bouts_2">2 Bouts  ☘☘</string>
-    <string name="tarot_bouts_3">3 Bouts  ☘☘☘</string>
-    <string name="tarot_has_options">Options (Poignée / Petit au Bout / Chelem)</string>
-    <string name="tarot_next">Next →</string>
-    <string name="tarot_back">← Back</string>
-    <string name="tarot_delete_round">Delete round</string>
-    <string name="tarot_called_player">Called player  ❤️</string>
-    <string name="tarot_options_title">Options</string>
-    <string name="tarot_declarer_col">Declarer</string>
-    <string name="tarot_defense_col">Defense</string>
-    <string name="tarot_none">—  None</string>
-    <string name="tarot_poignee">Poignée  🤝</string>
-    <string name="tarot_poignee_simple_sym">Simple  🤝</string>
-    <string name="tarot_poignee_double_sym">Double  🤝🤝</string>
-    <string name="tarot_poignee_triple_sym">Triple  🤝🤝🤝</string>
-    <string name="tarot_petit_au_bout">Petit au Bout  1️⃣</string>
-    <string name="tarot_chelem_label">Chelem  🏆</string>
-    <string name="tarot_chelem_announced_success">🌿 Announced + achieved</string>
-    <string name="tarot_chelem_unannounced_success">🍃 Unannounced, achieved</string>
-    <string name="tarot_chelem_announced_failure">🍂 Announced + failed</string>
-    <string name="tarot_points_made">Points made by the declarer</string>
-    <string name="tarot_points_hint">0–91 pts (threshold: %1$d)</string>
-    <string name="tarot_threshold_info">Need ≥ %1$d pts to win</string>
-    <string name="tarot_minimum_players">3 to 5 players required</string>
-    <string name="tarot_maximum_players">Maximum 5 players allowed</string>
-    <string name="tarot_game_over_title">Game Over?</string>
-    <string name="tarot_game_over_confirm">A player has reached 1000 points. End the game?</string>
-    <string name="tarot_quit_game">Quit Game</string>
-    <string name="tarot_quit_game_message">Are you sure you want to quit? The game will not be saved.</string>
-
-    <!-- Ticket to Ride Game -->
-    <string name="tickettoride_game">Ticket to Ride</string>
-    <string name="tickettoride_edit_entry">Edit (currently %1$d)</string>
-    <string name="tickettoride_delete_entry">Delete</string>
-    <string name="tickettoride_finish_game">Finish game</string>
-    <string name="tickettoride_finish_game_title">Finish the game?</string>
-    <string name="tickettoride_finish_game_message">This will lock all scores and save the results. Continue?</string>
-    <string name="tickettoride_minimum_players">Minimum 2 players required</string>
-    <string name="tickettoride_maximum_players">Maximum 5 players allowed</string>
-    <string name="tickettoride_quit_game">Quit Game</string>
-    <string name="tickettoride_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Wingspan Game -->
-    <string name="wingspan_game">Wingspan</string>
-    <string name="wingspan_minimum_players">Minimum 2 players required</string>
-    <string name="wingspan_maximum_players">Maximum 5 players allowed</string>
-    <string name="wingspan_game_complete">Game Complete?</string>
-    <string name="wingspan_game_complete_message">Are all scores filled in and the game finished?</string>
-    <string name="wingspan_quit_game">Quit Game</string>
-    <string name="wingspan_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
-
-    <!-- Yahtzee Game -->
-    <string name="yahtzee_game">Yahtzee</string>
-    <string name="yahtzee_ones">Ones</string>
-    <string name="yahtzee_twos">Twos</string>
-    <string name="yahtzee_threes">Threes</string>
-    <string name="yahtzee_fours">Fours</string>
-    <string name="yahtzee_fives">Fives</string>
-    <string name="yahtzee_sixes">Sixes</string>
-    <string name="yahtzee_three_kind">Three of a Kind</string>
-    <string name="yahtzee_four_kind">Four of a Kind</string>
-    <string name="yahtzee_full_house">Full House</string>
-    <string name="yahtzee_small_straight">Small Straight</string>
-    <string name="yahtzee_large_straight">Large Straight</string>
-    <string name="yahtzee_yahtzee">Yahtzee</string>
-    <string name="yahtzee_chance">Chance</string>
-    <string name="yahtzee_total">Total</string>
-    <string name="yahtzee_upper_total">Upper Total</string>
-    <string name="yahtzee_bonus">Bonus</string>
-    <string name="yahtzee_lower_total">Lower Total</string>
-    <string name="yahtzee_game_complete">Game Complete?</string>
-    <string name="yahtzee_game_complete_message">Are all scores filled in and the game finished?</string>
-    <string name="yahtzee_game_results">Game Results</string>
-    <string name="yahtzee_winner_message">Winner: %1$s!</string>
-    <string name="yahtzee_draw_message">It\'s a draw!</string>
-    <string name="yahtzee_quit_game">Quit Game</string>
-    <string name="yahtzee_quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
 
     <!-- Statistics -->
     <string name="general_statistics">General Statistics</string>
@@ -389,37 +81,15 @@
     <string name="general_stats_tab_players">By player</string>
     <string name="game_statistics">Game Statistics</string>
     <string name="top_20">Top 20</string>
-    <string name="most_wins_player">Player with most wins: %1$s</string>
-    <string name="best_score_player">Best score: %1$s (%2$d pts)</string>
     <string name="best_score_label">Best Score</string>
     <string name="best_player_label">Best Player</string>
-    <string name="best_ratio_player">Best win ratio: %1$s</string>
-    <string name="games_played">Games played</string>
     <string name="games_info">Total: %1$d | Counted: %2$d</string>
-    <string name="win_percentage">Win percentage</string>
-    <string name="draw_percentage">Draw percentage</string>
-    <string name="loss_percentage">Loss percentage</string>
     <string name="win_percentage_short">Win: %.1f%%</string>
     <string name="draw_percentage_short">Draw: %.1f%%</string>
     <string name="loss_percentage_short">Loss: %.1f%%</string>
-    <string name="best_score">Best score</string>
-    <string name="worst_score">Worst score</string>
     <string name="best_score_short">Best: %1$d</string>
     <string name="worst_score_short">Worst: %1$d</string>
     <string name="wins">wins</string>
-
-    <!-- Settings -->
-    <string name="settings">Settings</string>
-    <string name="language">Language</string>
-    <string name="english">English</string>
-    <string name="french">Français</string>
-    <string name="german">Deutsch</string>
-    <string name="theme">Theme</string>
-    <string name="theme_system">System</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
-    <string name="keep_screen_on">Keep screen on</string>
-    <string name="keep_screen_on_hint">Prevents the screen from turning off and locking while ScoreHub is open.</string>
 
     <!-- Score sheets -->
     <string name="score_sheets_title">Score sheets</string>
@@ -441,29 +111,4 @@
     <string name="score_sheet_next">Next</string>
     <string name="filter_all_games">All games</string>
     <string name="filter_all_players">All players</string>
-
-    <!-- Common -->
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="add">Add</string>
-
-    <!-- ═══════════════════════════════════════════════════════════════ -->
-    <!--  ABOUT — add these entries inside the <resources> block        -->
-    <!-- ═══════════════════════════════════════════════════════════════ -->
-    <string name="about_title">About</string>
-    <string name="about_version">Version %1$s</string>
-    <string name="about_github_button">View on GitHub</string>
-    <string name="about_description">ScoreHub is a simple and intuitive application for tracking board game scores across multiple players.\n\nFeatures:\n• Multi-game support\n• Player management with custom colors\n• Comprehensive statistics and rankings\n• Top 20 high scores leaderboard\n• Win / loss / draw tracking\n• Multi-language support\n• Fully offline\n\nPerfect for board game enthusiasts who want to keep detailed records of their sessions!</string>
-
-    <plurals name="games_count">
-        <item quantity="one">%d game</item>
-        <item quantity="other">%d games</item>
-    </plurals>
-
-    <plurals name="filter_players_hint">
-        <item quantity="one">%d compatible game</item>
-        <item quantity="other">%d compatible games</item>
-    </plurals>
 </resources>

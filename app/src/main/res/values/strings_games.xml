@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by all games (reuse before adding a <game>_ string) -->
+    <string name="quit_game">Quit Game</string>
+    <string name="quit_game_message">Are you sure you want to quit? Game will not be saved.</string>
+    <string name="total">Total</string>
+    <string name="game_over_title">Game Over?</string>
+    <string name="finish_game">Finish game</string>
+    <string name="finish_game_title">Finish the game?</string>
+    <string name="finish_game_message">This will lock all scores and save the results. Continue?</string>
+    <string name="edit_entry">Edit (currently %1$d)</string>
+    <string name="game_complete">Game Complete?</string>
+    <string name="game_complete_message">Are all scores filled in and the game finished?</string>
+    <string name="round_title">Round %1$d</string>
+    <string name="round_label">#</string>
+    <string name="enter_score">Enter score</string>
+    <string name="who_finished">Who finished the round?</string>
+    <string name="hand_score">End of round score</string>
+
+    <!-- 7 Wonders Game -->
+    <string name="sevenwonders_game">7 Wonders</string>
+
+    <!-- Akropolis Game -->
+    <string name="akropolis_game">Akropolis</string>
+    <string name="akropolis_stones">Stones</string>
+    <string name="akropolis_stars">Stars</string>
+    <string name="akropolis_districts">Districts</string>
+    <string name="akropolis_color_blue">Blue</string>
+    <string name="akropolis_color_yellow">Yellow</string>
+    <string name="akropolis_color_red">Red</string>
+    <string name="akropolis_color_purple">Purple</string>
+    <string name="akropolis_color_green">Green</string>
+
+    <!-- Belote Game -->
+    <string name="belote_game">Belote</string>
+    <string name="belote_who_took">Which team took the contract?</string>
+    <string name="belote_capot">Capot (that team won all 8 tricks)</string>
+    <string name="belote_capot_team">Which team achieved the capot?</string>
+    <string name="belote_points_made">Points made by the attacking team</string>
+    <string name="belote_points_hint">0–162</string>
+    <string name="belote_points_error">Enter a value between 0 and 162</string>
+    <string name="belote_belote_label">Belote-Rebelote announced by</string>
+    <string name="belote_team_mode_title">Team assignment</string>
+    <string name="belote_team_mode_random">🎲 Random teams</string>
+    <string name="belote_team_1">Team 1</string>
+    <string name="belote_team_2">Team 2</string>
+    <string name="belote_drag_hint">Drag a player to move them to the other team, or tap "Random teams"</string>
+    <string name="belote_confirm_teams">Start game</string>
+    <string name="belote_teams_error">Each team must have exactly 2 players</string>
+    <string name="belote_game_over_confirm">A team reached 501 points. End the game?</string>
+
+    <!-- Cactus Game -->
+    <string name="cactus_game">Cactus</string>
+    <string name="cactus_enter_score">Enter round score</string>
+    <string name="cactus_game_over_confirm">A player reached 10 points. End the game?</string>
+
+    <!-- Cribbage Game -->
+    <string name="cribbage_game">Cribbage</string>
+    <string name="cribbage_crib_score">Crib score</string>
+
+    <!-- Escoba Game -->
+    <string name="escoba_game">Escoba</string>
+    <string name="escoba_game_over_confirm">A player reached 21 points. End the game?</string>
+
+    <!-- Farkle Game -->
+    <string name="farkle_game">Farkle</string>
+
+    <!-- Flip 7 Game -->
+    <string name="flip7_game">Flip 7</string>
+    <string name="flip7_cards_label">Cards</string>
+    <string name="flip7_bonuses_label">Bonuses</string>
+    <string name="flip7_score_preview">Score: %1$d  (%2$d/%3$d cards%4$s)</string>
+    <string name="flip7_bonus_flip7">Flip 7!</string>
+
+    <!-- Free Game -->
+    <string name="freegame_game">Free Game</string>
+
+    <!-- Hanging Gardens Game -->
+    <string name="hanginggardens_game">Hanging Gardens</string>
+
+    <!-- Harmonies Game -->
+    <string name="harmonies_game">Harmonies</string>
+
+    <!-- Ligretto Game -->
+    <string name="ligretto_game">Ligretto</string>
+    <string name="ligretto_played">Played</string>
+    <string name="ligretto_left">Left</string>
+    <string name="ligretto_who_called">Who called "Ligretto!" first?</string>
+    <string name="ligretto_game_over_confirm">A player reached 99 points. End the game?</string>
+
+    <!-- Oh Hell Game -->
+    <string name="ohhell_game">Oh Hell</string>
+    <string name="ohhell_max_cards">max %1$d</string>
+    <string name="ohhell_choose_contract">Choose contract</string>
+    <string name="ohhell_choose_result">Result</string>
+
+    <!-- Qwixx -->
+    <string name="qwixx_game">Qwixx</string>
+
+    <!-- Scrabble Game -->
+    <string name="scrabble_game">Scrabble</string>
+    <string name="scrabble_score_hint">ex: 24</string>
+    <string name="scrabble_score_invalid">Enter a number between 1 and 999</string>
+    <string name="scrabble_edit_scores">Edit scores</string>
+    <string name="scrabble_edit_scores_hint">Clear a field to delete that score</string>
+    <string name="scrabble_finish_game_message">Select who went out first and the value of the tiles left on each rack. The end-of-game adjustment is computed automatically, then all scores are locked and the results saved.</string>
+    <string name="scrabble_end_went_out">Went out first</string>
+    <string name="scrabble_end_nobody">Nobody (blocked game)</string>
+    <string name="scrabble_end_rack">Points of the tiles left on each rack</string>
+
+    <!-- Skyjo Game -->
+    <string name="skyjo_game">Skyjo</string>
+    <string name="skyjo_game_over_confirm">A player reached 100 points. End the game?</string>
+
+    <!-- Tarot Game -->
+    <string name="tarot_game">Tarot</string>
+    <string name="tarot_who_declared">Who declared?</string>
+    <string name="tarot_choose_contract">Contract</string>
+    <string name="tarot_contract_prise">Prise  ∧</string>
+    <string name="tarot_contract_garde">Garde  ∧∧</string>
+    <string name="tarot_contract_garde_sans">Garde Sans  ∧∧∧</string>
+    <string name="tarot_contract_garde_contre">Garde Contre  ∧∧∧∧</string>
+    <string name="tarot_bouts_count">Number of Bouts (Oudlers)</string>
+    <string name="tarot_bouts_0">0 Bout  ○</string>
+    <string name="tarot_bouts_1">1 Bout  ☘</string>
+    <string name="tarot_bouts_2">2 Bouts  ☘☘</string>
+    <string name="tarot_bouts_3">3 Bouts  ☘☘☘</string>
+    <string name="tarot_has_options">Options (Poignée / Petit au Bout / Chelem)</string>
+    <string name="tarot_next">Next →</string>
+    <string name="tarot_back">← Back</string>
+    <string name="tarot_delete_round">Delete round</string>
+    <string name="tarot_called_player">Called player  ❤️</string>
+    <string name="tarot_options_title">Options</string>
+    <string name="tarot_declarer_col">Declarer</string>
+    <string name="tarot_defense_col">Defense</string>
+    <string name="tarot_none">—  None</string>
+    <string name="tarot_poignee">Poignée  🤝</string>
+    <string name="tarot_poignee_simple_sym">Simple  🤝</string>
+    <string name="tarot_poignee_double_sym">Double  🤝🤝</string>
+    <string name="tarot_poignee_triple_sym">Triple  🤝🤝🤝</string>
+    <string name="tarot_petit_au_bout">Petit au Bout  1️⃣</string>
+    <string name="tarot_chelem_label">Chelem  🏆</string>
+    <string name="tarot_chelem_announced_success">🌿 Announced + achieved</string>
+    <string name="tarot_chelem_unannounced_success">🍃 Unannounced, achieved</string>
+    <string name="tarot_chelem_announced_failure">🍂 Announced + failed</string>
+    <string name="tarot_points_made">Points made by the declarer</string>
+    <string name="tarot_points_hint">0–91 pts (threshold: %1$d)</string>
+    <string name="tarot_threshold_info">Need ≥ %1$d pts to win</string>
+    <string name="tarot_game_over_confirm">A player has reached 1000 points. End the game?</string>
+
+    <!-- Ticket to Ride Game -->
+    <string name="tickettoride_game">Ticket to Ride</string>
+
+    <!-- Wingspan Game -->
+    <string name="wingspan_game">Wingspan</string>
+
+    <!-- Yahtzee Game -->
+    <string name="yahtzee_game">Yahtzee</string>
+    <string name="yahtzee_ones">Ones</string>
+    <string name="yahtzee_twos">Twos</string>
+    <string name="yahtzee_threes">Threes</string>
+    <string name="yahtzee_fours">Fours</string>
+    <string name="yahtzee_fives">Fives</string>
+    <string name="yahtzee_sixes">Sixes</string>
+    <string name="yahtzee_three_kind">Three of a Kind</string>
+    <string name="yahtzee_four_kind">Four of a Kind</string>
+    <string name="yahtzee_full_house">Full House</string>
+    <string name="yahtzee_small_straight">Small Straight</string>
+    <string name="yahtzee_large_straight">Large Straight</string>
+    <string name="yahtzee_yahtzee">Yahtzee</string>
+    <string name="yahtzee_chance">Chance</string>
+    <string name="yahtzee_upper_total">Upper Total</string>
+    <string name="yahtzee_bonus">Bonus</string>
+    <string name="yahtzee_lower_total">Lower Total</string>
+    <string name="yahtzee_game_results">Game Results</string>
+    <string name="yahtzee_winner_message">Winner: %1$s!</string>
+    <string name="yahtzee_draw_message">It\'s a draw!</string>
+</resources>

@@ -475,8 +475,8 @@ class SevenWondersGameActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("✏️ ${ps.playerName}")
             .setItems(arrayOf(
-                getString(R.string.sevenwonders_edit_entry, current),
-                getString(R.string.sevenwonders_delete_entry)
+                getString(R.string.edit_entry, current),
+                getString(R.string.delete)
             )) { _, which ->
                 when (which) {
                     0 -> showGuildValuePicker(ps, slot, current)
@@ -526,8 +526,8 @@ class SevenWondersGameActivity : AppCompatActivity() {
 
     private fun confirmFinishGame() {
         AlertDialog.Builder(this)
-            .setTitle(getString(R.string.sevenwonders_finish_game_title))
-            .setMessage(getString(R.string.sevenwonders_finish_game_message))
+            .setTitle(getString(R.string.finish_game_title))
+            .setMessage(getString(R.string.finish_game_message))
             .setPositiveButton(getString(R.string.yes)) { _, _ ->
                 gameOver = true
                 buildTable()
@@ -612,8 +612,8 @@ class SevenWondersGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.sevenwonders_quit_game)
-            .setMessage(R.string.sevenwonders_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

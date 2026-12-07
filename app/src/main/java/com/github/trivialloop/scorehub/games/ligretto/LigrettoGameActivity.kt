@@ -250,7 +250,7 @@ class LigrettoGameActivity : AppCompatActivity() {
     private fun buildTotalRow(): LinearLayout {
         val row         = makeRow()
         val totalValues = players.map { it.getTotal(rounds) }
-        row.addView(makeRoundLabelCell(getString(R.string.ligretto_total)))
+        row.addView(makeRoundLabelCell(getString(R.string.total)))
 
         players.forEachIndexed { index, player ->
             if (index > 0) row.addView(makeVerticalDivider())
@@ -307,7 +307,7 @@ class LigrettoGameActivity : AppCompatActivity() {
         val maxTotal = players.maxOf { it.getTotal(rounds) }
         if (maxTotal >= SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.ligretto_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.ligretto_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -456,8 +456,8 @@ class LigrettoGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.ligretto_quit_game)
-            .setMessage(R.string.ligretto_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

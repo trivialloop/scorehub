@@ -450,8 +450,8 @@ class AkropolisGameActivity : AppCompatActivity() {
     private fun checkCompletion() {
         if (playerScores.all { it.isComplete() } && !gameOver) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.akropolis_game_complete))
-                .setMessage(getString(R.string.akropolis_game_complete_message))
+                .setTitle(getString(R.string.game_complete))
+                .setMessage(getString(R.string.game_complete_message))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildScoreTable(); saveResultsAndShowSummary()
                 }
@@ -547,8 +547,8 @@ class AkropolisGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.akropolis_quit_game)
-            .setMessage(R.string.akropolis_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

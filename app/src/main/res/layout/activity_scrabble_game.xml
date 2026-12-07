@@ -47,6 +47,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
-        android:text="@string/scrabble_finish_game" />
+        android:text="@string/finish_game" />
 
 </LinearLayout>

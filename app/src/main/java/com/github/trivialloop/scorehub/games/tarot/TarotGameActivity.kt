@@ -234,7 +234,7 @@ class TarotGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(): LinearLayout {
         val row = makeRow(headerRowHeight)
-        row.addView(makeRoundLabelCell(getString(R.string.tarot_total), headerRowHeight))
+        row.addView(makeRoundLabelCell(getString(R.string.total), headerRowHeight))
         val playerIdList = players.map { it.playerId }
         val totals    = players.associate { it.playerId to it.getTotal(rounds, playerIdList) }
         val allTotals = players.map { totals[it.playerId] }
@@ -300,7 +300,7 @@ class TarotGameActivity : AppCompatActivity() {
         } ?: false
 
         val builder = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.tarot_round_title, existingRound?.roundNumber ?: rounds.size + 1))
+            .setTitle(getString(R.string.round_title, existingRound?.roundNumber ?: rounds.size + 1))
             .setView(view)
             .setPositiveButton(getString(R.string.tarot_next), null)
             .setNegativeButton(getString(R.string.cancel), null)
@@ -508,7 +508,7 @@ class TarotGameActivity : AppCompatActivity() {
         val maxTotal = players.maxOf { it.getTotal(rounds, playerIdList) }
         if (maxTotal >= SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.tarot_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.tarot_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -643,8 +643,8 @@ class TarotGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.tarot_quit_game)
-            .setMessage(R.string.tarot_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

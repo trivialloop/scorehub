@@ -282,8 +282,8 @@ class HarmoniesGameActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("✏️ ${player.playerName}")
             .setItems(arrayOf(
-                getString(R.string.harmonies_edit_entry, current),
-                getString(R.string.harmonies_delete_entry)
+                getString(R.string.edit_entry, current),
+                getString(R.string.delete)
             )) { _, which ->
                 when (which) {
                     0 -> showAnimalValuePicker(player, slot, current)
@@ -311,8 +311,8 @@ class HarmoniesGameActivity : AppCompatActivity() {
 
     private fun confirmFinishGame() {
         AlertDialog.Builder(this)
-            .setTitle(getString(R.string.harmonies_finish_game_title))
-            .setMessage(getString(R.string.harmonies_finish_game_message))
+            .setTitle(getString(R.string.finish_game_title))
+            .setMessage(getString(R.string.finish_game_message))
             .setPositiveButton(getString(R.string.yes)) { _, _ ->
                 gameOver = true
                 buildTable()
@@ -394,8 +394,8 @@ class HarmoniesGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.harmonies_quit_game)
-            .setMessage(R.string.harmonies_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

@@ -308,7 +308,7 @@ class CribbageGameActivity : AppCompatActivity() {
         val row       = makeRow()
         val totals    = players.associate { it.playerId to it.getTotal(rounds) }
         val allTotals = players.map { totals[it.playerId] }
-        row.addView(makeRoundLabelCell(getString(R.string.cribbage_total)))
+        row.addView(makeRoundLabelCell(getString(R.string.total)))
 
         players.forEachIndexed { index, player ->
             if (index > 0) row.addView(makeVerticalDivider())
@@ -347,8 +347,8 @@ class CribbageGameActivity : AppCompatActivity() {
 
         val playerName = players.first { it.playerId == playerId }.playerName
         val current    = round.handScores[playerId]
-        val title = if (current != null) "✏️ $playerName — ${getString(R.string.cribbage_hand_score)}"
-                    else "$playerName — ${getString(R.string.cribbage_hand_score)}"
+        val title = if (current != null) "✏️ $playerName — ${getString(R.string.hand_score)}"
+                    else "$playerName — ${getString(R.string.hand_score)}"
 
         showScorePicker(title, MAX_HAND_SCORE, current) { value ->
             round.handScores[playerId] = value
@@ -550,8 +550,8 @@ class CribbageGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.cribbage_quit_game)
-            .setMessage(R.string.cribbage_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

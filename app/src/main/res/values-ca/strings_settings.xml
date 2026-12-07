@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings -->
+    <string name="settings">Configuració</string>
+    <string name="language">Llengua</string>
+    <string name="english">anglès</string>
+    <string name="french">francès</string>
+    <string name="german">alemany</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Clar</string>
+    <string name="theme_dark">Fosc</string>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by all games (reuse before adding a <game>_ string) -->
+    <string name="quit_game">Surt de la partida</string>
+    <string name="quit_game_message">Esteu segur que voleu sortir? La partida no es desarà.</string>
+    <string name="total">Total</string>
+    <string name="game_over_title">S\'ha acabat la partida?</string>
+    <string name="finish_game">Finalitza la partida</string>
+    <string name="finish_game_title">Voleu finalitzar la partida?</string>
+    <string name="finish_game_message">Això bloquejarà totes les puntuacions i desarà els resultats. Voleu continuar?</string>
+    <string name="edit_entry">Edita (actualment %1$d)</string>
+    <string name="game_complete">La partida ha acabat?</string>
+    <string name="game_complete_message">S\'han omplert totes les puntuacions i s\'ha finalitzat la partida?</string>
+    <string name="round_title">Ronda %1$d</string>
+    <string name="round_label">#</string>
+    <string name="enter_score">Introduïu la puntuació</string>
+    <string name="who_finished">Qui ha acabat la ronda?</string>
+    <string name="hand_score">Final de la puntuació de la ronda</string>
+
+    <!-- 7 Wonders Game -->
+    <string name="sevenwonders_game">7 Wonders</string>
+
+    <!-- Akropolis Game -->
+    <string name="akropolis_game">Akropolis</string>
+    <string name="akropolis_stones">Pedres</string>
+    <string name="akropolis_stars">Estrelles</string>
+    <string name="akropolis_districts">Districtes</string>
+    <string name="akropolis_color_blue">Blau</string>
+    <string name="akropolis_color_yellow">Groc</string>
+    <string name="akropolis_color_red">Vermell</string>
+    <string name="akropolis_color_purple">Porpra</string>
+    <string name="akropolis_color_green">Verd</string>
+
+    <!-- Belote Game -->
+    <string name="belote_game">Belote</string>
+    <string name="belote_points_made">Punts fets per l\'equip atacant</string>
+    <string name="belote_points_hint">0–162</string>
+    <string name="belote_points_error">Introduïu un valor entre 0 i 162</string>
+    <string name="belote_belote_label">Belote-Rebelote anunciat per</string>
+    <string name="belote_team_mode_title">Assignació de l\'equip</string>
+    <string name="belote_team_mode_random">Equips aleatoris</string>
+    <string name="belote_team_1">Equip 1</string>
+    <string name="belote_team_2">Equip 2</string>
+    <string name="belote_confirm_teams">Inicia la partida</string>
+    <string name="belote_teams_error">Cada equip ha de tenir exactament 2 jugadors</string>
+    <string name="belote_game_over_confirm">Un equip ha arribat a 501 punts. Voleu finalitzar la partida?</string>
+
+    <!-- Cactus Game -->
+    <string name="cactus_game">Cactus</string>
+    <string name="cactus_enter_score">Introduïu la puntuació de la ronda</string>
+    <string name="cactus_game_over_confirm">Un jugador ha arribat a 10 punts. Voleu finalitzar la partida?</string>
+
+    <!-- Cribbage Game -->
+    <string name="cribbage_game">Cribbage</string>
+
+    <!-- Escoba Game -->
+    <string name="escoba_game">Escoba</string>
+    <string name="escoba_game_over_confirm">Un jugador ha arribat a 21 punts. Voleu finalitzar la partida?</string>
+
+    <!-- Farkle Game -->
+    <string name="farkle_game">Farkle</string>
+
+    <!-- Flip 7 Game -->
+    <string name="flip7_game">Flip 7</string>
+    <string name="flip7_cards_label">Targetes</string>
+    <string name="flip7_bonuses_label">Bonificacions</string>
+    <string name="flip7_score_preview">Puntuació: %1$d (%2$d/%3$d targetes%4$s)</string>
+    <string name="flip7_bonus_flip7">Flip 7!</string>
+
+    <!-- Free Game -->
+    <string name="freegame_game">Joc lliure</string>
+
+    <!-- Harmonies Game -->
+    <string name="harmonies_game">Harmonies</string>
+
+    <!-- Ligretto Game -->
+    <string name="ligretto_game">Ligretto</string>
+    <string name="ligretto_played">Jugat</string>
+    <string name="ligretto_left">Esquerra</string>
+    <string name="ligretto_who_called">Qui ha cridat en Ligretto! primer?</string>
+    <string name="ligretto_game_over_confirm">Un jugador ha arribat als 99 punts. Voleu finalitzar la partida?</string>
+
+    <!-- Oh Hell Game -->
+    <string name="ohhell_game">Oh Hell</string>
+    <string name="ohhell_max_cards">màxim %1$d</string>
+    <string name="ohhell_choose_contract">Trieu el contracte</string>
+    <string name="ohhell_choose_result">Resultat</string>
+
+    <!-- Qwixx -->
+    <string name="qwixx_game">Qwixx</string>
+
+    <!-- Scrabble Game -->
+    <string name="scrabble_game">Scrabble</string>
+    <string name="scrabble_score_hint">ex: 24</string>
+    <string name="scrabble_score_invalid">Introduïu un nombre entre 1 i 999</string>
+    <string name="scrabble_edit_scores">Edita les puntuacions</string>
+    <string name="scrabble_end_nobody">Ningú (partida bloquejada)</string>
+    <string name="scrabble_end_rack">Punts de les fitxes que queden en cada faristol</string>
+
+    <!-- Skyjo Game -->
+    <string name="skyjo_game">Skyjo</string>
+
+    <!-- Tarot Game -->
+    <string name="tarot_game">Tarot</string>
+    <string name="tarot_choose_contract">Contracte</string>
+    <string name="tarot_next">Endavant →</string>
+    <string name="tarot_back">← Enrere</string>
+    <string name="tarot_delete_round">Suprimeix la ronda</string>
+    <string name="tarot_called_player">Jugador cridat ❤️</string>
+    <string name="tarot_options_title">Opcions</string>
+    <string name="tarot_defense_col">Defensa</string>
+    <string name="tarot_none">— Cap</string>
+    <string name="tarot_poignee_simple_sym">Simple 🤝</string>
+    <string name="tarot_poignee_double_sym">Doble 🤝🤝</string>
+    <string name="tarot_poignee_triple_sym">Triple 🤝🤝🤝</string>
+    <string name="tarot_chelem_announced_success">🌿 Anunciat + aconseguit</string>
+    <string name="tarot_chelem_announced_failure">🍂 Anunciat + no aconseguit</string>
+    <string name="tarot_threshold_info">Calen ≥ %1$d pts per a guanyar</string>
+
+    <!-- Ticket to Ride Game -->
+    <string name="tickettoride_game">Ticket to Ride</string>
+
+    <!-- Wingspan Game -->
+    <string name="wingspan_game">Wingspan</string>
+
+    <!-- Yahtzee Game -->
+    <string name="yahtzee_game">Carrera de daus</string>
+    <string name="yahtzee_ones">Un</string>
+    <string name="yahtzee_twos">Dos</string>
+    <string name="yahtzee_threes">Tres</string>
+    <string name="yahtzee_fours">Quatre</string>
+    <string name="yahtzee_fives">Cinc</string>
+    <string name="yahtzee_sixes">Sis</string>
+    <string name="yahtzee_yahtzee">Cursa de daus</string>
+    <string name="yahtzee_upper_total">Total superior</string>
+    <string name="yahtzee_lower_total">Total inferior</string>
+    <string name="yahtzee_game_results">Resultats de la partida</string>
+    <string name="yahtzee_winner_message">Guanyador: %1$s!</string>
+    <string name="yahtzee_draw_message">És un empat!</string>
+</resources>

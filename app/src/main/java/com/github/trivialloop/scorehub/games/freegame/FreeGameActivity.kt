@@ -219,7 +219,7 @@ class FreeGameActivity : AppCompatActivity() {
 
     private fun buildHeaderRow(): LinearLayout {
         val row = makeRow(HEADER_ROW_DP)
-        row.addView(makeLabelCell(getString(R.string.freegame_round_label), HEADER_ROW_DP))
+        row.addView(makeLabelCell(getString(R.string.round_label), HEADER_ROW_DP))
         for (player in players) {
             val isActive = isRoundActive && player.playerId == activePlayerId
             row.addView(makePlayerNameCell(player, isActive))
@@ -319,7 +319,7 @@ class FreeGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(allTotals: List<Int>): LinearLayout {
         val row = makeRow(TOTAL_ROW_DP)
-        row.addView(makeLabelCell(getString(R.string.freegame_total), TOTAL_ROW_DP))
+        row.addView(makeLabelCell(getString(R.string.total), TOTAL_ROW_DP))
         for ((_, total) in allTotals.withIndex()) {
             val role = ScoreColorRole(total, allTotals, higherIsBetter = true)
             val textColor = when (role) {
@@ -448,8 +448,8 @@ class FreeGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.freegame_quit_game)
-            .setMessage(R.string.freegame_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ ->
                 commitHandler.removeCallbacks(commitRunnable)
                 finish()

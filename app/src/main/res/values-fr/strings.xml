@@ -33,8 +33,29 @@
     <string name="filter_active_players">%1$d joueurs</string>
     <string name="filter_active_summary">Filtres : %1$s</string>
 
+    <!-- Common -->
+    <string name="delete">Supprimer</string>
+    <string name="edit">Modifier</string>
+    <string name="save">Enregistrer</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="add">Ajouter</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_github_button">Voir sur GitHub</string>
+    <string name="about_description">ScoreHub est une application simple et intuitive pour suivre les scores de jeux de société sur plusieurs joueurs.\n\nFonctionnalités :\n• Support multi-jeux\n• Gestion des joueurs avec couleurs personnalisées\n• Statistiques complètes et classements\n• Tableau des 20 meilleurs scores\n• Suivi des victoires / défaites / égalités\n• Support multilingue\n• Entièrement hors ligne\n\nParfait pour les amateurs de jeux de société qui souhaitent conserver des enregistrements détaillés de leurs sessions !</string>
+    <plurals name="games_count">
+        <item quantity="one">%d partie</item>
+        <item quantity="other">%d parties</item>
+    </plurals>
+    <plurals name="filter_players_hint">
+        <item quantity="one">%d jeu compatible</item>
+        <item quantity="other">%d jeux compatibles</item>
+    </plurals>
+
     <!-- Player Selection -->
-    <string name="player_selection_title">Sélection des joueurs</string>
     <string name="selected_players">Joueurs sélectionnés</string>
     <string name="add_player">Ajouter un joueur</string>
     <string name="player_name">Nom du joueur</string>
@@ -42,10 +63,6 @@
     <string name="select_color">Sélectionnez une couleur</string>
     <string name="selected_color_preview">Couleur sélectionnée</string>
     <string name="start_game">Démarrer la partie</string>
-    <string name="minimum_two_players">Minimum 2 joueurs requis</string>
-    <string name="minimum_one_player">Minimum 1 joueur requis</string>
-    <string name="player_already_added">Joueur déjà ajouté</string>
-    <string name="player_already_exists">Le joueur existe déjà dans la liste</string>
     <string name="player_name_already_exists">Un joueur avec ce nom existe déjà</string>
     <string name="player_name_empty">Le nom du joueur ne peut pas être vide</string>
     <string name="player_added">Joueur %1$s ajouté</string>
@@ -53,374 +70,28 @@
     <string name="player_deleted">Joueur %1$s supprimé</string>
     <string name="player_count_min_error">Minimum %1$d joueurs requis (max. %2$d)</string>
     <string name="player_count_max_error">Maximum %2$d joueurs autorisés (min. %1$d)</string>
-    <string name="delete">Supprimer</string>
-    <string name="edit">Modifier</string>
     <string name="edit_player">Modifier le joueur</string>
-    <string name="save">Enregistrer</string>
     <string name="delete_player">Supprimer le joueur</string>
     <string name="delete_player_message">Êtes-vous sûr de vouloir supprimer %1$s ? Cela supprimera toutes ses statistiques.</string>
     <string name="reorder">Réorganiser</string>
 
-    <!-- 7 Wonders Game -->
-    <string name="sevenwonders_game">7 Wonders</string>
-    <string name="sevenwonders_edit_entry">Modifier (actuellement %1$d)</string>
-    <string name="sevenwonders_delete_entry">Supprimer</string>
-    <string name="sevenwonders_finish_game">Terminer la partie</string>
-    <string name="sevenwonders_finish_game_title">Terminer la partie ?</string>
-    <string name="sevenwonders_finish_game_message">Ceci verrouille tous les scores et enregistre les résultats. Continuer ?</string>
-    <string name="sevenwonders_minimum_players">Minimum 3 joueurs requis</string>
-    <string name="sevenwonders_maximum_players">Maximum 7 joueurs autorisés</string>
-    <string name="sevenwonders_quit_game">Quitter la partie</string>
-    <string name="sevenwonders_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Akropolis Game -->
-    <string name="akropolis_game">Akropolis</string>
-    <string name="akropolis_total">Total</string>
-    <string name="akropolis_stones">Pierres</string>
-    <string name="akropolis_stars">Étoiles</string>
-    <string name="akropolis_districts">Quartiers</string>
-    <string name="akropolis_stars_hint">★</string>
-    <string name="akropolis_districts_hint">⬡</string>
-    <string name="akropolis_color_blue">Bleu</string>
-    <string name="akropolis_color_yellow">Jaune</string>
-    <string name="akropolis_color_red">Rouge</string>
-    <string name="akropolis_color_purple">Violet</string>
-    <string name="akropolis_color_green">Vert</string>
-    <string name="akropolis_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="akropolis_maximum_players">Maximum 4 joueurs autorisés</string>
-    <string name="akropolis_game_complete">Partie terminée ?</string>
-    <string name="akropolis_game_complete_message">Tous les scores sont-ils remplis et la partie est-elle terminée ?</string>
-    <string name="akropolis_quit_game">Quitter la partie</string>
-    <string name="akropolis_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Belote -->
-    <string name="belote_game">Belote</string>
-    <string name="belote_total">Total</string>
-    <string name="belote_round_title">Manche %1$d</string>
-    <string name="belote_who_took">Quelle équipe a pris ?</string>
-    <string name="belote_capot">Capot (cette équipe a remporté les 8 plis)</string>
-    <string name="belote_capot_team">Quelle équipe est capot ?</string>
-    <string name="belote_points_made">Points réalisés par l\'équipe preneuse</string>
-    <string name="belote_points_hint">0–162</string>
-    <string name="belote_points_error">Entrez une valeur entre 0 et 162</string>
-    <string name="belote_belote_label">Belote-Rebelote annoncée par</string>
-    <string name="belote_team_mode_title">Composition des équipes</string>
-    <string name="belote_team_mode_random">🎲 Équipes aléatoires</string>
-    <string name="belote_team_mode_manual">✋ Choisir les équipes</string>
-    <string name="belote_team_1">Équipe 1</string>
-    <string name="belote_team_2">Équipe 2</string>
-    <string name="belote_drag_hint">Glissez un joueur pour le faire passer dans l\'autre équipe, ou appuyez sur « Équipes aléatoires »</string>    <string name="belote_confirm_teams">Démarrer la partie</string>
-    <string name="belote_teams_error">Chaque équipe doit avoir exactement 2 joueurs</string>
-    <string name="belote_game_over_title">Fin de partie ?</string>
-    <string name="belote_game_over_confirm">Une équipe a atteint 501 points. Terminer la partie ?</string>
-    <string name="belote_quit_game">Quitter la partie</string>
-    <string name="belote_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Cactus Game -->
-    <string name="cactus_game">Cactus</string>
-    <string name="cactus_total">Total</string>
-    <string name="cactus_who_finished">Qui a terminé la manche ?</string>
-    <string name="cactus_enter_score">Entrer le score de la manche</string>
-    <string name="cactus_score_hint">0–40</string>
-    <string name="cactus_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="cactus_maximum_players">Maximum 8 joueurs autorisés</string>
-    <string name="cactus_game_over_title">Fin de partie ?</string>
-    <string name="cactus_game_over_confirm">Un joueur a atteint 10 points. Terminer la partie ?</string>
-    <string name="cactus_best_score_short">Meilleur : %1$d</string>
-    <string name="cactus_worst_score_short">Pire : %1$d</string>
-    <string name="cactus_quit_game">Quitter la partie</string>
-    <string name="cactus_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Cribbage Game -->
-    <string name="cribbage_game">Cribbage</string>
-    <string name="cribbage_round_label">#</string>
-    <string name="cribbage_total">Total</string>
-    <string name="cribbage_in_play">En jeu</string>
-    <string name="cribbage_hand">Fin de manche</string>
-    <string name="cribbage_crib">Crib</string>
-    <string name="cribbage_hand_score">Score de fin de manche</string>
-    <string name="cribbage_crib_score">Score du crib</string>
-    <string name="cribbage_minimum_players">Exactement 2 joueurs requis</string>
-    <string name="cribbage_maximum_players">Exactement 2 joueurs requis</string>
-    <string name="cribbage_quit_game">Quitter la partie</string>
-    <string name="cribbage_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Escoba Game -->
-    <string name="escoba_game">Escoba</string>
-    <string name="escoba_round_label">#</string>
-    <string name="escoba_total">Total</string>
-    <string name="escoba_in_play">En jeu</string>
-    <string name="escoba_hand">Fin de manche</string>
-    <string name="escoba_hand_score">Score de fin de manche</string>
-    <string name="escoba_enter_score">Entrer le score</string>
-    <string name="escoba_score_hint">0–20</string>
-    <string name="escoba_minimum_players">Exactement 2 joueurs requis</string>
-    <string name="escoba_maximum_players">Exactement 2 joueurs requis</string>
-    <string name="escoba_game_over_title">Fin de partie ?</string>
-    <string name="escoba_game_over_confirm">Un joueur a atteint 21 points. Terminer la partie ?</string>
-    <string name="escoba_quit_game">Quitter la partie</string>
-    <string name="escoba_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Farkle Game -->
-    <string name="farkle_game">Farkle</string>
-    <string name="farkle_total">Total</string>
-    <string name="farkle_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="farkle_maximum_players">Maximum 8 joueurs autorisés</string>
-    <string name="farkle_game_over_title">Fin de partie ?</string>
-    <string name="farkle_game_over_confirm">Un joueur a atteint 10 000 points. Terminer la partie ?</string>
-    <string name="farkle_quit_game">Quitter la partie</string>
-    <string name="farkle_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-    <string name="farkle_score_hint">Score (ex: 300)</string>
-    <string name="farkle_farkle_label">Farkle</string>
-
-    <!-- Flip 7 Game -->
-    <string name="flip7_game">Flip 7</string>
-    <string name="flip7_total">Total</string>
-    <string name="flip7_cards_label">Cartes</string>
-    <string name="flip7_bonuses_label">Bonus</string>
-    <string name="flip7_score_preview">Score : %1$d  (%2$d/%3$d cartes%4$s)</string>
-    <string name="flip7_bonus_flip7">Flip 7 !</string>
-    <string name="flip7_minimum_players">Minimum 3 joueurs requis</string>
-    <string name="flip7_maximum_players">Maximum 18 joueurs autorisés</string>
-    <string name="flip7_game_over_title">Fin de partie ?</string>
-    <string name="flip7_game_over_confirm">Un joueur a atteint 200 points. Terminer la partie ?</string>
-    <string name="flip7_quit_game">Quitter la partie</string>
-    <string name="flip7_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Jeu Libre -->
-    <string name="freegame_game">Jeu Libre</string>
-    <string name="freegame_round_label">#</string>
-    <string name="freegame_total">Total</string>
-    <string name="freegame_current_round">Manche</string>
-    <string name="freegame_quit_game">Quitter la partie</string>
-    <string name="freegame_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-    
-    <!-- Les Jardins Suspendus -->
-    <string name="hanginggardens_game">Les Jardins Suspendus</string>
-    <string name="hanginggardens_edit_entry">Modifier (actuellement %1$d)</string>
-    <string name="hanginggardens_delete_entry">Supprimer</string>
-    <string name="hanginggardens_finish_game">Terminer la partie</string>
-    <string name="hanginggardens_finish_game_title">Terminer la partie ?</string>
-    <string name="hanginggardens_finish_game_message">Ceci verrouille tous les scores et enregistre les résultats. Continuer ?</string>
-    <string name="hanginggardens_minimum_players">Minimum 1 joueur requis</string>
-    <string name="hanginggardens_maximum_players">Maximum 5 joueurs autorisés</string>
-    <string name="hanginggardens_quit_game">Quitter la partie</string>
-    <string name="hanginggardens_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Harmonies Game -->
-    <string name="harmonies_game">Harmonies</string>
-    <string name="harmonies_edit_entry">Modifier (actuellement %1$d)</string>
-    <string name="harmonies_delete_entry">Supprimer</string>
-    <string name="harmonies_finish_game">Terminer la partie</string>
-    <string name="harmonies_finish_game_title">Terminer la partie ?</string>
-    <string name="harmonies_finish_game_message">Ceci verrouille tous les scores et enregistre les résultats. Continuer ?</string>
-    <string name="harmonies_minimum_players">Minimum 1 joueur requis</string>
-    <string name="harmonies_maximum_players">Maximum 4 joueurs autorisés</string>
-    <string name="harmonies_quit_game">Quitter la partie</string>
-    <string name="harmonies_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Jeu Ligretto -->
-    <string name="ligretto_game">Ligretto</string>
-    <string name="ligretto_round_label">#</string>
-    <string name="ligretto_total">Total</string>
-    <string name="ligretto_played">Jouées</string>
-    <string name="ligretto_left">Restantes</string>
-    <string name="ligretto_who_called">Qui a crié « Ligretto ! » en premier ?</string>
-    <string name="ligretto_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="ligretto_maximum_players">Maximum 12 joueurs autorisés</string>
-    <string name="ligretto_game_over_title">Fin de partie ?</string>
-    <string name="ligretto_game_over_confirm">Un joueur a atteint 99 points. Terminer la partie ?</string>
-    <string name="ligretto_quit_game">Quitter la partie</string>
-    <string name="ligretto_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Oh Hell Game -->
-    <string name="ohhell_game">Ascenseur</string>
-    <string name="ohhell_total">Total</string>
-    <string name="ohhell_round_label">M%1$d/%2$d</string>
-    <string name="ohhell_max_cards">max %1$d</string>
-    <string name="ohhell_choose_contract">Choisir le contrat</string>
-    <string name="ohhell_choose_result">Résultat</string>
-    <string name="ohhell_quit_game">Quitter la partie</string>
-    <string name="ohhell_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Qwixx -->
-    <string name="qwixx_game">Qwixx</string>
-    <string name="qwixx_total">Total</string>
-    <string name="qwixx_penalty_symbol">✗</string>
-    <string name="qwixx_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="qwixx_maximum_players">Maximum 5 joueurs autorisés</string>
-    <string name="qwixx_game_over_title">Fin de partie</string>
-    <string name="qwixx_game_over_penalties">Un joueur a 4 malus. Fin de partie !</string>
-    <string name="qwixx_game_over_locks">2 couleurs sont verrouillées. Fin de partie !</string>
-    <string name="qwixx_quit_game">Quitter la partie</string>
-    <string name="qwixx_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-    <string name="qwixx_phase_active_first">%1$s — choisir une couleur (optionnel)</string>
-    <string name="qwixx_phase_others">%1$s — votre tour (appuyez sur le nom pour passer)</string>
-    <string name="qwixx_phase_active_second">%1$s — choisir à nouveau%2$s</string>
-    <string name="qwixx_phase_active_second_mandatory"> (obligatoire ou malus)</string>
-
-    <!-- Jeu Scrabble -->
-    <string name="scrabble_game">Scrabble</string>
-    <string name="scrabble_total">Total</string>
-    <string name="scrabble_enter_score">Entrer le score</string>
-    <string name="scrabble_score_hint">ex : 24</string>
-    <string name="scrabble_score_invalid">Entrez un nombre entre 1 et 999</string>
-    <string name="scrabble_edit_scores">Modifier les scores</string>
-    <string name="scrabble_edit_scores_hint">Videz un champ pour supprimer ce score</string>
-    <string name="scrabble_finish_game">Terminer la partie</string>
-    <string name="scrabble_finish_game_title">Terminer la partie ?</string>
-    <string name="scrabble_finish_game_message">Indiquez qui a posé toutes ses lettres en premier et la valeur des lettres restant sur chaque chevalet. L\'ajustement de fin de partie est calculé automatiquement, puis les scores sont verrouillés et les résultats enregistrés.</string>
-    <string name="scrabble_end_went_out">A terminé en premier</string>
-    <string name="scrabble_end_nobody">Personne (partie bloquée)</string>
-    <string name="scrabble_end_rack">Points des lettres restant sur chaque chevalet</string>
-    <string name="scrabble_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="scrabble_maximum_players">Maximum 4 joueurs autorisés</string>
-    <string name="scrabble_quit_game">Quitter la partie</string>
-    <string name="scrabble_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Skyjo Game -->
-    <string name="skyjo_game">Skyjo</string>
-    <string name="skyjo_total">Total</string>
-    <string name="skyjo_who_finished">Qui a terminé la manche ?</string>
-    <string name="skyjo_enter_score">Entrer le score</string>
-    <string name="skyjo_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="skyjo_maximum_players">Maximum 8 joueurs autorisés</string>
-    <string name="skyjo_game_over_title">Fin de partie ?</string>
-    <string name="skyjo_game_over_confirm">Un joueur a atteint 100 points. Terminer la partie ?</string>
-    <string name="skyjo_score_hint">ex: -2 or 7</string>
-    <string name="skyjo_quit_game">Quitter la partie</string>
-    <string name="skyjo_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Tarot Game -->
-    <string name="tarot_game">Tarot</string>
-    <string name="tarot_total">Total</string>
-    <string name="tarot_round_title">Manche %1$d</string>
-    <string name="tarot_who_declared">Qui a pris ?</string>
-    <string name="tarot_choose_contract">Contrat</string>
-    <string name="tarot_contract_prise">Prise  ∧</string>
-    <string name="tarot_contract_garde">Garde  ∧∧</string>
-    <string name="tarot_contract_garde_sans">Garde Sans  ∧∧∧</string>
-    <string name="tarot_contract_garde_contre">Garde Contre  ∧∧∧∧</string>
-    <string name="tarot_bouts_count">Nombre de Bouts (Oudlers)</string>
-    <string name="tarot_bouts_0">0 Bout  ○</string>
-    <string name="tarot_bouts_1">1 Bout  ☘</string>
-    <string name="tarot_bouts_2">2 Bouts  ☘☘</string>
-    <string name="tarot_bouts_3">3 Bouts  ☘☘☘</string>
-    <string name="tarot_has_options">Options (Poignée / Petit au Bout / Chelem)</string>
-    <string name="tarot_next">Suivant →</string>
-    <string name="tarot_back">← Retour</string>
-    <string name="tarot_delete_round">Supprimer la manche</string>
-    <string name="tarot_called_player">Joueur appelé  ❤️</string>
-    <string name="tarot_options_title">Options</string>
-    <string name="tarot_declarer_col">Preneur</string>
-    <string name="tarot_defense_col">Défense</string>
-    <string name="tarot_none">—  Aucun</string>
-    <string name="tarot_poignee">Poignée  🤝</string>
-    <string name="tarot_poignee_simple_sym">Simple  🤝</string>
-    <string name="tarot_poignee_double_sym">Double  🤝🤝</string>
-    <string name="tarot_poignee_triple_sym">Triple  🤝🤝🤝</string>
-    <string name="tarot_petit_au_bout">Petit au Bout  1️⃣</string>
-    <string name="tarot_chelem_label">Chelem  🏆</string>
-    <string name="tarot_chelem_announced_success">🌿 Annoncé et réalisé</string>
-    <string name="tarot_chelem_unannounced_success">🍃 Non annoncé, réalisé</string>
-    <string name="tarot_chelem_announced_failure">🍂 Annoncé et échoué</string>
-    <string name="tarot_points_made">Points réalisés par le preneur</string>
-    <string name="tarot_points_hint">0–91 pts (seuil : %1$d)</string>
-    <string name="tarot_threshold_info">Il faut ≥ %1$d pts pour gagner</string>
-    <string name="tarot_minimum_players">3 à 5 joueurs requis</string>
-    <string name="tarot_maximum_players">Maximum 5 joueurs autorisés</string>
-    <string name="tarot_game_over_title">Fin de partie ?</string>
-    <string name="tarot_game_over_confirm">Un joueur a atteint 1000 points. Terminer la partie ?</string>
-    <string name="tarot_quit_game">Quitter la partie</string>
-    <string name="tarot_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Jeu Les Aventuriers du Rail -->
-    <string name="tickettoride_game">Les Aventuriers du Rail</string>
-    <string name="tickettoride_edit_entry">Modifier (actuellement %1$d)</string>
-    <string name="tickettoride_delete_entry">Supprimer</string>
-    <string name="tickettoride_finish_game">Terminer la partie</string>
-    <string name="tickettoride_finish_game_title">Terminer la partie ?</string>
-    <string name="tickettoride_finish_game_message">Ceci verrouille tous les scores et enregistre les résultats. Continuer ?</string>
-    <string name="tickettoride_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="tickettoride_maximum_players">Maximum 5 joueurs autorisés</string>
-    <string name="tickettoride_quit_game">Quitter la partie</string>
-    <string name="tickettoride_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Wingspan Game -->
-    <string name="wingspan_game">Wingspan</string>
-    <string name="wingspan_minimum_players">Minimum 2 joueurs requis</string>
-    <string name="wingspan_maximum_players">Maximum 5 joueurs autorisés</string>
-    <string name="wingspan_game_complete">Partie terminée ?</string>
-    <string name="wingspan_game_complete_message">Tous les scores sont-ils remplis et la partie est-elle terminée ?</string>
-    <string name="wingspan_quit_game">Quitter la partie</string>
-    <string name="wingspan_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
-    <!-- Yahtzee Game -->
-    <string name="yahtzee_game">Yams</string>
-    <string name="yahtzee_ones">Un</string>
-    <string name="yahtzee_twos">Deux</string>
-    <string name="yahtzee_threes">Trois</string>
-    <string name="yahtzee_fours">Quatre</string>
-    <string name="yahtzee_fives">Cinq</string>
-    <string name="yahtzee_sixes">Six</string>
-    <string name="yahtzee_three_kind">Brelan</string>
-    <string name="yahtzee_four_kind">Carré</string>
-    <string name="yahtzee_full_house">Full</string>
-    <string name="yahtzee_small_straight">Petite suite</string>
-    <string name="yahtzee_large_straight">Grande suite</string>
-    <string name="yahtzee_yahtzee">Yams</string>
-    <string name="yahtzee_chance">Chance</string>
-    <string name="yahtzee_total">Total</string>
-    <string name="yahtzee_upper_total">Total supérieur</string>
-    <string name="yahtzee_bonus">Bonus</string>
-    <string name="yahtzee_lower_total">Total inférieur</string>
-    <string name="yahtzee_game_complete">Partie terminée ?</string>
-    <string name="yahtzee_game_complete_message">Tous les scores sont-ils remplis et la partie est-elle terminée ?</string>
-    <string name="yahtzee_game_results">Résultats de la partie</string>
-    <string name="yahtzee_winner_message">Vainqueur : %1$s !</string>
-    <string name="yahtzee_draw_message">Match nul !</string>
-    <string name="yahtzee_quit_game">Quitter la partie</string>
-    <string name="yahtzee_quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
-
     <!-- Statistics -->
+    <string name="general_statistics">Statistiques générales</string>
     <string name="general_stats_tab_games">Par jeu</string>
     <string name="general_stats_tab_players">Par joueur</string>
-    <string name="general_statistics">Statistiques générales</string>
     <string name="game_statistics">Statistiques du jeu</string>
     <string name="top_20">Top 20</string>
-    <string name="most_wins_player">Joueur avec le plus de victoires : %1$s</string>
-    <string name="best_score_player">Meilleur score : %1$s (%2$d pts)</string>
     <string name="best_score_label">Meilleur Score</string>
     <string name="best_player_label">Meilleur Joueur</string>
-    <string name="best_ratio_player">Meilleur ratio de victoire : %1$s</string>
-    <string name="games_played">Parties jouées</string>
     <string name="games_info">Total : %1$d | Comptées : %2$d</string>
-    <string name="win_percentage">Pourcentage de victoires</string>
-    <string name="draw_percentage">Pourcentage de nuls</string>
-    <string name="loss_percentage">Pourcentage de défaites</string>
     <string name="win_percentage_short">Victoire : %.1f%%</string>
     <string name="draw_percentage_short">Nul : %.1f%%</string>
     <string name="loss_percentage_short">Défaite : %.1f%%</string>
-    <string name="best_score">Meilleur score</string>
-    <string name="worst_score">Pire score</string>
     <string name="best_score_short">Meilleur : %1$d</string>
     <string name="worst_score_short">Pire : %1$d</string>
     <string name="wins">victoires</string>
 
-    <!-- Settings -->
-    <string name="settings">Paramètres</string>
-    <string name="language">Langue</string>
-    <string name="english">English</string>
-    <string name="french">Français</string>
-    <string name="german">Deutsch</string>
-    <string name="theme">Thème</string>
-    <string name="theme_system">Système</string>
-    <string name="theme_light">Clair</string>
-    <string name="theme_dark">Sombre</string>
-    <string name="keep_screen_on">Garder l\'écran allumé</string>
-    <string name="keep_screen_on_hint">Empêche l\'écran de s\'éteindre et de se verrouiller tant que ScoreHub est ouvert.</string>
-
-    <!-- Feuilles de score -->
+    <!-- Score sheets -->
     <string name="score_sheets_title">Feuilles de score</string>
     <string name="score_sheets_empty">Aucune feuille de score enregistrée.\nLes parties terminées sont conservées ici.</string>
     <string name="score_sheets_empty_game">Aucune feuille de score enregistrée pour ce jeu.\nLes parties terminées sont conservées ici.</string>
@@ -440,27 +111,4 @@
     <string name="score_sheet_next">Suivante</string>
     <string name="filter_all_games">Tous les jeux</string>
     <string name="filter_all_players">Tous les joueurs</string>
-
-    <!-- Common -->
-    <string name="yes">Oui</string>
-    <string name="no">Non</string>
-    <string name="ok">OK</string>
-    <string name="cancel">Annuler</string>
-    <string name="add">Ajouter</string>
-
-    <!-- ═══════════════════════════════════════════════════════════════ -->
-    <!--  ABOUT — add these entries inside the <resources> block        -->
-    <!-- ═══════════════════════════════════════════════════════════════ -->
-    <string name="about_title">À propos</string>
-    <string name="about_version">Version %1$s</string>
-    <string name="about_github_button">Voir sur GitHub</string>
-    <string name="about_description">ScoreHub est une application simple et intuitive pour suivre les scores de jeux de société sur plusieurs joueurs.\n\nFonctionnalités :\n• Support multi-jeux\n• Gestion des joueurs avec couleurs personnalisées\n• Statistiques complètes et classements\n• Tableau des 20 meilleurs scores\n• Suivi des victoires / défaites / égalités\n• Support multilingue\n• Entièrement hors ligne\n\nParfait pour les amateurs de jeux de société qui souhaitent conserver des enregistrements détaillés de leurs sessions !</string>
-    <plurals name="games_count">
-        <item quantity="one">%d partie</item>
-        <item quantity="other">%d parties</item>
-    </plurals>
-    <plurals name="filter_players_hint">
-        <item quantity="one">%d jeu compatible</item>
-        <item quantity="other">%d jeux compatibles</item>
-    </plurals>
 </resources>
