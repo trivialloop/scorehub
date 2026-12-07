@@ -1,0 +1,5 @@
+### Changement
+- refactoring du code
+
+### Correction
+- Corrige la limite dans la sélection des joueurs
