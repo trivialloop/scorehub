@@ -55,16 +55,60 @@
         <item quantity="other">%d jeux compatibles</item>
     </plurals>
 
-    <!-- Settings -->
-    <string name="settings">Paramètres</string>
-    <string name="language">Langue</string>
-    <string name="english">English</string>
-    <string name="french">Français</string>
-    <string name="german">Deutsch</string>
-    <string name="theme">Thème</string>
-    <string name="theme_system">Système</string>
-    <string name="theme_light">Clair</string>
-    <string name="theme_dark">Sombre</string>
-    <string name="keep_screen_on">Garder l\'écran allumé</string>
-    <string name="keep_screen_on_hint">Empêche l\'écran de s\'éteindre et de se verrouiller tant que ScoreHub est ouvert.</string>
+    <!-- Player Selection -->
+    <string name="selected_players">Joueurs sélectionnés</string>
+    <string name="add_player">Ajouter un joueur</string>
+    <string name="player_name">Nom du joueur</string>
+    <string name="enter_player_name">Entrez le nom du joueur</string>
+    <string name="select_color">Sélectionnez une couleur</string>
+    <string name="selected_color_preview">Couleur sélectionnée</string>
+    <string name="start_game">Démarrer la partie</string>
+    <string name="player_name_already_exists">Un joueur avec ce nom existe déjà</string>
+    <string name="player_name_empty">Le nom du joueur ne peut pas être vide</string>
+    <string name="player_added">Joueur %1$s ajouté</string>
+    <string name="player_updated">Joueur %1$s modifié</string>
+    <string name="player_deleted">Joueur %1$s supprimé</string>
+    <string name="player_count_min_error">Minimum %1$d joueurs requis (max. %2$d)</string>
+    <string name="player_count_max_error">Maximum %2$d joueurs autorisés (min. %1$d)</string>
+    <string name="edit_player">Modifier le joueur</string>
+    <string name="delete_player">Supprimer le joueur</string>
+    <string name="delete_player_message">Êtes-vous sûr de vouloir supprimer %1$s ? Cela supprimera toutes ses statistiques.</string>
+    <string name="reorder">Réorganiser</string>
+
+    <!-- Statistics -->
+    <string name="general_statistics">Statistiques générales</string>
+    <string name="general_stats_tab_games">Par jeu</string>
+    <string name="general_stats_tab_players">Par joueur</string>
+    <string name="game_statistics">Statistiques du jeu</string>
+    <string name="top_20">Top 20</string>
+    <string name="best_score_label">Meilleur Score</string>
+    <string name="best_player_label">Meilleur Joueur</string>
+    <string name="games_info">Total : %1$d | Comptées : %2$d</string>
+    <string name="win_percentage_short">Victoire : %.1f%%</string>
+    <string name="draw_percentage_short">Nul : %.1f%%</string>
+    <string name="loss_percentage_short">Défaite : %.1f%%</string>
+    <string name="best_score_short">Meilleur : %1$d</string>
+    <string name="worst_score_short">Pire : %1$d</string>
+    <string name="wins">victoires</string>
+
+    <!-- Score sheets -->
+    <string name="score_sheets_title">Feuilles de score</string>
+    <string name="score_sheets_empty">Aucune feuille de score enregistrée.\nLes parties terminées sont conservées ici.</string>
+    <string name="score_sheets_empty_game">Aucune feuille de score enregistrée pour ce jeu.\nLes parties terminées sont conservées ici.</string>
+    <string name="score_sheets_setting_title">Feuilles de score conservées par jeu</string>
+    <string name="score_sheets_setting_hint">Conserve une image de la grille finale des parties terminées (environ 15 à 40 Ko chacune). Quand la limite est atteinte, la plus ancienne feuille de ce jeu est supprimée. Une limite réduite s\'applique à l\'enregistrement de la prochaine partie.</string>
+    <string name="score_sheets_limit_none">Désactivé</string>
+    <string name="score_sheets_limit_unlimited">Illimité</string>
+    <string name="score_sheet_delete">Supprimer cette feuille</string>
+    <string name="score_sheet_delete_message">Cette feuille sera définitivement supprimée. Les statistiques ne sont pas affectées.</string>
+    <string name="score_sheet_deleted">Feuille supprimée</string>
+    <string name="score_sheets_disabled">Les feuilles de score sont désactivées.\nActivez-les dans les paramètres.</string>
+    <string name="score_sheets_size">Espace utilisé : %1$s</string>
+    <string name="score_sheets_delete_all">Supprimer toutes les feuilles</string>
+    <string name="score_sheets_delete_all_message">Toutes les feuilles de score enregistrées seront définitivement supprimées. Les statistiques ne sont pas affectées.</string>
+    <string name="score_sheet_position">%1$d / %2$d</string>
+    <string name="score_sheet_previous">Précédente</string>
+    <string name="score_sheet_next">Suivante</string>
+    <string name="filter_all_games">Tous les jeux</string>
+    <string name="filter_all_players">Tous les joueurs</string>
 </resources>

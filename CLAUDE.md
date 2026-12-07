@@ -183,12 +183,11 @@ This applies to **every screen with a toolbar/appBarLayout**, including one-off 
 - The app supports **English** (`res/values/`, default) and **French** (`res/values-fr/`), plus partial **German** (`values-de`) and **Catalan** (`values-ca`) translations (missing keys fall back to English).
 - Every new string must be added to **both `values/` and `values-fr/`** (in the same file name in each folder).
 - String files (same split in every `values*` folder):
-  - `strings.xml` — app name, main screen (search / sort / filters), common buttons, settings, about
-  - `strings_players.xml` — player selection and player management
-  - `strings_stats.xml` — statistics and Top 20
-  - `strings_score_sheets.xml` — score sheets
+  - `strings.xml` — everything that is not in the files below: app name, main screen (search / sort / filters), common buttons, player selection and management, statistics and Top 20, score sheets, about
+  - `strings_settings.xml` — settings (language, theme, keep screen on) and backup export / import
   - `strings_games.xml` — games: a first section **shared by all games** (`quit_game`, `quit_game_message`, `total`, `game_over_title`, `finish_game*`, `game_complete*`, `round_title`, `enter_score`, …) — reuse these instead of adding a `<game>_…` copy — then one commented section per game, names prefixed `<game>_`
-  - `strings_help.xml` / `strings_backup.xml` — help dialogs / backup
+  - `strings_help.xml` — help dialogs (`help_<game>_*`, `app_help_<game>_*`) and the in-game hint texts (`<game>_hint_*`)
+  - Each file is one Weblate component, so keep new strings in the file that matches their topic.
 - Before adding a `<game>_…` string, check the shared section at the top of `strings_games.xml` and the common buttons (`yes`, `no`, `ok`, `cancel`, `add`, `delete`, `edit`, `save`). If a second game needs the same text, move it to the shared section under a generic name.
 - Never hardcode text in Kotlin code or XML layouts.
 - Language switching is handled at runtime via `LocaleHelper` — every Activity must override `attachBaseContext`.
