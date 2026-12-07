@@ -246,7 +246,7 @@ class CactusGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(): LinearLayout {
         val row = makeRow()
-        row.addView(makeLabelCell(getString(R.string.cactus_total)))
+        row.addView(makeLabelCell(getString(R.string.total)))
         val totalValues = players.map { it.getTotal(rounds) }
 
         for (player in players) {
@@ -269,7 +269,7 @@ class CactusGameActivity : AppCompatActivity() {
     private fun showFinisherPicker(round: CactusRound) {
         val names = players.map { it.playerName }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle(getString(R.string.cactus_who_finished))
+            .setTitle(getString(R.string.who_finished))
             .setItems(names) { _, which ->
                 round.finisherId = players[which].playerId; buildTable()
             }
@@ -306,7 +306,7 @@ class CactusGameActivity : AppCompatActivity() {
         val maxTotal = players.maxOf { it.getTotal(rounds) }
         if (maxTotal >= SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.cactus_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.cactus_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -425,8 +425,8 @@ class CactusGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.cactus_quit_game)
-            .setMessage(R.string.cactus_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

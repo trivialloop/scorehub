@@ -256,7 +256,7 @@ class SkyjoGameActivity : AppCompatActivity() {
     private fun buildTotalRow(): LinearLayout {
         val row         = makeRow()
         val totalValues = players.map { it.getTotal(rounds) }
-        row.addView(makeLabelCell(getString(R.string.skyjo_total)))
+        row.addView(makeLabelCell(getString(R.string.total)))
         for (player in players) {
             val total = player.getTotal(rounds)
             val cell  = makePlayerCell(total.toString(), bold = true)
@@ -278,7 +278,7 @@ class SkyjoGameActivity : AppCompatActivity() {
     private fun showFinisherPicker(round: SkyjoRound) {
         val names = players.map { it.playerName }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle(getString(R.string.skyjo_who_finished))
+            .setTitle(getString(R.string.who_finished))
             .setItems(names) { _, which -> round.finisherId = players[which].playerId; buildTable() }
             .show()
     }
@@ -291,8 +291,8 @@ class SkyjoGameActivity : AppCompatActivity() {
         val playerIdList = players.map { it.playerId }
         val current = round.scores[player.playerId]
 
-        val title = if (isEdit) "✏️ ${player.playerName} — ${getString(R.string.skyjo_enter_score)}"
-        else "${player.playerName} — ${getString(R.string.skyjo_enter_score)}"
+        val title = if (isEdit) "✏️ ${player.playerName} — ${getString(R.string.enter_score)}"
+        else "${player.playerName} — ${getString(R.string.enter_score)}"
 
         val dialog = AlertDialog.Builder(this)
             .setTitle(title)
@@ -329,7 +329,7 @@ class SkyjoGameActivity : AppCompatActivity() {
         val maxTotal = players.maxOf { it.getTotal(rounds) }
         if (maxTotal >= SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.skyjo_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.skyjo_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -440,8 +440,8 @@ class SkyjoGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.skyjo_quit_game)
-            .setMessage(R.string.skyjo_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

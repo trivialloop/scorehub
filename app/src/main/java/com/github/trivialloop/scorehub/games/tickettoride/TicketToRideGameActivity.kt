@@ -395,8 +395,8 @@ class TicketToRideGameActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("✏️ ${player.playerName}")
             .setItems(arrayOf(
-                getString(R.string.tickettoride_edit_entry, current),
-                getString(R.string.tickettoride_delete_entry)
+                getString(R.string.edit_entry, current),
+                getString(R.string.delete)
             )) { _, which ->
                 when (which) {
                     0 -> showTicketValuePicker(player, slot, current)
@@ -427,8 +427,8 @@ class TicketToRideGameActivity : AppCompatActivity() {
 
     private fun confirmFinishGame() {
         AlertDialog.Builder(this)
-            .setTitle(getString(R.string.tickettoride_finish_game_title))
-            .setMessage(getString(R.string.tickettoride_finish_game_message))
+            .setTitle(getString(R.string.finish_game_title))
+            .setMessage(getString(R.string.finish_game_message))
             .setPositiveButton(getString(R.string.yes)) { _, _ ->
                 gameOver = true
                 buildTable()
@@ -510,8 +510,8 @@ class TicketToRideGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.tickettoride_quit_game)
-            .setMessage(R.string.tickettoride_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

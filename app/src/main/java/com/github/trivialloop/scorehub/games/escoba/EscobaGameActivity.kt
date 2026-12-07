@@ -264,7 +264,7 @@ class EscobaGameActivity : AppCompatActivity() {
     private fun buildTotalRow(): LinearLayout {
         val row         = makeRow()
         val totalValues = players.map { it.getTotal(rounds) }
-        row.addView(makeRoundLabelCell(getString(R.string.escoba_total)))
+        row.addView(makeRoundLabelCell(getString(R.string.total)))
 
         players.forEachIndexed { index, player ->
             if (index > 0) row.addView(makeVerticalDivider())
@@ -283,9 +283,9 @@ class EscobaGameActivity : AppCompatActivity() {
     private fun showHandScorePicker(round: EscobaRound, player: EscobaPlayerState) {
         val current = round.handScores[player.playerId]
         val title = if (current != null)
-            "✏️ ${player.playerName} — ${getString(R.string.escoba_hand_score)}"
+            "✏️ ${player.playerName} — ${getString(R.string.hand_score)}"
         else
-            "${player.playerName} — ${getString(R.string.escoba_hand_score)}"
+            "${player.playerName} — ${getString(R.string.hand_score)}"
 
         val values = (0..MAX_HAND_SCORE).toList()
         val dialog = AlertDialog.Builder(this)
@@ -309,7 +309,7 @@ class EscobaGameActivity : AppCompatActivity() {
         val maxTotal = players.maxOf { it.getTotal(rounds) }
         if (maxTotal >= SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.escoba_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.escoba_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -448,8 +448,8 @@ class EscobaGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.escoba_quit_game)
-            .setMessage(R.string.escoba_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

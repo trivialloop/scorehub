@@ -180,8 +180,17 @@ This applies to **every screen with a toolbar/appBarLayout**, including one-off 
 
 ## Localisation
 
-- The app supports **English** (`res/values/strings.xml`) and **French** (`res/values-fr/strings.xml`).
-- Every new string must be added to **both files**.
+- The app supports **English** (`res/values/`, default) and **French** (`res/values-fr/`), plus partial **German** (`values-de`) and **Catalan** (`values-ca`) translations (missing keys fall back to English).
+- Every new string must be added to **both `values/` and `values-fr/`** (in the same file name in each folder).
+- String files (same split in every `values*` folder):
+  - `strings.xml` — app name, main screen (search / sort / filters), common buttons, settings, about
+  - `strings_players.xml` — player selection and player management
+  - `strings_stats.xml` — statistics and Top 20
+  - `strings_score_sheets.xml` — score sheets
+  - `strings_games_common.xml` — **strings shared by all games** (`quit_game`, `quit_game_message`, `total`, `game_over_title`, `finish_game*`, `game_complete*`, `round_title`, `enter_score`, …). Reuse them instead of adding a `<game>_…` copy.
+  - `strings_games.xml` — game-specific strings, one commented section per game, names prefixed `<game>_`
+  - `strings_help.xml` / `strings_backup.xml` — help dialogs / backup
+- Before adding a `<game>_…` string, check `strings_games_common.xml` and the common buttons (`yes`, `no`, `ok`, `cancel`, `add`, `delete`, `edit`, `save`). If a second game needs the same text, move it to `strings_games_common.xml` under a generic name.
 - Never hardcode text in Kotlin code or XML layouts.
 - Language switching is handled at runtime via `LocaleHelper` — every Activity must override `attachBaseContext`.
 
@@ -446,7 +455,7 @@ The main screen reads its game list from a **central registry** — no change to
 5. **Add menus**:
    - The player-selection menu is shared (`menu_player_selection.xml`: stats, top 20, score sheets with `showAsAction="never"`, help `always`) — nothing to add.
    - `menu_<game>_game.xml` — contains only the help item.
-6. **Add strings** in `values/strings.xml` and `values-fr/strings.xml`.
+6. **Add strings** in `values/strings_games.xml` and `values-fr/strings_games.xml` (a new section named after the game); reuse `strings_games_common.xml` for anything generic (quit / finish / total / round titles…).
 7. **Add a drawable icon** referenced by `GameDefinition.iconResId`.
 8. Set lowerIsBetter = true in the GameDefinition if the lowest score wins — general stats pick the game up automatically.
 9. **Add unit tests** in `<Game>ScoreManagerTest.kt`. Mandatory — cover scoring logic, state helpers, and edge cases.
@@ -463,6 +472,6 @@ The main screen reads its game list from a **central registry** — no change to
   - `endCondition` — what triggers the end of the game
   - `wikipediaUrl` — Wikipedia URL for the game (resolved per-locale via string resources)
 - In `getAppHelp()`: add an `AppHelp` entry with 3–4 concise steps explaining how to use the ScoreHub interface for that game (e.g. how to pick the finisher, how to enter scores, when the game ends in the app).
-- Add the corresponding strings in both `values/strings.xml` and `values-fr/strings.xml` following the naming convention:
+- Add the corresponding strings in both `values/strings_help.xml` and `values-fr/strings_help.xml` following the naming convention:
   - Game rules: `help_<game>_players`, `help_<game>_objective`, `help_<game>_scoring`, `help_<game>_end`, `help_<game>_wikipedia_url`
   - App usage: `app_help_<game>_1` through `app_help_<game>_N`

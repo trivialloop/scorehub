@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Player Selection -->
+    <string name="selected_players">Jugadors seleccionats</string>
+    <string name="add_player">Afegeix un jugador</string>
+    <string name="player_name">Nom del jugador</string>
+    <string name="enter_player_name">Introduïu el nom del jugador</string>
+    <string name="select_color">Seleccioneu un color</string>
+    <string name="selected_color_preview">Color seleccionat</string>
+    <string name="start_game">Inicia una partida</string>
+    <string name="player_name_already_exists">Ja existeix un jugador amb aquest nom</string>
+    <string name="player_name_empty">El nom del jugador no pot ser buit</string>
+    <string name="player_added">S\'ha afegit el jugador %1$s</string>
+    <string name="player_updated">S\'ha actualitzat el jugador %1$s</string>
+    <string name="player_deleted">S\'ha suprimit el jugador %1$s</string>
+    <string name="player_count_min_error">Cal un mínim de %1$d jugadors (màx. %2$d)</string>
+    <string name="edit_player">Edita el jugador</string>
+    <string name="delete_player">Suprimeix el jugador</string>
+    <string name="delete_player_message">Esteu segur que voleu suprimir %1$s? Això n\'eliminarà totes les estadístiques.</string>
+    <string name="reorder">Reordena</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Statistics -->
+    <string name="general_statistics">Allgemeine Statistik</string>
+    <string name="game_statistics">Spiel-Statistik</string>
+    <string name="top_20">Top 20</string>
+    <string name="best_score_label">Bester Score</string>
+    <string name="best_player_label">Bester Spieler</string>
+    <string name="games_info">Gesamt: %1$d | Anzahl: %2$d</string>
+    <string name="win_percentage_short">Gew.: %.1f%%</string>
+    <string name="draw_percentage_short">Unent.: %.1f%%</string>
+    <string name="loss_percentage_short">Verl.: %.1f%%</string>
+    <string name="best_score_short">Bester: %1$d</string>
+    <string name="worst_score_short">Schlechtester: %1$d</string>
+    <string name="wins">Gewinne</string>
+</resources>

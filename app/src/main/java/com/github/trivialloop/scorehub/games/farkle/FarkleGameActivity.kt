@@ -284,7 +284,7 @@ class FarkleGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(visible: List<Pair<Int, FarklePlayerState>>, allTotals: List<Int>): LinearLayout {
         val row = makeRow(TOTAL_ROW_DP)
-        row.addView(makeLabelCell(getString(R.string.farkle_total), TOTAL_ROW_DP, isTotal = true))
+        row.addView(makeLabelCell(getString(R.string.total), TOTAL_ROW_DP, isTotal = true))
         for ((colIdx, pair) in visible.withIndex()) {
             val (idx, _) = pair
             val isActive = idx == currentPlayerIndex
@@ -576,8 +576,8 @@ class FarkleGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.farkle_quit_game)
-            .setMessage(R.string.farkle_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

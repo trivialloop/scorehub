@@ -230,7 +230,7 @@ class BeloteGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(): LinearLayout {
         val row = makeRow()
-        row.addView(makeLabelCell(getString(R.string.belote_total)))
+        row.addView(makeLabelCell(getString(R.string.total)))
         val totals = teams.associate { it.teamIndex to it.getTotal(rounds) }
         for (team in teams) {
             val total = totals[team.teamIndex] ?: 0
@@ -299,9 +299,9 @@ class BeloteGameActivity : AppCompatActivity() {
         cbCapot.setOnCheckedChangeListener { _, _ -> refreshVisibility() }
 
         val title = if (existingRound != null)
-            "✏️ ${getString(R.string.belote_round_title, existingRound.roundNumber)}"
+            "✏️ ${getString(R.string.round_title, existingRound.roundNumber)}"
         else
-            getString(R.string.belote_round_title, rounds.size + 1)
+            getString(R.string.round_title, rounds.size + 1)
 
         val dialog = AlertDialog.Builder(this)
             .setTitle(title)
@@ -378,7 +378,7 @@ class BeloteGameActivity : AppCompatActivity() {
         val maxTotal = teams.maxOf { it.getTotal(rounds) }
         if (maxTotal >= BELOTE_SCORE_LIMIT) {
             AlertDialog.Builder(this)
-                .setTitle(getString(R.string.belote_game_over_title))
+                .setTitle(getString(R.string.game_over_title))
                 .setMessage(getString(R.string.belote_game_over_confirm))
                 .setPositiveButton(getString(R.string.yes)) { _, _ ->
                     gameOver = true; buildTable(); saveResultsAndShowSummary()
@@ -518,8 +518,8 @@ class BeloteGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.belote_quit_game)
-            .setMessage(R.string.belote_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

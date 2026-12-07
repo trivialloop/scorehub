@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by all games -->
+    <string name="quit_game">Spiel beenden</string>
+    <string name="quit_game_message">Sind Sie sicher, dass Sie das Spiel beenden möchten? Das Spiel wird nicht gespeichert.</string>
+    <string name="total">Summe</string>
+    <string name="game_over_title">Ist das Spiel vorbei?</string>
+    <string name="game_complete">Spiel vollständig?</string>
+    <string name="game_complete_message">Sind alle Scores eingetragen und ist das Spiel beendet?</string>
+    <string name="round_title">Runde %1$d</string>
+    <string name="round_label">#</string>
+    <string name="enter_score">Score eingeben</string>
+    <string name="who_finished">Wer hat die Runde beendet?</string>
+    <string name="hand_score">Endrundenscore</string>
+</resources>

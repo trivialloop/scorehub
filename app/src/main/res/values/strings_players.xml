@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Player Selection -->
+    <string name="selected_players">Selected Players</string>
+    <string name="add_player">Add Player</string>
+    <string name="player_name">Player Name</string>
+    <string name="enter_player_name">Enter player name</string>
+    <string name="select_color">Select a color</string>
+    <string name="selected_color_preview">Selected color</string>
+    <string name="start_game">Start Game</string>
+    <string name="player_name_already_exists">A player with this name already exists</string>
+    <string name="player_name_empty">Player name cannot be empty</string>
+    <string name="player_added">Player %1$s added</string>
+    <string name="player_updated">Player %1$s updated</string>
+    <string name="player_deleted">Player %1$s deleted</string>
+    <string name="player_count_min_error">Minimum %1$d players required (max. %2$d)</string>
+    <string name="player_count_max_error">Maximum %2$d players allowed (min. %1$d)</string>
+    <string name="edit_player">Edit Player</string>
+    <string name="delete_player">Delete Player</string>
+    <string name="delete_player_message">Are you sure you want to delete %1$s? This will remove all their statistics.</string>
+    <string name="reorder">Reorder</string>
+</resources>

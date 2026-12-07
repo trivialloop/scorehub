@@ -278,7 +278,7 @@ class Flip7GameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(visible: List<Pair<Int, Flip7PlayerState>>, allTotals: List<Int>): LinearLayout {
         val row = makeRow(TOTAL_ROW_DP)
-        row.addView(makeLabelCell(getString(R.string.flip7_total), TOTAL_ROW_DP))
+        row.addView(makeLabelCell(getString(R.string.total), TOTAL_ROW_DP))
         for ((colIdx, pair) in visible.withIndex()) {
             val (idx, _) = pair
             val isActive = idx == currentPlayerIndex
@@ -615,8 +615,8 @@ class Flip7GameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.flip7_quit_game)
-            .setMessage(R.string.flip7_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

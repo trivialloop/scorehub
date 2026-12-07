@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by all games -->
+    <string name="quit_game">Quitter la partie</string>
+    <string name="quit_game_message">Êtes-vous sûr de vouloir quitter ? La partie ne sera pas sauvegardée.</string>
+    <string name="total">Total</string>
+    <string name="game_over_title">Fin de partie ?</string>
+    <string name="finish_game">Terminer la partie</string>
+    <string name="finish_game_title">Terminer la partie ?</string>
+    <string name="finish_game_message">Ceci verrouille tous les scores et enregistre les résultats. Continuer ?</string>
+    <string name="edit_entry">Modifier (actuellement %1$d)</string>
+    <string name="game_complete">Partie terminée ?</string>
+    <string name="game_complete_message">Tous les scores sont-ils remplis et la partie est-elle terminée ?</string>
+    <string name="round_title">Manche %1$d</string>
+    <string name="round_label">#</string>
+    <string name="enter_score">Entrer le score</string>
+    <string name="who_finished">Qui a terminé la manche ?</string>
+    <string name="hand_score">Score de fin de manche</string>
+</resources>

@@ -155,7 +155,7 @@ class YahtzeeGameActivity : AppCompatActivity() {
             YahtzeeCategory.LARGE_STRAIGHT to getString(R.string.yahtzee_large_straight),
             YahtzeeCategory.YAHTZEE       to getString(R.string.yahtzee_yahtzee),
             null to getString(R.string.yahtzee_lower_total),
-            null to getString(R.string.yahtzee_total)
+            null to getString(R.string.total)
         )
         for ((category, label) in categoryRows) {
             val tv = createCellTextView(label, isHeader = true)
@@ -383,8 +383,8 @@ class YahtzeeGameActivity : AppCompatActivity() {
     private fun checkGameCompletion() {
         if (playerScores.all { it.isComplete() }) {
             AlertDialog.Builder(this)
-                .setTitle(R.string.yahtzee_game_complete)
-                .setMessage(R.string.yahtzee_game_complete_message)
+                .setTitle(R.string.game_complete)
+                .setMessage(R.string.game_complete_message)
                 .setPositiveButton(R.string.yes) { _, _ -> calculateAndSaveResults() }
                 .setNegativeButton(R.string.no, null)
                 .show()
@@ -433,8 +433,8 @@ class YahtzeeGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.yahtzee_quit_game)
-            .setMessage(R.string.yahtzee_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

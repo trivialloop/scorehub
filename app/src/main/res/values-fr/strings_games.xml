@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 7 Wonders Game -->
+    <string name="sevenwonders_game">7 Wonders</string>
+
+    <!-- Akropolis Game -->
+    <string name="akropolis_game">Akropolis</string>
+    <string name="akropolis_stones">Pierres</string>
+    <string name="akropolis_stars">Étoiles</string>
+    <string name="akropolis_districts">Quartiers</string>
+    <string name="akropolis_color_blue">Bleu</string>
+    <string name="akropolis_color_yellow">Jaune</string>
+    <string name="akropolis_color_red">Rouge</string>
+    <string name="akropolis_color_purple">Violet</string>
+    <string name="akropolis_color_green">Vert</string>
+
+    <!-- Belote Game -->
+    <string name="belote_game">Belote</string>
+    <string name="belote_who_took">Quelle équipe a pris ?</string>
+    <string name="belote_capot">Capot (cette équipe a remporté les 8 plis)</string>
+    <string name="belote_capot_team">Quelle équipe est capot ?</string>
+    <string name="belote_points_made">Points réalisés par l\'équipe preneuse</string>
+    <string name="belote_points_hint">0–162</string>
+    <string name="belote_points_error">Entrez une valeur entre 0 et 162</string>
+    <string name="belote_belote_label">Belote-Rebelote annoncée par</string>
+    <string name="belote_team_mode_title">Composition des équipes</string>
+    <string name="belote_team_mode_random">🎲 Équipes aléatoires</string>
+    <string name="belote_team_1">Équipe 1</string>
+    <string name="belote_team_2">Équipe 2</string>
+    <string name="belote_drag_hint">Glissez un joueur pour le faire passer dans l\'autre équipe, ou appuyez sur « Équipes aléatoires »</string>
+    <string name="belote_confirm_teams">Démarrer la partie</string>
+    <string name="belote_teams_error">Chaque équipe doit avoir exactement 2 joueurs</string>
+    <string name="belote_game_over_confirm">Une équipe a atteint 501 points. Terminer la partie ?</string>
+
+    <!-- Cactus Game -->
+    <string name="cactus_game">Cactus</string>
+    <string name="cactus_enter_score">Entrer le score de la manche</string>
+    <string name="cactus_game_over_confirm">Un joueur a atteint 10 points. Terminer la partie ?</string>
+
+    <!-- Cribbage Game -->
+    <string name="cribbage_game">Cribbage</string>
+    <string name="cribbage_crib_score">Score du crib</string>
+
+    <!-- Escoba Game -->
+    <string name="escoba_game">Escoba</string>
+    <string name="escoba_game_over_confirm">Un joueur a atteint 21 points. Terminer la partie ?</string>
+
+    <!-- Farkle Game -->
+    <string name="farkle_game">Farkle</string>
+
+    <!-- Flip 7 Game -->
+    <string name="flip7_game">Flip 7</string>
+    <string name="flip7_cards_label">Cartes</string>
+    <string name="flip7_bonuses_label">Bonus</string>
+    <string name="flip7_score_preview">Score : %1$d  (%2$d/%3$d cartes%4$s)</string>
+    <string name="flip7_bonus_flip7">Flip 7 !</string>
+
+    <!-- Free Game -->
+    <string name="freegame_game">Jeu Libre</string>
+
+    <!-- Hanging Gardens Game -->
+    <string name="hanginggardens_game">Les Jardins Suspendus</string>
+
+    <!-- Harmonies Game -->
+    <string name="harmonies_game">Harmonies</string>
+
+    <!-- Ligretto Game -->
+    <string name="ligretto_game">Ligretto</string>
+    <string name="ligretto_played">Jouées</string>
+    <string name="ligretto_left">Restantes</string>
+    <string name="ligretto_who_called">Qui a crié « Ligretto ! » en premier ?</string>
+    <string name="ligretto_game_over_confirm">Un joueur a atteint 99 points. Terminer la partie ?</string>
+
+    <!-- Oh Hell Game -->
+    <string name="ohhell_game">Ascenseur</string>
+    <string name="ohhell_max_cards">max %1$d</string>
+    <string name="ohhell_choose_contract">Choisir le contrat</string>
+    <string name="ohhell_choose_result">Résultat</string>
+
+    <!-- Qwixx -->
+    <string name="qwixx_game">Qwixx</string>
+
+    <!-- Scrabble Game -->
+    <string name="scrabble_game">Scrabble</string>
+    <string name="scrabble_score_hint">ex : 24</string>
+    <string name="scrabble_score_invalid">Entrez un nombre entre 1 et 999</string>
+    <string name="scrabble_edit_scores">Modifier les scores</string>
+    <string name="scrabble_edit_scores_hint">Videz un champ pour supprimer ce score</string>
+    <string name="scrabble_finish_game_message">Indiquez qui a posé toutes ses lettres en premier et la valeur des lettres restant sur chaque chevalet. L\'ajustement de fin de partie est calculé automatiquement, puis les scores sont verrouillés et les résultats enregistrés.</string>
+    <string name="scrabble_end_went_out">A terminé en premier</string>
+    <string name="scrabble_end_nobody">Personne (partie bloquée)</string>
+    <string name="scrabble_end_rack">Points des lettres restant sur chaque chevalet</string>
+
+    <!-- Skyjo Game -->
+    <string name="skyjo_game">Skyjo</string>
+    <string name="skyjo_game_over_confirm">Un joueur a atteint 100 points. Terminer la partie ?</string>
+
+    <!-- Tarot Game -->
+    <string name="tarot_game">Tarot</string>
+    <string name="tarot_who_declared">Qui a pris ?</string>
+    <string name="tarot_choose_contract">Contrat</string>
+    <string name="tarot_contract_prise">Prise  ∧</string>
+    <string name="tarot_contract_garde">Garde  ∧∧</string>
+    <string name="tarot_contract_garde_sans">Garde Sans  ∧∧∧</string>
+    <string name="tarot_contract_garde_contre">Garde Contre  ∧∧∧∧</string>
+    <string name="tarot_bouts_count">Nombre de Bouts (Oudlers)</string>
+    <string name="tarot_bouts_0">0 Bout  ○</string>
+    <string name="tarot_bouts_1">1 Bout  ☘</string>
+    <string name="tarot_bouts_2">2 Bouts  ☘☘</string>
+    <string name="tarot_bouts_3">3 Bouts  ☘☘☘</string>
+    <string name="tarot_has_options">Options (Poignée / Petit au Bout / Chelem)</string>
+    <string name="tarot_next">Suivant →</string>
+    <string name="tarot_back">← Retour</string>
+    <string name="tarot_delete_round">Supprimer la manche</string>
+    <string name="tarot_called_player">Joueur appelé  ❤️</string>
+    <string name="tarot_options_title">Options</string>
+    <string name="tarot_declarer_col">Preneur</string>
+    <string name="tarot_defense_col">Défense</string>
+    <string name="tarot_none">—  Aucun</string>
+    <string name="tarot_poignee">Poignée  🤝</string>
+    <string name="tarot_poignee_simple_sym">Simple  🤝</string>
+    <string name="tarot_poignee_double_sym">Double  🤝🤝</string>
+    <string name="tarot_poignee_triple_sym">Triple  🤝🤝🤝</string>
+    <string name="tarot_petit_au_bout">Petit au Bout  1️⃣</string>
+    <string name="tarot_chelem_label">Chelem  🏆</string>
+    <string name="tarot_chelem_announced_success">🌿 Annoncé et réalisé</string>
+    <string name="tarot_chelem_unannounced_success">🍃 Non annoncé, réalisé</string>
+    <string name="tarot_chelem_announced_failure">🍂 Annoncé et échoué</string>
+    <string name="tarot_points_made">Points réalisés par le preneur</string>
+    <string name="tarot_points_hint">0–91 pts (seuil : %1$d)</string>
+    <string name="tarot_threshold_info">Il faut ≥ %1$d pts pour gagner</string>
+    <string name="tarot_game_over_confirm">Un joueur a atteint 1000 points. Terminer la partie ?</string>
+
+    <!-- Ticket to Ride Game -->
+    <string name="tickettoride_game">Les Aventuriers du Rail</string>
+
+    <!-- Wingspan Game -->
+    <string name="wingspan_game">Wingspan</string>
+
+    <!-- Yahtzee Game -->
+    <string name="yahtzee_game">Yams</string>
+    <string name="yahtzee_ones">Un</string>
+    <string name="yahtzee_twos">Deux</string>
+    <string name="yahtzee_threes">Trois</string>
+    <string name="yahtzee_fours">Quatre</string>
+    <string name="yahtzee_fives">Cinq</string>
+    <string name="yahtzee_sixes">Six</string>
+    <string name="yahtzee_three_kind">Brelan</string>
+    <string name="yahtzee_four_kind">Carré</string>
+    <string name="yahtzee_full_house">Full</string>
+    <string name="yahtzee_small_straight">Petite suite</string>
+    <string name="yahtzee_large_straight">Grande suite</string>
+    <string name="yahtzee_yahtzee">Yams</string>
+    <string name="yahtzee_chance">Chance</string>
+    <string name="yahtzee_upper_total">Total supérieur</string>
+    <string name="yahtzee_bonus">Bonus</string>
+    <string name="yahtzee_lower_total">Total inférieur</string>
+    <string name="yahtzee_game_results">Résultats de la partie</string>
+    <string name="yahtzee_winner_message">Vainqueur : %1$s !</string>
+    <string name="yahtzee_draw_message">Match nul !</string>
+</resources>

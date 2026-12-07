@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Statistics -->
+    <string name="general_statistics">Statistiques générales</string>
+    <string name="general_stats_tab_games">Par jeu</string>
+    <string name="general_stats_tab_players">Par joueur</string>
+    <string name="game_statistics">Statistiques du jeu</string>
+    <string name="top_20">Top 20</string>
+    <string name="best_score_label">Meilleur Score</string>
+    <string name="best_player_label">Meilleur Joueur</string>
+    <string name="games_info">Total : %1$d | Comptées : %2$d</string>
+    <string name="win_percentage_short">Victoire : %.1f%%</string>
+    <string name="draw_percentage_short">Nul : %.1f%%</string>
+    <string name="loss_percentage_short">Défaite : %.1f%%</string>
+    <string name="best_score_short">Meilleur : %1$d</string>
+    <string name="worst_score_short">Pire : %1$d</string>
+    <string name="wins">victoires</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Akropolis Game -->
+    <string name="akropolis_game">Akropolis</string>
+    <string name="akropolis_stones">Steinblöcke</string>
+    <string name="akropolis_stars">Sterne</string>
+    <string name="akropolis_districts">Quartiere</string>
+    <string name="akropolis_color_blue">Blau</string>
+    <string name="akropolis_color_yellow">Gelb</string>
+    <string name="akropolis_color_red">Rot</string>
+    <string name="akropolis_color_purple">Violett</string>
+    <string name="akropolis_color_green">Grün</string>
+
+    <!-- Cactus Game -->
+    <string name="cactus_game">Dutch/Cabo/Cactus/Tamalou/Cambio</string>
+    <string name="cactus_enter_score">Rundenscore eingeben</string>
+    <string name="cactus_game_over_confirm">Ein Spieler hat 10 Punkte erreicht. Spiel beenden?</string>
+
+    <!-- Cribbage Game -->
+    <string name="cribbage_game">Cribbage</string>
+    <string name="cribbage_crib_score">Krippen-Punkte</string>
+
+    <!-- Escoba Game -->
+    <string name="escoba_game">Escoba/Scopa/Besen</string>
+    <string name="escoba_game_over_confirm">Ein Spieler hat 21 Punkte erreicht. Spiel beenden?</string>
+
+    <!-- Flip 7 Game -->
+    <string name="flip7_game">Flip 7</string>
+    <string name="flip7_cards_label">Karten</string>
+    <string name="flip7_bonuses_label">Boni</string>
+    <string name="flip7_score_preview">Score: %1$d (%2$d/%3$d Karten%4$s)</string>
+    <string name="flip7_bonus_flip7">Flip 7!</string>
+
+    <!-- Free Game -->
+    <string name="freegame_game">Freies Spiel</string>
+
+    <!-- Oh Hell Game -->
+    <string name="ohhell_max_cards">max %1$d</string>
+    <string name="ohhell_choose_result">Ergebnis</string>
+
+    <!-- Qwixx -->
+    <string name="qwixx_game">Qwixx</string>
+
+    <!-- Skyjo Game -->
+    <string name="skyjo_game">Skyjo</string>
+    <string name="skyjo_game_over_confirm">Ein Spieler hat 100 Punkte erreicht. Spiel beenden?</string>
+
+    <!-- Tarot Game -->
+    <string name="tarot_game">Tarot/Tarock</string>
+    <string name="tarot_next">Weiter →</string>
+    <string name="tarot_back">← Zurück</string>
+    <string name="tarot_delete_round">Runde löschen</string>
+    <string name="tarot_game_over_confirm">Ein Spieler hat 1.000 Punkte erreicht. Spiel beenden?</string>
+
+    <!-- Wingspan Game -->
+    <string name="wingspan_game">Flügelschlag</string>
+
+    <!-- Yahtzee Game -->
+    <string name="yahtzee_game">Kniffel/Yahtzee</string>
+    <string name="yahtzee_ones">Einser</string>
+    <string name="yahtzee_twos">Zweier</string>
+    <string name="yahtzee_threes">Dreier</string>
+    <string name="yahtzee_fours">Vierer</string>
+    <string name="yahtzee_fives">Fünfer</string>
+    <string name="yahtzee_sixes">Sechser</string>
+    <string name="yahtzee_three_kind">Dreierpasch</string>
+    <string name="yahtzee_four_kind">Viererpasch</string>
+    <string name="yahtzee_full_house">Full House</string>
+    <string name="yahtzee_small_straight">Kleine Straße</string>
+    <string name="yahtzee_large_straight">Große Straße</string>
+    <string name="yahtzee_yahtzee">Kniffel/Yahtzee</string>
+    <string name="yahtzee_chance">Chance</string>
+    <string name="yahtzee_upper_total">Obere Summe</string>
+    <string name="yahtzee_bonus">Bonus</string>
+    <string name="yahtzee_lower_total">Untere Summe</string>
+    <string name="yahtzee_game_results">Spielergebnisse</string>
+    <string name="yahtzee_winner_message">Gewinner: %1$s!</string>
+    <string name="yahtzee_draw_message">Es ist ein Unentschieden!</string>
+</resources>

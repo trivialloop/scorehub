@@ -260,7 +260,7 @@ class OhHellGameActivity : AppCompatActivity() {
 
     private fun buildTotalRow(visible: List<Pair<Int, OhHellPlayerState>>): LinearLayout {
         val row = makeRow()
-        row.addView(makeLabelCell(getString(R.string.ohhell_total), isTotal = true))
+        row.addView(makeLabelCell(getString(R.string.total), isTotal = true))
 
         val allTotals = visible.map { (_, p) -> p.getTotal(rounds) }
 
@@ -572,8 +572,8 @@ class OhHellGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.ohhell_quit_game)
-            .setMessage(R.string.ohhell_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

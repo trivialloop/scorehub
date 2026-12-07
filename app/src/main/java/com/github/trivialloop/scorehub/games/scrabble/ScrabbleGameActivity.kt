@@ -233,7 +233,7 @@ class ScrabbleGameActivity : AppCompatActivity() {
     private fun buildTotalRow(totals: List<Int>): LinearLayout {
         val row = makeRow(TOTAL_ROW_DP)
         row.addView(makeLabelCell(
-            getString(R.string.scrabble_total),
+            getString(R.string.total),
             LinearLayout.LayoutParams(dpToPx(LABEL_COL_DP), LinearLayout.LayoutParams.MATCH_PARENT),
             isTotal = true
         ))
@@ -384,7 +384,7 @@ class ScrabbleGameActivity : AppCompatActivity() {
 
     private fun dialogTitle(turn: ScrabbleTurn, isEdit: Boolean): String {
         val name = players.first { it.playerId == turn.playerId }.playerName
-        val base = "$name — ${getString(if (isEdit) R.string.scrabble_edit_scores else R.string.scrabble_enter_score)}"
+        val base = "$name — ${getString(if (isEdit) R.string.scrabble_edit_scores else R.string.enter_score)}"
         return if (isEdit) "✏️ $base" else base
     }
 
@@ -532,7 +532,7 @@ class ScrabbleGameActivity : AppCompatActivity() {
         group.check(nobodyId)
 
         AlertDialog.Builder(this)
-            .setTitle(R.string.scrabble_finish_game_title)
+            .setTitle(R.string.finish_game_title)
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(R.string.ok) { _, _ ->
                 val racks = players.associate {
@@ -547,8 +547,8 @@ class ScrabbleGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.scrabble_quit_game)
-            .setMessage(R.string.scrabble_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()

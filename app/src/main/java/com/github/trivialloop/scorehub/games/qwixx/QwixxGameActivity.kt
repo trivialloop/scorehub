@@ -237,7 +237,7 @@ class QwixxGameActivity : AppCompatActivity() {
     }
 
     private fun totalLabelCell() = TextView(this).apply {
-        text = getString(R.string.qwixx_total)
+        text = getString(R.string.total)
         gravity = Gravity.CENTER
         textSize = labelTextSize()
         setTypeface(null, Typeface.BOLD)
@@ -642,8 +642,8 @@ class QwixxGameActivity : AppCompatActivity() {
 
     private fun showQuitGameDialog() {
         AlertDialog.Builder(this)
-            .setTitle(R.string.qwixx_quit_game)
-            .setMessage(R.string.qwixx_quit_game_message)
+            .setTitle(R.string.quit_game)
+            .setMessage(R.string.quit_game_message)
             .setPositiveButton(R.string.yes) { _, _ -> finish() }
             .setNegativeButton(R.string.no, null)
             .show()
