@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.0]
+
+### Changed
+- Refacto code
+
+### Fixed
+- Fixed player limit in player selection
+
 ## [1.20.0]
 
 ### Added
@@ -267,7 +275,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Statistics screen with detailed player performance
 - General statistics with best player and score highlights
 
-[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.20.0...HEAD
+[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.21.0...HEAD
+[1.21.0]:https://github.com/trivialloop/scorehub/compare/v1.20.0...v1.21.0
 [1.20.0]:https://github.com/trivialloop/scorehub/compare/v1.19.0...v1.20.0
 [1.19.0]:https://github.com/trivialloop/scorehub/compare/v1.18.0...v1.19.0
 [1.18.0]:https://github.com/trivialloop/scorehub/compare/v1.17.0...v1.18.0

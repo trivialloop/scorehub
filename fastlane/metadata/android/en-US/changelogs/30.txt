@@ -1,0 +1,5 @@
+### Changed
+- Refacto code
+
+### Fixed
+- Fixed player limit in player selection
