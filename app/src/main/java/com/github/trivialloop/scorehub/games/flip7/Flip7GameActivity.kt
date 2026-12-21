@@ -168,7 +168,8 @@ class Flip7GameActivity : AppCompatActivity() {
             turns.lastOrNull { it.playerId == players[currentPlayerIndex].playerId && !it.isComplete }
         val activeSlot   = completedByPlayer[players[currentPlayerIndex].playerId]?.size ?: 0
         val maxCompleted = completedByPlayer.values.maxOfOrNull { it.size } ?: 0
-        val totalSlots   = maxOf(maxCompleted, activeSlot + 1)
+        // Once the game is over there is no pending turn: no extra empty slot row
+        val totalSlots   = if (gameOver) maxCompleted else maxOf(maxCompleted, activeSlot + 1)
         val allTotals    = visible.map { (_, p) -> p.getTotal(turns) }
 
         val headerRow = buildHeaderRow(visible)
