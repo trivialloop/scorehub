@@ -346,7 +346,10 @@ class SkyjoGameActivity : AppCompatActivity() {
         val winners  = totals.filter { it.value == minScore }.keys
         val isDraw   = winners.size > 1
         val playedAt = System.currentTimeMillis()
-        ScoreSheetManager.captureAndSave(this, GAME_TYPE, playedAt, binding.headerContainer, binding.tableContainer)
+        ScoreSheetManager.captureAndSave(
+            this, GAME_TYPE, playedAt, binding.headerContainer, binding.tableContainer,
+            minWidthDp = ScoreSheetManager.minSheetWidthDp(LABEL_COL_DP, players.size, 56)
+        )
         lifecycleScope.launch {
             database.gameResultDao().insertGameResults(players.map { player ->
                 GameResult(gameType = GAME_TYPE, playerId = player.playerId, playerName = player.playerName,

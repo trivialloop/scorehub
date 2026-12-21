@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.os.Build
 import android.util.TypedValue
 import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.core.view.doOnNextLayout
 import com.github.trivialloop.scorehub.R
@@ -55,6 +56,9 @@ object ScoreSheetManager {
 
     // Size/quality trade-off: ~15-40 KB per sheet. Raise for sharper zoom, lower to save space.
     private const val MAX_WIDTH_PX = 800f
+    // Sheets wider than the screen (many players) keep this resolution, up to MAX_WIDE_WIDTH_PX.
+    private const val WIDE_PX_PER_DP = 2f
+    private const val MAX_WIDE_WIDTH_PX = 2400f
     private const val MAX_HEIGHT_PX = 8192f   // stays under the GPU texture limit
     private const val QUALITY = 80
     private const val EXTENSION = "webp"
@@ -70,6 +74,19 @@ object ScoreSheetManager {
     fun totalBytes(context: Context): Long =
         sheetsDir(context).listFiles()?.sumOf { it.length() } ?: 0L
 
+    // ─── Sizing ───────────────────────────────────────────────────────────────
+
+    /** Smallest sheet width keeping every player column readable. */
+    fun minSheetWidthDp(labelColDp: Int, playerCount: Int, playerColDp: Int): Int =
+        labelColDp + playerCount * playerColDp
+
+    /** Factor applied to the captured grid (never above 1). [density] = screen pixels per dp. */
+    fun sheetScale(width: Int, height: Int, density: Float, widened: Boolean): Float {
+        val maxWidth = if (!widened) MAX_WIDTH_PX
+        else (width / density * WIDE_PX_PER_DP).coerceIn(MAX_WIDTH_PX, MAX_WIDE_WIDTH_PX)
+        return minOf(1f, maxWidth / width, MAX_HEIGHT_PX / height)
+    }
+
     // ─── Capture ──────────────────────────────────────────────────────────────
 
     /**
@@ -78,6 +95,9 @@ object ScoreSheetManager {
      * [views] are stacked vertically (header + table). Games that only display a window of
      * their players pass [prepare] (show everybody + rebuild the grid) and [restore] (back to
      * the normal display). The capture runs after the layout pass triggered by [prepare].
+     *
+     * When [minWidthDp] is larger than the grid on screen, the grid is laid out at that width
+     * for the capture only (see [minSheetWidthDp]).
      */
     fun captureAndSave(
         activity: Activity,
@@ -85,23 +105,49 @@ object ScoreSheetManager {
         playedAt: Long,
         views: List<View>,
         prepare: (() -> Unit)? = null,
-        restore: (() -> Unit)? = null
+        restore: (() -> Unit)? = null,
+        minWidthDp: Int = 0
     ) {
         val appContext = activity.applicationContext
         if (views.isEmpty() || !ScoreSheetPrefs.isEnabled(appContext)) return
         val background = resolveBackground(activity)
 
         prepare?.invoke()
+        val density = activity.resources.displayMetrics.density
+
         runAfterLayout(views) {
-            val bitmap = try { capture(background, views) } catch (_: OutOfMemoryError) { null }
-            // Not inside the layout pass: rebuilding the grid here would re-enter layout
-            views.first().post { restore?.invoke() }
-            if (bitmap != null) scope.launch { save(appContext, gameType, playedAt, bitmap) }
+            // Not inside the layout pass: resizing or rebuilding the grid there would re-enter layout
+            views.first().post {
+                val minWidth = (minWidthDp * density).toInt()
+                val widened = minWidth > views.maxOf { it.width }
+                if (widened) views.forEach { layoutAtWidth(it, minWidth) }
+                val bitmap = try {
+                    capture(background, views, density, widened)
+                } catch (_: OutOfMemoryError) {
+                    null
+                }
+                // Same main-thread message, so the wide layout is never displayed
+                if (widened) views.forEach { it.requestLayout() }
+                restore?.invoke()
+                if (bitmap != null) scope.launch { save(appContext, gameType, playedAt, bitmap) }
+            }
         }
     }
 
-    fun captureAndSave(activity: Activity, gameType: String, playedAt: Long, vararg views: View) =
-        captureAndSave(activity, gameType, playedAt, views.toList())
+    fun captureAndSave(
+        activity: Activity, gameType: String, playedAt: Long, vararg views: View, minWidthDp: Int = 0
+    ) = captureAndSave(activity, gameType, playedAt, views.toList(), minWidthDp = minWidthDp)
+
+    /** Measures and lays out [view] at [width], whatever the screen width is. */
+    private fun layoutAtWidth(view: View, width: Int) {
+        // Grids filling the screen share its height between their cells: keep that height
+        val heightSpec =
+            if (view.layoutParams.height == ViewGroup.LayoutParams.MATCH_PARENT)
+                View.MeasureSpec.makeMeasureSpec(view.height, View.MeasureSpec.EXACTLY)
+            else View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), heightSpec)
+        view.layout(view.left, view.top, view.left + width, view.top + view.measuredHeight)
+    }
 
     /** Waits for the last view that still has a pending layout; runs now if everything is laid out. */
     private fun runAfterLayout(views: List<View>, action: () -> Unit) {
@@ -121,13 +167,13 @@ object ScoreSheetManager {
             (v.getChildAt(v.childCount - 1).bottom + v.paddingBottom).coerceAtMost(v.height)
         else v.height
 
-    private fun capture(background: Int, views: List<View>): Bitmap? {
+    private fun capture(background: Int, views: List<View>, density: Float, widened: Boolean): Bitmap? {
         val laidOut = views.filter { it.width > 0 && it.height > 0 }
         if (laidOut.isEmpty()) return null
 
         val width = laidOut.maxOf { it.width }
         val height = laidOut.sumOf { contentHeight(it) }
-        val scale = minOf(1f, MAX_WIDTH_PX / width, MAX_HEIGHT_PX / height)
+        val scale = sheetScale(width, height, density, widened)
 
         val bitmap = Bitmap.createBitmap(
             (width * scale).toInt().coerceAtLeast(1),

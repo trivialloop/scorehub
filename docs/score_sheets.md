@@ -11,6 +11,9 @@ board game night. **Disabled by default** (limit = 0).
 - The views are drawn onto a bitmap, scaled to at most `MAX_WIDTH_PX = 800` wide (and 8192 high), and
   saved as **lossy WebP, quality 80** (`QUALITY`): about 15–40 KB per sheet. Both constants
   trade sharpness (zoom) against disk space.
+- With many players the grid is laid out wider than the screen for the capture only (`minWidthDp`,
+  built with `minSheetWidthDp`), and saved at 2 px per dp, up to 2400 px wide. These sheets are
+  heavier than the sizes above. The viewer opens them fitted to the width; zoom in to read.
 - The capture waits for the layout pass (`runAfterLayout`). `restore` is posted afterwards so the
   grid is never rebuilt from inside a layout pass.
 - The sheet uses the theme active when the game was played (light or dark).
