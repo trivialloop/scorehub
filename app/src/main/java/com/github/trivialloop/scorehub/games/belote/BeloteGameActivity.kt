@@ -111,7 +111,7 @@ class BeloteGameActivity : AppCompatActivity() {
         rounds.forEachIndexed { index, round ->
             binding.tableContainer.addView(buildRoundRow(round, roundResults[index]))
         }
-        binding.tableContainer.addView(buildAddRoundRow())
+        if (!gameOver) binding.tableContainer.addView(buildAddRoundRow())
         binding.tableContainer.addView(buildTotalRow())
 
         binding.scrollView.post { binding.scrollView.fullScroll(ScrollView.FOCUS_DOWN) }
@@ -213,7 +213,6 @@ class BeloteGameActivity : AppCompatActivity() {
     }
 
     private fun buildAddRoundRow(): LinearLayout {
-        if (gameOver) return makeRow()
         val nextNum = rounds.size + 1
         val row = makeRow()
         val labelCell = makeLabelCell(nextNum.toString())
