@@ -19,6 +19,7 @@ Jeux actuellement supportés :
 - Escoba
 - Farkle
 - Flip7
+- Forêt mixte
 - Harmonies
 - Ligretto
 - Ascenseur

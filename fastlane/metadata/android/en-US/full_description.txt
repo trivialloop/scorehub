@@ -19,6 +19,7 @@ Currently supported games:
 - Escoba
 - Farkle
 - Flip7
+- Forest Shuffle
 - Harmonies
 - Ligretto
 - Oh Hell

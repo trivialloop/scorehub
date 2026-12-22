@@ -292,4 +292,15 @@
     <string name="app_help_yahtzee_2">Appuyez sur une case vide pour saisir un score pour le joueur actuel. L\'application passe automatiquement au joueur suivant.</string>
     <string name="app_help_yahtzee_3">La dernière catégorie remplie est ré-éditable. Appuyez dessus pour modifier la valeur.</string>
     <string name="app_help_yahtzee_4">Quand toutes les catégories sont remplies, la partie est terminée et les résultats sont affichés.</string>
+
+    <!--  HELP — Forest Shuffle  -->
+    <string name="help_forestshuffle_players">2 à 5 joueurs.</string>
+    <string name="help_forestshuffle_objective">Composez la forêt la plus riche en jouant des arbres et en plaçant autour d\'eux des animaux, des plantes et des champignons.</string>
+    <string name="help_forestshuffle_scoring">Les arbres rapportent des points selon leur espèce. Chaque autre carte rapporte les points indiqués dessus, plus 1 point par carte dans votre grotte.</string>
+    <string name="help_forestshuffle_end">La partie s\'arrête dès que la troisième carte Hiver est piochée. Le total le plus élevé gagne.</string>
+    <string name="help_forestshuffle_wikipedia_url">https://fr.wikipedia.org/wiki/Special:Search?search=For%C3%AAt+mixte</string>
+    <string name="app_help_forestshuffle_1">Pour chaque espèce d\'arbre, appuyez sur une case et choisissez votre quantité : les points sont calculés. Pour les sapins blancs, indiquez aussi le nombre de cartes qui leur sont rattachées. Les jeunes pousses sont les cartes jouées face cachée comme arbres.</string>
+    <string name="app_help_forestshuffle_2">Arbres, lucioles, salamandres, crapauds, digitales, lièvres et chauves-souris : choisissez vos quantités, les points sont calculés. Pour les crapauds, comptez seulement ceux qui partagent un emplacement. Les jeunes pousses sont les cartes jouées face cachée comme arbres.</string>
+    <string name="app_help_forestshuffle_3">Pour les autres cartes, appuyez sur « + » et saisissez les points. Ne ressaisissez pas les espèces qui ont leur propre ligne. Pour les papillons, chaque « + » ajoute une collection d\'espèces différentes.</string>
+    <string name="app_help_forestshuffle_4">Appuyez sur « Terminer la partie » pour verrouiller les scores et voir les résultats.</string>
 </resources>

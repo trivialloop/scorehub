@@ -292,4 +292,15 @@
     <string name="app_help_yahtzee_2">Tap an empty cell to enter a score for the current player. The app then advances to the next player automatically.</string>
     <string name="app_help_yahtzee_3">The last filled category is re-editable. Tap it to change the value.</string>
     <string name="app_help_yahtzee_4">When all categories are filled the game ends and shows the final results.</string>
+
+    <!--  HELP — Forest Shuffle  -->
+    <string name="help_forestshuffle_players">2 to 5 players.</string>
+    <string name="help_forestshuffle_objective">Build the most valuable forest by playing trees and placing animals, plants and mushrooms around them.</string>
+    <string name="help_forestshuffle_scoring">Trees score according to their species. Every other card scores as written on it, plus 1 pt per card in your cave.</string>
+    <string name="help_forestshuffle_end">The game ends as soon as the third Winter card is drawn. Highest total score wins.</string>
+    <string name="help_forestshuffle_wikipedia_url">https://en.wikipedia.org/wiki/Special:Search?search=Forest+Shuffle</string>
+    <string name="app_help_forestshuffle_1">For each tree species, tap a cell and pick how many you have: the points are computed. For Silver Firs, also pick the number of cards attached to them. Saplings are the cards played face down as trees.</string>
+    <string name="app_help_forestshuffle_2">Trees, fireflies, salamanders, toads, digitalis, hares and bats: pick your quantities, the points are computed. For toads, count only those sharing a spot. Saplings are the cards played face down as trees.</string>
+    <string name="app_help_forestshuffle_3">For the other cards, tap "+" and enter the points. Do not enter the species which have their own row again. For butterflies, each "+" adds a collection of different species.</string>
+    <string name="app_help_forestshuffle_4">Tap "Finish game" to lock all scores and see the final results.</string>
 </resources>
