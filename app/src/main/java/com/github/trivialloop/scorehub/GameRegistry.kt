@@ -7,6 +7,7 @@ import com.github.trivialloop.scorehub.games.cribbage.CribbageGameActivity
 import com.github.trivialloop.scorehub.games.escoba.EscobaGameActivity
 import com.github.trivialloop.scorehub.games.farkle.FarkleGameActivity
 import com.github.trivialloop.scorehub.games.flip7.Flip7GameActivity
+import com.github.trivialloop.scorehub.games.forestshuffle.ForestShuffleGameActivity
 import com.github.trivialloop.scorehub.games.freegame.FreeGameActivity
 import com.github.trivialloop.scorehub.games.freegame.FreeGamePlayerSelectionActivity
 import com.github.trivialloop.scorehub.games.hanginggardens.HangingGardensGameActivity
@@ -175,6 +176,17 @@ object GameRegistry {
             gameActivityClass = Flip7GameActivity::class.java,
             minPlayers     = 3,
             maxPlayers     = 18,
+            teamMode       = false,
+            equipment      = setOf(Equipment.BOARD)
+        ),
+        GameDefinition(
+            gameType       = "forest_shuffle",
+            nameEnFallback = "Forest Shuffle",
+            nameResId      = R.string.forestshuffle_game,
+            iconResId      = R.drawable.ic_forestshuffle_game,
+            gameActivityClass = ForestShuffleGameActivity::class.java,
+            minPlayers     = 2,
+            maxPlayers     = 5,
             teamMode       = false,
             equipment      = setOf(Equipment.BOARD)
         ),

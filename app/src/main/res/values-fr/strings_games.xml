@@ -78,6 +78,27 @@
     <!-- Hanging Gardens Game -->
     <string name="hanginggardens_game">Les Jardins Suspendus</string>
 
+    <!-- Forest Shuffle Game -->
+    <string name="forestshuffle_game">Forêt mixte</string>
+    <string name="forestshuffle_linden">Tilleul</string>
+    <string name="forestshuffle_oak">Chêne</string>
+    <string name="forestshuffle_silver_fir">Sapin blanc</string>
+    <string name="forestshuffle_birch">Bouleau</string>
+    <string name="forestshuffle_beech">Hêtre</string>
+    <string name="forestshuffle_sycamore">Érable</string>
+    <string name="forestshuffle_douglas_fir">Douglas</string>
+    <string name="forestshuffle_horse_chestnut">Marronnier</string>
+    <string name="forestshuffle_saplings">Jeunes pousses</string>
+    <string name="forestshuffle_silver_fir_cards">Cartes sur vos sapins blancs</string>
+    <string name="forestshuffle_section_trees">Arbres</string>
+    <string name="forestshuffle_section_top">En haut des arbres</string>
+    <string name="forestshuffle_section_bottom">En bas des arbres</string>
+    <string name="forestshuffle_section_sides">À gauche ou à droite des arbres</string>
+    <string name="forestshuffle_section_cave">Grotte</string>
+    <string name="forestshuffle_bat_species">Espèces de chauves-souris différentes</string>
+    <string name="forestshuffle_plant_species">Plantes différentes</string>
+    <string name="forestshuffle_butterfly_species">Espèces différentes</string>
+
     <!-- Harmonies Game -->
     <string name="harmonies_game">Harmonies</string>
 

@@ -78,6 +78,27 @@
     <!-- Hanging Gardens Game -->
     <string name="hanginggardens_game">Hanging Gardens</string>
 
+    <!-- Forest Shuffle Game -->
+    <string name="forestshuffle_game">Forest Shuffle</string>
+    <string name="forestshuffle_linden">Linden</string>
+    <string name="forestshuffle_oak">Oak</string>
+    <string name="forestshuffle_silver_fir">Silver Fir</string>
+    <string name="forestshuffle_birch">Birch</string>
+    <string name="forestshuffle_beech">Beech</string>
+    <string name="forestshuffle_sycamore">Sycamore</string>
+    <string name="forestshuffle_douglas_fir">Douglas Fir</string>
+    <string name="forestshuffle_horse_chestnut">Horse Chestnut</string>
+    <string name="forestshuffle_saplings">Saplings</string>
+    <string name="forestshuffle_silver_fir_cards">Cards on your Silver Firs</string>
+    <string name="forestshuffle_section_trees">Trees</string>
+    <string name="forestshuffle_section_top">Above the trees</string>
+    <string name="forestshuffle_section_bottom">Below the trees</string>
+    <string name="forestshuffle_section_sides">Left and right of the trees</string>
+    <string name="forestshuffle_section_cave">Cave</string>
+    <string name="forestshuffle_bat_species">Different bat species</string>
+    <string name="forestshuffle_plant_species">Different plants</string>
+    <string name="forestshuffle_butterfly_species">Different species</string>
+
     <!-- Harmonies Game -->
     <string name="harmonies_game">Harmonies</string>
 

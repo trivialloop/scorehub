@@ -36,6 +36,17 @@ object GameSymbols {
     val FEATHER = s("🪶", 0xFF37474F)
     val BIRD    = s("🐦", 0xFF0277BD)
 
+    val MUSHROOM  = s("🍄", 0xFF8D6E63)
+    val BUTTERFLY = s("🦋", 0xFF1565C0)
+    val BAT       = s("🦇", 0xFF37474F)
+    val HERB      = s("🌿", 0xFF2E7D32)
+    val BEE       = s("🐝", 0xFFF9A825)
+    val FOX       = s("🦊", 0xFF6D4C41)
+    val RABBIT    = s("🐇", 0xFF8D6E63)
+    val FROG      = s("🐸", 0xFF33691E)
+    val LIZARD    = s("🦎", 0xFF424242)
+    val HIBISCUS  = s("🌺", 0xFF6A1B9A)
+
     // ── Objects ──
     val DIRECT_HIT          = s("🎯", 0xFFC62828)
     val FLAG_IN_HOLE        = s("⛳", 0xFF2E7D32)
