@@ -42,6 +42,8 @@ class YahtzeeGameActivity : AppCompatActivity() {
 
     companion object {
         const val GAME_TYPE = "yahtzee"
+        // Room for the category names column, which is as wide as its longest label
+        private const val CATEGORY_COL_SHEET_DP = 120
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -402,7 +404,8 @@ class YahtzeeGameActivity : AppCompatActivity() {
             this, GAME_TYPE, playedAt,
             views   = listOf(binding.scoreTableContainer),
             prepare = { captureAll = true;  buildScoreTable() },
-            restore = { captureAll = false; buildScoreTable() }
+            restore = { captureAll = false; buildScoreTable() },
+            minWidthDp = ScoreSheetManager.minSheetWidthDp(CATEGORY_COL_SHEET_DP, playerScores.size, 56)
         )
 
         lifecycleScope.launch {

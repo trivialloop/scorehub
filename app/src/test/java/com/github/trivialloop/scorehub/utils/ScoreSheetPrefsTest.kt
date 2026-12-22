@@ -26,6 +26,21 @@ class ScoreSheetPrefsTest {
     @Test fun `unknown stored value falls back to the default index`() =
         assertEquals(ScoreSheetPrefs.LIMITS.indexOf(ScoreSheetPrefs.DEFAULT_LIMIT), ScoreSheetPrefs.indexOf(7))
 
+    @Test fun `sheet width grows with the number of players`() =
+        assertEquals(1073, ScoreSheetManager.minSheetWidthDp(65, 18, 56))
+
+    @Test fun `screen sized sheet is still limited to 800 px wide`() =
+        assertEquals(800f / 1080, ScoreSheetManager.sheetScale(1080, 2000, 2.75f, false), 0.001f)
+
+    @Test fun `wide sheet keeps 2 px per dp`() =
+        assertEquals(2f / 2.75f, ScoreSheetManager.sheetScale(2950, 3000, 2.75f, true), 0.001f)
+
+    @Test fun `very wide sheet is capped at 2400 px`() =
+        assertEquals(2400f / 5500, ScoreSheetManager.sheetScale(5500, 3000, 2.75f, true), 0.001f)
+
+    @Test fun `long sheet is limited by its height`() =
+        assertEquals(0.5f, ScoreSheetManager.sheetScale(1000, 16384, 2f, true), 0.001f)
+
     @Test fun `feature is disabled by default`() = 
         assertEquals(0, ScoreSheetPrefs.DEFAULT_LIMIT)
 }

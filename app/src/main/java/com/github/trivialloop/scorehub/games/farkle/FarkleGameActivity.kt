@@ -549,7 +549,8 @@ class FarkleGameActivity : AppCompatActivity() {
             this, GAME_TYPE, playedAt,
             views   = listOf(binding.headerContainer, binding.tableContainer),
             prepare = { captureAll = true;  buildTable() },
-            restore = { captureAll = false; buildTable() }
+            restore = { captureAll = false; buildTable() },
+            minWidthDp = ScoreSheetManager.minSheetWidthDp(LABEL_COL_DP, players.size, 56)
         )
         lifecycleScope.launch {
             database.gameResultDao().insertGameResults(players.map { player ->
