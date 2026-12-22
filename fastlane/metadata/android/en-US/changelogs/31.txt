@@ -1,0 +1,6 @@
+### Added
+- Add Forest Shuffle game
+
+### Fixed
+- Fixed empty line score sheet
+- Fixed screenshot for score sheets

@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.22.0]
+
 ### Added
 - Add Forest Shuffle game
+
+### Fixed
+- Fixed empty line score sheet
+- Fixed screenshot for score sheets
 
 ## [1.21.0]
 
@@ -278,7 +284,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Statistics screen with detailed player performance
 - General statistics with best player and score highlights
 
-[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.21.0...HEAD
+[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.22.0...HEAD
+[1.22.0]:https://github.com/trivialloop/scorehub/compare/v1.21.0...v1.22.0
 [1.21.0]:https://github.com/trivialloop/scorehub/compare/v1.20.0...v1.21.0
 [1.20.0]:https://github.com/trivialloop/scorehub/compare/v1.19.0...v1.20.0
 [1.19.0]:https://github.com/trivialloop/scorehub/compare/v1.18.0...v1.19.0
