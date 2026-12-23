@@ -98,6 +98,21 @@ interface GameResultDao {
     @Query("SELECT DISTINCT gameType, playedAt FROM game_results")
     suspend fun getAllGameKeys(): List<com.github.trivialloop.scorehub.data.backup.GameKey>
 
+    /** Deletes every result of one game. */
+    @Query("DELETE FROM game_results WHERE gameType = :gameType")
+    suspend fun deleteByGame(gameType: String)
+
+    /** Deletes every whole session (all its players) in which [playerId] took part. */
+    @Query("""
+        DELETE FROM game_results WHERE EXISTS (
+            SELECT 1 FROM game_results p
+            WHERE p.playerId = :playerId
+              AND p.gameType = game_results.gameType
+              AND p.playedAt = game_results.playedAt
+        )
+    """)
+    suspend fun deleteSessionsByPlayer(playerId: Long)
+
     @Query("DELETE FROM game_results")
     suspend fun deleteAll()
 

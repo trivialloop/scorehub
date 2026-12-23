@@ -111,4 +111,34 @@
     <string name="score_sheet_next">Suivante</string>
     <string name="filter_all_games">Tous les jeux</string>
     <string name="filter_all_players">Tous les joueurs</string>
+    <!-- Bulk deletion of score sheets -->
+    <string name="score_sheets_delete_shown">Supprimer les feuilles affichées</string>
+    <plurals name="score_sheets_delete_shown_message">
+        <item quantity="one">%1$d feuille de score sera définitivement supprimée.</item>
+        <item quantity="other">%1$d feuilles de score seront définitivement supprimées.</item>
+    </plurals>
+    <string name="score_sheets_delete_filters">Jeu : %1$s\nJoueur : %2$s</string>
+    <string name="score_sheets_delete_shared_note">Les feuilles partagées avec d\'autres joueurs sont aussi supprimées.</string>
+    <string name="score_sheets_delete_stats_note">Les statistiques ne sont pas affectées.</string>
+    <plurals name="score_sheets_deleted_count">
+        <item quantity="one">%1$d feuille supprimée</item>
+        <item quantity="other">%1$d feuilles supprimées</item>
+    </plurals>
+
+    <!-- Deletion of played games -->
+    <string name="delete_results">Supprimer des parties</string>
+    <string name="delete_game_results_title">Supprimer toutes les parties de %1$s ?</string>
+    <plurals name="delete_game_results_message">
+        <item quantity="one">%1$d partie de %2$s sera supprimée, avec les résultats de tous les joueurs.</item>
+        <item quantity="other">%1$d parties de %2$s seront supprimées, avec les résultats de tous les joueurs.</item>
+    </plurals>
+    <string name="delete_player_results_title">Supprimer toutes les parties de %1$s ?</string>
+    <plurals name="delete_player_results_message">
+        <item quantity="one">%1$d partie jouée par %2$s sera entièrement supprimée :</item>
+        <item quantity="other">%1$d parties jouées par %2$s seront entièrement supprimées :</item>
+    </plurals>
+    <string name="delete_player_results_others">Ces joueurs perdent aussi leurs résultats pour ces parties : %1$s.</string>
+    <string name="delete_player_results_kept">%1$s reste dans la liste des joueurs.</string>
+    <string name="delete_results_note">Les statistiques et le Top 20 sont mis à jour. Les feuilles de score sont conservées. Cette action est irréversible.</string>
+    <string name="results_deleted">Parties supprimées</string>
 </resources>

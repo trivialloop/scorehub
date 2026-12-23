@@ -111,4 +111,34 @@
     <string name="score_sheet_next">Next</string>
     <string name="filter_all_games">All games</string>
     <string name="filter_all_players">All players</string>
+    <!-- Bulk deletion of score sheets -->
+    <string name="score_sheets_delete_shown">Delete listed score sheets</string>
+    <plurals name="score_sheets_delete_shown_message">
+        <item quantity="one">%1$d score sheet will be permanently deleted.</item>
+        <item quantity="other">%1$d score sheets will be permanently deleted.</item>
+    </plurals>
+    <string name="score_sheets_delete_filters">Game: %1$s\nPlayer: %2$s</string>
+    <string name="score_sheets_delete_shared_note">Sheets shared with other players are deleted too.</string>
+    <string name="score_sheets_delete_stats_note">Game statistics are not affected.</string>
+    <plurals name="score_sheets_deleted_count">
+        <item quantity="one">%1$d score sheet deleted</item>
+        <item quantity="other">%1$d score sheets deleted</item>
+    </plurals>
+
+    <!-- Deletion of played games -->
+    <string name="delete_results">Delete games</string>
+    <string name="delete_game_results_title">Delete all %1$s games?</string>
+    <plurals name="delete_game_results_message">
+        <item quantity="one">%1$d game of %2$s will be deleted, with its results for all players.</item>
+        <item quantity="other">%1$d games of %2$s will be deleted, with their results for all players.</item>
+    </plurals>
+    <string name="delete_player_results_title">Delete all games of %1$s?</string>
+    <plurals name="delete_player_results_message">
+        <item quantity="one">%1$d game played by %2$s will be deleted entirely:</item>
+        <item quantity="other">%1$d games played by %2$s will be deleted entirely:</item>
+    </plurals>
+    <string name="delete_player_results_others">These players also lose their results for those games: %1$s.</string>
+    <string name="delete_player_results_kept">%1$s stays in the player list.</string>
+    <string name="delete_results_note">Statistics and Top 20 are updated. Score sheets are kept. This cannot be undone.</string>
+    <string name="results_deleted">Games deleted</string>
 </resources>

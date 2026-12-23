@@ -10,6 +10,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -23,6 +25,7 @@ import com.github.trivialloop.scorehub.utils.GeneralStatsCalculator
 import com.github.trivialloop.scorehub.utils.GeneralStatsCalculator.GameStatsCard
 import com.github.trivialloop.scorehub.utils.GeneralStatsCalculator.PlayerStatsCard
 import com.github.trivialloop.scorehub.utils.LocaleHelper
+import com.github.trivialloop.scorehub.utils.PlayerDeletionPlanner
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -110,14 +113,77 @@ class GeneralStatsActivity : AppCompatActivity() {
     private fun showTab(position: Int) {
         when (position) {
             TAB_PLAYERS -> {
-                binding.recyclerView.adapter = GeneralPlayerAdapter(playerCards)
+                binding.recyclerView.adapter = GeneralPlayerAdapter(playerCards, ::confirmDeletePlayerGames)
                 binding.textEmpty.visibility = if (playerCards.isEmpty()) View.VISIBLE else View.GONE
             }
             else -> {
-                binding.recyclerView.adapter = GeneralGameAdapter(gameCards)
+                binding.recyclerView.adapter = GeneralGameAdapter(gameCards, ::confirmDeleteGame)
                 binding.textEmpty.visibility = if (gameCards.isEmpty()) View.VISIBLE else View.GONE
             }
         }
+    }
+
+    // ── Deletion of played games (score sheets are kept) ──────────────────────
+
+    private fun confirmDeleteGame(card: GameStatsCard) {
+        val name = getString(card.definition.nameResId)
+        val message = listOf(
+            resources.getQuantityString(R.plurals.delete_game_results_message, card.sessions, card.sessions, name),
+            getString(R.string.delete_results_note)
+        ).joinToString("\n\n")
+
+        confirmDeletion(getString(R.string.delete_game_results_title, name), message) {
+            database.gameResultDao().deleteByGame(card.definition.gameType)
+        }
+    }
+
+    private fun confirmDeletePlayerGames(card: PlayerStatsCard) {
+        lifecycleScope.launch {
+            val player = card.player
+            val plan = PlayerDeletionPlanner.plan(database.gameResultDao().getAllResults(), player.id)
+            val otherNames = database.playerDao().getAllPlayers().first()
+                .filter { it.id in plan.otherPlayerIds }
+                .map { it.name }
+            val perGame = plan.sessionsByGame.entries
+                .map { (type, count) ->
+                    val game = GameRegistry.findByType(type)?.let { getString(it.nameResId) } ?: type
+                    "• $game: ${resources.getQuantityString(R.plurals.games_count, count, count)}"
+                }
+                .sorted()
+                .joinToString("\n")
+
+            val message = listOfNotNull(
+                resources.getQuantityString(
+                    R.plurals.delete_player_results_message,
+                    plan.totalSessions, plan.totalSessions, player.name
+                ),
+                perGame,
+                if (otherNames.isEmpty()) null
+                else getString(R.string.delete_player_results_others, otherNames.joinToString(", ")),
+                getString(R.string.delete_player_results_kept, player.name),
+                getString(R.string.delete_results_note)
+            ).joinToString("\n\n")
+
+            confirmDeletion(getString(R.string.delete_player_results_title, player.name), message) {
+                database.gameResultDao().deleteSessionsByPlayer(player.id)
+            }
+        }
+    }
+
+    private fun confirmDeletion(title: String, message: String, delete: suspend () -> Unit) {
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(R.string.yes) { _, _ ->
+                lifecycleScope.launch {
+                    delete()
+                    Toast.makeText(this@GeneralStatsActivity, R.string.results_deleted, Toast.LENGTH_SHORT).show()
+                    loadStats()
+                }
+            }
+            .setNegativeButton(R.string.no, null)
+            .show()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -134,7 +200,10 @@ private fun View.tintCircle(color: Int) {
 
 // ─── "By game" adapter ───────────────────────────────────────────────────────
 
-class GeneralGameAdapter(private val cards: List<GameStatsCard>) :
+class GeneralGameAdapter(
+    private val cards: List<GameStatsCard>,
+    private val onDelete: (GameStatsCard) -> Unit
+) :
     RecyclerView.Adapter<GeneralGameAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -147,6 +216,7 @@ class GeneralGameAdapter(private val cards: List<GameStatsCard>) :
         val rowBestScore: View = view.findViewById(R.id.rowBestScore)
         val dotBestScore: View = view.findViewById(R.id.dotBestScore)
         val textBestScore: TextView = view.findViewById(R.id.textBestScore)
+        val delete: View = view.findViewById(R.id.btnDeleteResults)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
@@ -158,6 +228,7 @@ class GeneralGameAdapter(private val cards: List<GameStatsCard>) :
         val ctx = holder.itemView.context
 
         holder.icon.setImageResource(card.definition.iconResId)
+        holder.delete.setOnClickListener { onDelete(card) }
         holder.name.text = ctx.getString(card.definition.nameResId)
 
         val date = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(card.lastPlayedAt))
@@ -187,7 +258,10 @@ class GeneralGameAdapter(private val cards: List<GameStatsCard>) :
 
 // ─── "By player" adapter ─────────────────────────────────────────────────────
 
-class GeneralPlayerAdapter(private val cards: List<PlayerStatsCard>) :
+class GeneralPlayerAdapter(
+    private val cards: List<PlayerStatsCard>,
+    private val onDelete: (PlayerStatsCard) -> Unit
+) :
     RecyclerView.Adapter<GeneralPlayerAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -200,6 +274,7 @@ class GeneralPlayerAdapter(private val cards: List<PlayerStatsCard>) :
         val barLoss: View = view.findViewById(R.id.barLoss)
         val winRate: TextView = view.findViewById(R.id.textWinRate)
         val gamesContainer: LinearLayout = view.findViewById(R.id.gamesContainer)
+        val delete: View = view.findViewById(R.id.btnDeleteResults)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
@@ -214,6 +289,7 @@ class GeneralPlayerAdapter(private val cards: List<PlayerStatsCard>) :
             0 -> "🥇"; 1 -> "🥈"; 2 -> "🥉"; else -> "${position + 1}"
         }
         holder.color.tintCircle(card.player.color)
+        holder.delete.setOnClickListener { onDelete(card) }
         holder.name.text = card.player.name
         holder.summary.text = listOf(
             ctx.resources.getQuantityString(R.plurals.games_count, card.totalGames, card.totalGames),
