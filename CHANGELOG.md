@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0]
+
 ### Added
 - Delete all the score sheets listed by the current game / player filters
 - Delete all the played games of a game or of a player from the general statistics
@@ -294,7 +296,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Statistics screen with detailed player performance
 - General statistics with best player and score highlights
 
-[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.22.0...HEAD
+[Unreleased]: https://github.com/trivialloop/scorehub/compare/v1.23.0...HEAD
+[1.23.0]:https://github.com/trivialloop/scorehub/compare/v1.22.0...v1.23.0
 [1.22.0]:https://github.com/trivialloop/scorehub/compare/v1.21.0...v1.22.0
 [1.21.0]:https://github.com/trivialloop/scorehub/compare/v1.20.0...v1.21.0
 [1.20.0]:https://github.com/trivialloop/scorehub/compare/v1.19.0...v1.20.0
