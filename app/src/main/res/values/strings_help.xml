@@ -9,7 +9,14 @@
     <string name="help_label_objective">🎯 Objective</string>
     <string name="help_label_scoring">🔢 Scoring</string>
     <string name="help_label_end">🏁 End of game</string>
-    <string name="help_wikipedia_link">📖 Read more on Wikipedia</string>
+    <!--
+      Game help links (help_<game>_url). Each locale holds the best link for its language.
+      Board games: publisher page in that language, else publisher page in English,
+      else Wikipedia (that language, then English, then any other language).
+      Dice and card games (including Tarot): Wikipedia in that language, then English,
+      then any other language.
+    -->
+    <string name="help_game_link">📖 Learn more</string>
 
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!--  HELP — Akropolis                                               -->
@@ -18,7 +25,7 @@
     <string name="help_akropolis_objective">Build the most prestigious city by placing tiles to create districts of 5 colors. Score points by multiplying your stars by the number of districts of each color.</string>
     <string name="help_akropolis_scoring">For each color, multiply the number of star symbols by the number of districts of that color in your city. Add 1 point per leftover stone. Highest total wins.</string>
     <string name="help_akropolis_end">The game ends when all tile stacks are exhausted. Then players tally their scores.</string>
-    <string name="help_akropolis_wikipedia_url">https://en.wikipedia.org/wiki/Akropolis_(board_game)</string>
+    <string name="help_akropolis_url">https://en.gigamic.com/games-for-family/1115-product.html</string>
 
     <string name="app_help_akropolis_1">For each color row, tap the top cell to enter the number of stars of that color in your city.</string>
     <string name="app_help_akropolis_2">Tap the middle cell of the same color to enter the number of districts. The subtotal (stars × districts) is calculated automatically below.</string>
@@ -32,7 +39,7 @@
     <string name="help_belote_objective">Win the bidding to name trump, then try to score more card points than the opposing team with your partner\'s help.</string>
     <string name="help_belote_scoring">162 points per hand (152 for tricks + 10 "dix de der"), or 252 on a capot. The attacking team needs strictly more than 81 points to succeed; exactly 81-81 is a "litige" carried to the next hand. Belote-Rebelote adds 20 points, kept even on a failed contract.</string>
     <string name="help_belote_end">The game ends when a team reaches 501 points.</string>
-    <string name="help_belote_wikipedia_url">https://en.wikipedia.org/wiki/Belote</string>
+    <string name="help_belote_url">https://en.wikipedia.org/wiki/Belote</string>
 
     <string name="app_help_belote_1">Select exactly 4 players, then assign them into two teams of 2 in the dialog that appears.</string>
     <string name="app_help_belote_2">Tap the next round row to record a hand: pick the attacking team, enter their points (or check "Capot"), and mark belote-rebelote if announced.</string>
@@ -55,7 +62,7 @@
     <string name="help_cactus_objective">Look at your own cards without showing them, then announce "Cactus!" when you think you have the lowest total score.</string>
     <string name="help_cactus_scoring">The player who called "Cactus!" scores 1 point if their hand is strictly the lowest (5 or fewer). Otherwise the lowest non-caller scores 1 point. First to 10 points wins.</string>
     <string name="help_cactus_end">The game ends when a player reaches 10 points. The player with the most points wins.</string>
-    <string name="help_cactus_wikipedia_url">https://en.wikipedia.org/wiki/Cactus_(card_game)</string>
+    <string name="help_cactus_url">https://en.wikipedia.org/wiki/Cactus_(card_game)</string>
 
     <string name="app_help_cactus_1">Tap the round number (#) to select who called "Cactus!" for that round.</string>
     <string name="app_help_cactus_2">Then tap each player cell to enter their raw hand score (0–40).</string>
@@ -69,7 +76,7 @@
     <string name="help_cribbage_objective">Be the first to reach 121 points by scoring combinations in hand, the crib, and during play.</string>
     <string name="help_cribbage_scoring">Points are scored during play (pairs, runs, 15s) and from the hand and crib at the end of each round. The dealer holds the crib each round.</string>
     <string name="help_cribbage_end">The first player to reach 121 points wins immediately, even mid-round.</string>
-    <string name="help_cribbage_wikipedia_url">https://en.wikipedia.org/wiki/Cribbage</string>
+    <string name="help_cribbage_url">https://en.wikipedia.org/wiki/Cribbage</string>
 
     <string name="app_help_cribbage_1">Use the − / + buttons to record points scored during play ("In play") for each player.</string>
     <string name="app_help_cribbage_2">The player who goes first enters their end-of-round hand score first — this locks the in-play phase.</string>
@@ -83,7 +90,7 @@
     <string name="help_escoba_objective">Score points by capturing table cards so they sum to exactly 11, clearing the table (escoba) when possible.</string>
     <string name="help_escoba_scoring">Points are awarded for most cards, most golds, 7 of gold, and each escoba. The first to 21 points wins.</string>
     <string name="help_escoba_end">The game ends when a player reaches 21 points after a full round.</string>
-    <string name="help_escoba_wikipedia_url">https://en.wikipedia.org/wiki/Escoba</string>
+    <string name="help_escoba_url">https://en.wikipedia.org/wiki/Escoba</string>
 
     <string name="app_help_escoba_1">Use − / + to record points scored during play for each player.</string>
     <string name="app_help_escoba_2">At the end of each round, tap a player cell to enter their end-of-round score (0–20). Once the first player enters their score, the in-play phase locks.</string>
@@ -96,7 +103,7 @@
     <string name="help_farkle_objective">Roll 6 dice and set aside scoring combinations to accumulate points. Be the first player to reach 10,000 points.</string>
     <string name="help_farkle_scoring">Common scoring: single 1 = 100 pts, single 5 = 50 pts, three of a kind = face value × 100 (three 1s = 1,000), four of a kind = three of a kind * 2, five of a kind = three of a kind * 3, six of a kind = three of a kind * 4, straight 1–6 = 1,500, three pairs = 750. A "Farkle" (no scoring dice) ends your turn with 0 points for that round. 3 "Farkle" in a row make you lose all the points</string>
     <string name="help_farkle_end">The first player to reach or exceed 10,000 points triggers the final round. All other players get one last turn, then the highest total wins.</string>
-    <string name="help_farkle_wikipedia_url">https://en.wikipedia.org/wiki/Farkle</string>
+    <string name="help_farkle_url">https://en.wikipedia.org/wiki/Farkle</string>
 
     <string name="app_help_farkle_1">On your turn, tap + to enter the score of each set of dice you set aside. You can make multiple Add entries per turn.</string>
     <string name="app_help_farkle_2">The last Add entry is re-editable — tap it to correct a mistake before banking.</string>
@@ -110,7 +117,7 @@
     <string name="help_flip7_objective">Accumulate the most points by selecting card values (0–12) each turn, up to 7 cards. Use bonus cards to multiply or add to your score.</string>
     <string name="help_flip7_scoring">Sum your selected card values. Then apply ×2 if selected. Then add 15 bonus points if you selected exactly 7 cards (Flip 7!). Finally add any +bonus values. Choosing 0 gives you 0 points for the turn. First player rotates each round.</string>
     <string name="help_flip7_end">The game ends after a round in which at least one player reaches or exceeds 200 points. The player with the highest total wins.</string>
-    <string name="help_flip7_wikipedia_url">https://en.wikipedia.org/wiki/Flip_7</string>
+    <string name="help_flip7_url">https://theop.games/products/flip-7</string>
 
     <string name="app_help_flip7_1">On your turn, tap "0" to score 0 this round and pass, or tap "Flip!" to open the card selection screen.</string>
     <string name="app_help_flip7_2">In the card selection screen, check up to 7 card values (0–12 across two columns). Check any bonus modifiers in the third column (+2, +4, +6, +8, +8, +10, ×2). The score preview updates live.</string>
@@ -124,7 +131,7 @@
     <string name="help_hanginggardens_objective">Build the most beautiful hanging garden for Queen Amytis by placing garden tiles, trees, flowers, animals and characters over 4 rounds, and by fulfilling royal objectives.</string>
     <string name="help_hanginggardens_scoring">Irrigation: irrigated tiles placed as shown on your Irrigation card. Flowers: 1 pt per flower in your largest connected group of each color (red, yellow, blue). Trees: points for each group of connected trees of the same species. Animals: points depending on the level where they are placed. Characters: points if their conditions are met. Royal objectives: points for each validated objective.</string>
     <string name="help_hanginggardens_end">The game ends after the 4th round, once each player has placed 12 garden tiles. The highest total wins; ties are broken by the most tools and gold coins.</string>
-    <string name="help_hanginggardens_wikipedia_url">https://en.boardgamearena.com/gamepanel?game=thehanginggardens</string>
+    <string name="help_hanginggardens_url">https://export.gigamic.com/game/the-hanging-gardens</string>
     
     <string name="app_help_hanginggardens_1">Tap the cell of a player in the Irrigation, Flowers or Royal objectives rows to enter the value you counted on your garden.</string>
     <string name="app_help_hanginggardens_2">For Trees, Animals and Characters, tap "+" each time a group or card scores, then pick its points. Trees have one section per species. Tap an entry to edit or delete it.</string>
@@ -138,7 +145,7 @@
     <string name="help_harmonies_objective">Place stacks of colored tokens on your personal board to build Trees, Mountains, Fields, Buildings and a River, and complete Animal cards, to earn the most points.</string>
     <string name="help_harmonies_scoring">Trees and Mountains score 1/3/7 pts by height (a Mountain scores 0 if not adjacent to another Mountain). Each group of Fields is worth 5 pts, and each Building surrounded by 3+ colors is worth 5 pts. The River scores based on its length or the islands it creates. Each completed Animal card adds its own points.</string>
     <string name="help_harmonies_end">The game ends once every player has used all their tokens (no more legal placements). Highest total score wins.</string>
-    <string name="help_harmonies_wikipedia_url">https://en.wikipedia.org/wiki/Harmonies_(board_game)</string>
+    <string name="help_harmonies_url">https://www.libellud.com/game/harmonies/</string>
 
     <string name="app_help_harmonies_1">Tap a player\'s cell in the Trees, Mountains, Fields, Buildings or River row to enter the subtotal you computed from your physical board for that category.</string>
     <string name="app_help_harmonies_2">For Animals, tap the "+" cell each time a player completes an Animal card, and pick its point value — a new row is added for it. Tap an entered card to edit or delete it.</string>
@@ -152,7 +159,7 @@
     <string name="help_ligretto_objective">Race in real time to empty your own Ligretto stack by playing cards of the same color in ascending order onto the shared central piles.</string>
     <string name="help_ligretto_scoring">At the end of each round, you gain 1 point for every card you played to the central piles, then lose 2 points for every card left in your own Ligretto stack.</string>
     <string name="help_ligretto_end">The game ends once a player reaches 99 points. If several players are at or above 99, the highest total wins.</string>
-    <string name="help_ligretto_wikipedia_url">https://en.wikipedia.org/wiki/Ligretto</string>
+    <string name="help_ligretto_url">https://www.schmidtspiele.de/detail/product/ligretto-green.html</string>
 
     <string name="app_help_ligretto_1">Optionally tap the round number (#) to mark who shouted "Ligretto!" first — this is just a visual tag and does not affect scoring.</string>
     <string name="app_help_ligretto_2">For each player, tap the "Played" cell to enter how many cards they placed on the central piles that round, and the "Left" cell to enter how many cards remained in their Ligretto stack (0–10).</string>
@@ -166,7 +173,7 @@
     <string name="help_ohhell_objective">Bid exactly the number of tricks you will win each round. Score points by meeting your contract exactly — overbidding or underbidding costs you.</string>
     <string name="help_ohhell_scoring">Success: 5 + 2 × contract points. Failure: −2 × number of tricks missed. The last bidder each round cannot choose a contract that would make the total equal the round maximum.</string>
     <string name="help_ohhell_end">The game ends after all rounds are played. The number of rounds depends on the number of players: (51 ÷ players) × 2. Highest total score wins.</string>
-    <string name="help_ohhell_wikipedia_url">https://en.wikipedia.org/wiki/Oh_hell</string>
+    <string name="help_ohhell_url">https://en.wikipedia.org/wiki/Oh_hell</string>
 
     <string name="app_help_ohhell_1">Each round, players bid their contract one by one. Tap your cell to choose. The last bidder cannot pick a value that makes the total equal the round limit.</string>
     <string name="app_help_ohhell_2">Once all contracts are set, tap your result cell: ✅ if you made your contract exactly, or ❌ repeated for each trick over or under your bid.</string>
@@ -180,7 +187,7 @@
     <string name="help_qwixx_objective">Cross off numbers on your scoresheet to score points. Each color row runs in a fixed direction (red and yellow ascending 2→12, green and blue descending 12→2). Highest total score wins.</string>
     <string name="help_qwixx_scoring">Score per color = triangular sum of checked boxes (1 check = 1 pt, 2 = 3 pt, 3 = 6 pt … 12 = 78 pt). Each penalty costs 5 points. Total = red + yellow + green + blue − penalties.</string>
     <string name="help_qwixx_end">The game ends immediately when a player marks a 4th penalty, or when 2 color rows are locked (lock = last number checked with at least 5 others in that row).</string>
-    <string name="help_qwixx_wikipedia_url">https://de.wikipedia.org/wiki/Qwixx</string>
+    <string name="help_qwixx_url">https://www.nsv.de/en/produkt/130014165-4012426880179-qwixx-the-original/</string>
 
     <string name="app_help_qwixx_1">The active player\'s column is highlighted. On their first turn they may tap any available checkbox to cross off a number in a color row.</string>
     <string name="app_help_qwixx_2">Non-active players then each get one optional check (tap a checkbox) or pass (tap their name).</string>
@@ -194,7 +201,7 @@
     <string name="help_scrabble_objective">Score the most points by placing letter tiles on the board to form words that connect to the ones already played.</string>
     <string name="help_scrabble_scoring">A word is worth the sum of its letter values, multiplied by any premium squares it covers. Using all 7 tiles of your rack in one turn adds a 50-point bonus. At the end, each player subtracts the value of the tiles left on their rack, and the player who went out adds that sum.</string>
     <string name="help_scrabble_end">The game ends when the bag is empty and one player has played all their tiles, or when no player can play any more.</string>
-    <string name="help_scrabble_wikipedia_url">https://en.wikipedia.org/wiki/Scrabble</string>
+    <string name="help_scrabble_url">https://shopping.mattel.com/en-gb/products/scrabble-original-y9592-en-gb</string>
 
     <string name="app_help_scrabble_1">On your turn, tap + and enter the score of the word you played (1 to 999). You can add several scores in the same turn: the turn total is shown in the center of the cell and each score in small at the bottom right.</string>
     <string name="app_help_scrabble_2">Tap ✅ to end your turn and pass to the next player. Tapping ✅ without any score records 0.</string>
@@ -208,7 +215,7 @@
     <string name="help_sevenwonders_objective">Lead one of the seven great cities of the ancient world: build your Wonder, develop your city over three Ages and outscore your rivals.</string>
     <string name="help_sevenwonders_scoring">Points come from: military conflicts (Victory/Defeat tokens), coins (1 point per 3 coins), Wonder stages, civilian (blue) cards, commercial cards, guilds (purple) cards and science (green) cards. Science: each symbol (compass, gear, tablet) scores its count squared, plus 7 points per complete set of the three symbols.</string>
     <string name="help_sevenwonders_end">The game ends after the third Age. Players then count their points in each category; the highest total wins.</string>
-    <string name="help_sevenwonders_wikipedia_url">https://en.wikipedia.org/wiki/7_Wonders_(board_game)</string>
+    <string name="help_sevenwonders_url">https://www.rprod.com/en/games/7-wonders</string>
 
     <string name="app_help_sevenwonders_1">Tap a player\'s cell to enter their subtotal for Military (can be negative), Wonder, Civilian or Commerce. For Coins, enter the raw coin count on the top row — the row below shows the converted score (coins ÷ 3) automatically.</string>
     <string name="app_help_sevenwonders_2">For Science, tap any of the three symbols (compass, gear, tablet) in a player\'s cell to set that symbol\'s count. The row below shows the computed science score automatically.</string>
@@ -222,7 +229,7 @@
     <string name="help_skyjo_objective">Finish each round with the lowest possible total score. Avoid accumulating points — lower is better.</string>
     <string name="help_skyjo_scoring">Each card is worth its face value. The player who ends the round gets their score doubled if they are not strictly the lowest scorer. The game ends when someone reaches 100 points.</string>
     <string name="help_skyjo_end">When a player reaches 100 points the game ends, and the player with the lowest total wins.</string>
-    <string name="help_skyjo_wikipedia_url">https://fr.wikipedia.org/wiki/Skyjo</string>
+    <string name="help_skyjo_url">https://magilano.com/en/products/skyjo</string>
 
     <string name="app_help_skyjo_1">Tap the round number (#) to select who ended that round.</string>
     <string name="app_help_skyjo_2">Then tap each player cell to enter their raw score for the round.</string>
@@ -236,7 +243,7 @@
     <string name="help_tarot_objective">The declarer bids a contract and tries to reach the required number of points with the help of oudlers (bouts). Other players cooperate to make the declarer fail.</string>
     <string name="help_tarot_scoring">Score depends on the contract multiplier, the number of bouts, and whether the declarer succeeded. Options like Poignée, Petit au Bout, and Chelem add bonuses or penalties. Scores are zero-sum across all players.</string>
     <string name="help_tarot_end">The game ends when a player reaches 1000 points. Highest score wins.</string>
-    <string name="help_tarot_wikipedia_url">https://en.wikipedia.org/wiki/French_tarot</string>
+    <string name="help_tarot_url">https://en.wikipedia.org/wiki/French_tarot</string>
 
     <string name="app_help_tarot_1">Tap the next round row to record a new round (3 steps: declarer + contract, optional bonuses, points made).</string>
     <string name="app_help_tarot_2">Tap an existing round number to edit or delete it.</string>
@@ -259,7 +266,7 @@
     <string name="help_tickettoride_objective">Claim railway routes across the map with train cards, and complete Destination Ticket cards connecting distant cities.</string>
     <string name="help_tickettoride_scoring">Each claimed route scores points based on its length: 1→1, 2→2, 3→4, 4→7, 5→10, 6→15 points. Each completed Destination Ticket adds its printed value; each uncompleted one at game end subtracts it. Whoever has the single longest continuous path of routes gets a +10 bonus (shared on a tie).</string>
     <string name="help_tickettoride_end">The game ends once a player has 2 or fewer train cars left at the start of a turn; everyone (including that player) gets one final turn, then tickets are revealed and scores tallied.</string>
-    <string name="help_tickettoride_wikipedia_url">https://en.wikipedia.org/wiki/Ticket_to_Ride_(board_game)</string>
+    <string name="help_tickettoride_url">https://www.daysofwonder.com/game/ticket-to-ride/</string>
 
     <string name="app_help_tickettoride_1">For each route length (1 to 6 train cars), tap the cell to enter how many routes of that length each player claimed during the game.</string>
     <string name="app_help_tickettoride_2">Tap "+" under Completed tickets to add a destination ticket the player finished, and pick its printed point value — it will be added to their score.</string>
@@ -273,7 +280,7 @@
     <string name="help_wingspan_objective">Attract birds to your wildlife preserve by playing bird cards, gathering food, and laying eggs. Score the most points across six categories.</string>
     <string name="help_wingspan_scoring">Points come from: Birds played, Bonus cards, End-of-round goals, Eggs on birds, Food on cards, and Tucked cards. Highest total wins.</string>
     <string name="help_wingspan_end">After 4 rounds, players tally all six scoring categories. The game ends in one session.</string>
-    <string name="help_wingspan_wikipedia_url">https://en.wikipedia.org/wiki/Wingspan_(board_game)</string>
+    <string name="help_wingspan_url">https://stonemaiergames.com/games/wingspan/</string>
 
     <string name="app_help_wingspan_1">Tap each cell in a player column to enter their score for each category.</string>
     <string name="app_help_wingspan_2">Once all cells are filled, the game ends and shows the final results.</string>
@@ -286,7 +293,7 @@
     <string name="help_yahtzee_objective">Roll 5 dice up to 3 times per turn and score combinations in 13 categories. Highest total score wins.</string>
     <string name="help_yahtzee_scoring">Upper section: sum of matching dice (1s to 6s). Bonus of 35 pts if upper total ≥ 63. Lower section: Three/Four of a Kind, Full House, Straights, Yahtzee (50 pts), and Chance.</string>
     <string name="help_yahtzee_end">The game ends when all players have filled every category (13 turns each).</string>
-    <string name="help_yahtzee_wikipedia_url">https://en.wikipedia.org/wiki/Yahtzee</string>
+    <string name="help_yahtzee_url">https://en.wikipedia.org/wiki/Yahtzee</string>
 
     <string name="app_help_yahtzee_1">The active player is highlighted — tap their column to navigate between players with 4+.</string>
     <string name="app_help_yahtzee_2">Tap an empty cell to enter a score for the current player. The app then advances to the next player automatically.</string>
@@ -298,7 +305,7 @@
     <string name="help_forestshuffle_objective">Build the most valuable forest by playing trees and placing animals, plants and mushrooms around them.</string>
     <string name="help_forestshuffle_scoring">Trees score according to their species. Every other card scores as written on it, plus 1 pt per card in your cave.</string>
     <string name="help_forestshuffle_end">The game ends as soon as the third Winter card is drawn. Highest total score wins.</string>
-    <string name="help_forestshuffle_wikipedia_url">https://en.wikipedia.org/wiki/Special:Search?search=Forest+Shuffle</string>
+    <string name="help_forestshuffle_url">https://www.lookout-spiele.de/en/games/forrestshuffle.html</string>
     <string name="app_help_forestshuffle_1">For each tree species, tap a cell and pick how many you have: the points are computed. For Silver Firs, also pick the number of cards attached to them. Saplings are the cards played face down as trees.</string>
     <string name="app_help_forestshuffle_2">Trees, fireflies, salamanders, toads, digitalis, hares and bats: pick your quantities, the points are computed. For toads, count only those sharing a spot. Saplings are the cards played face down as trees.</string>
     <string name="app_help_forestshuffle_3">For the other cards, tap "+" and enter the points. Do not enter the species which have their own row again. For butterflies, each "+" adds a collection of different species.</string>

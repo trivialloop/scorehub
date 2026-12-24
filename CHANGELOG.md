@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Delete all the score sheets listed by the current game / player filters
 - Delete all the played games of a game or of a player from the general statistics
 
+### Changed
+- Game help of board games now links to the publisher page when available, instead of Wikipedia
+
 ## [1.22.0]
 
 ### Added
