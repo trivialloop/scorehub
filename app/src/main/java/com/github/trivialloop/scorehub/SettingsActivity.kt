@@ -4,11 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.format.Formatter
 import android.view.MenuItem
-import android.view.View
 import android.view.WindowManager
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -30,6 +28,7 @@ import com.github.trivialloop.scorehub.utils.ScoreSheetPrefs
 import com.github.trivialloop.scorehub.utils.ScreenHelper
 import com.github.trivialloop.scorehub.utils.SupportedLanguages
 import com.github.trivialloop.scorehub.utils.ThemeHelper
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -86,83 +85,54 @@ class SettingsActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = getString(R.string.settings)
         
-        setupLanguageSpinner()
-        setupThemeSpinner()
-        setupKeepScreenOnSwitch()
-        setupSheetLimitSpinner()
-        setupSheetsStorage()
+        setupLanguageRow()
+        setupThemeRow()
+        setupKeepScreenOnRow()
+        setupSheetLimitRow()
+        refreshSheetsSize()
 
         backupRepo = BackupRepository(AppDatabase.getDatabase(this))
-        binding.btnExportBackup.setOnClickListener {
+        binding.rowExportBackup.setOnClickListener {
             val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
             exportLauncher.launch("scorehub-backup-$date.json")
         }
-        binding.btnImportBackup.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
+        binding.rowImportBackup.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
     }
     
-    private fun setupLanguageSpinner() {
-        val languages = SupportedLanguages.ALL.map { getString(it.displayNameResId) }.toTypedArray()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, languages)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerLanguage.adapter = adapter
-
+    private fun setupLanguageRow() {
+        val languages = SupportedLanguages.ALL.map { getString(it.displayNameResId) }
         val currentLanguage = LocaleHelper.getPersistedLocale(this)
-        binding.spinnerLanguage.setSelection(SupportedLanguages.indexOf(currentLanguage))
+        val current = SupportedLanguages.indexOf(currentLanguage)
+        binding.textLanguageValue.text = languages[current]
 
-        binding.spinnerLanguage.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val newLanguage = SupportedLanguages.ALL[position].code
-                if (newLanguage != currentLanguage) {
-                    LocaleHelper.setLocale(this@SettingsActivity, newLanguage)
-                    restartApp()
-                }
+        binding.rowLanguage.setOnClickListener {
+            showChoiceDialog(R.string.language, languages, current) { position ->
+                LocaleHelper.setLocale(this, SupportedLanguages.ALL[position].code)
+                restartApp()
             }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
     }
-    
-    private fun setupThemeSpinner() {
-        val themes = arrayOf(
+
+    private fun setupThemeRow() {
+        val themes = listOf(ThemeHelper.THEME_SYSTEM, ThemeHelper.THEME_LIGHT, ThemeHelper.THEME_DARK)
+        val labels = listOf(
             getString(R.string.theme_system),
             getString(R.string.theme_light),
             getString(R.string.theme_dark)
         )
-        
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, themes)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerTheme.adapter = adapter
-        
-        val currentTheme = ThemeHelper.getPersistedTheme(this)
-        val position = when (currentTheme) {
-            ThemeHelper.THEME_LIGHT -> 1
-            ThemeHelper.THEME_DARK -> 2
-            else -> 0
-        }
-        binding.spinnerTheme.setSelection(position)
-        
-        binding.spinnerTheme.onItemSelectedListener = 
-            object : android.widget.AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: android.widget.AdapterView<*>?,
-                    view: android.view.View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    val newTheme = when (position) {
-                        1 -> ThemeHelper.THEME_LIGHT
-                        2 -> ThemeHelper.THEME_DARK
-                        else -> ThemeHelper.THEME_SYSTEM
-                    }
-                    if (newTheme != currentTheme) {
-                        ThemeHelper.setTheme(this@SettingsActivity, newTheme)
-                    }
-                }
-                
-                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+        val current = themes.indexOf(ThemeHelper.getPersistedTheme(this)).coerceAtLeast(0)
+        binding.textThemeValue.text = labels[current]
+
+        binding.rowTheme.setOnClickListener {
+            showChoiceDialog(R.string.theme, labels, current) { position ->
+                // The activity is not recreated if the appearance does not change: refresh the value
+                ThemeHelper.setTheme(this, themes[position])
+                setupThemeRow()
             }
+        }
     }
 
-    private fun setupKeepScreenOnSwitch() {
+    private fun setupKeepScreenOnRow() {
         binding.switchKeepScreenOn.isChecked = ScreenHelper.isKeepScreenOn(this)
         binding.switchKeepScreenOn.setOnCheckedChangeListener { _, isChecked ->
             ScreenHelper.setKeepScreenOn(this, isChecked)
@@ -170,48 +140,38 @@ class SettingsActivity : AppCompatActivity() {
             if (isChecked) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+        binding.rowKeepScreenOn.setOnClickListener { binding.switchKeepScreenOn.toggle() }
     }
 
-    private fun setupSheetLimitSpinner() {
-        val labels = ScoreSheetPrefs.LIMITS.map { ScoreSheetPrefs.label(this, it) }.toTypedArray()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, labels)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerSheetLimit.adapter = adapter
-        binding.spinnerSheetLimit.setSelection(ScoreSheetPrefs.indexOf(ScoreSheetPrefs.getLimit(this)))
+    private fun setupSheetLimitRow() {
+        val labels = ScoreSheetPrefs.LIMITS.map { ScoreSheetPrefs.label(this, it) }
+        val current = ScoreSheetPrefs.indexOf(ScoreSheetPrefs.getLimit(this))
+        binding.textSheetLimitValue.text = labels[current]
 
-        binding.spinnerSheetLimit.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val newLimit = ScoreSheetPrefs.LIMITS[position]
-                if (newLimit != ScoreSheetPrefs.getLimit(this@SettingsActivity)) {
-                    ScoreSheetPrefs.setLimit(this@SettingsActivity, newLimit)
-                }
+        binding.rowSheetLimit.setOnClickListener {
+            showChoiceDialog(R.string.score_sheets_setting_title, labels, current) { position ->
+                ScoreSheetPrefs.setLimit(this, ScoreSheetPrefs.LIMITS[position])
+                setupSheetLimitRow()
             }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
     }
 
-    private fun setupSheetsStorage() {
-        refreshSheetsSize()
-        binding.btnDeleteAllSheets.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.score_sheets_delete_all)
-                .setMessage(R.string.score_sheets_delete_all_message)
-                .setPositiveButton(R.string.yes) { _, _ ->
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) { ScoreSheetManager.deleteAll(applicationContext) }
-                        refreshSheetsSize()
-                    }
-                }
-                .setNegativeButton(R.string.no, null)
-                .show()
-        }
+    /** Single choice list with radio buttons: picking an item applies it and closes the dialog. */
+    private fun showChoiceDialog(titleResId: Int, labels: List<String>, checked: Int, onPicked: (Int) -> Unit) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(titleResId)
+            .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, position ->
+                dialog.dismiss()
+                if (position != checked) onPicked(position)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun refreshSheetsSize() {
         lifecycleScope.launch {
             val bytes = withContext(Dispatchers.IO) { ScoreSheetManager.totalBytes(applicationContext) }
-            binding.textSheetsSize.text = getString(
-                R.string.score_sheets_size, android.text.format.Formatter.formatShortFileSize(this@SettingsActivity, bytes))
+            binding.textSheetsSize.text = Formatter.formatShortFileSize(this@SettingsActivity, bytes)
         }
     }
 

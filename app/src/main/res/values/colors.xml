@@ -34,4 +34,8 @@
 
     <!-- Shared cell border — used by every game grid -->
     <color name="cell_border">#CCCCCC</color>
+
+    <!-- Settings screen -->
+    <color name="settings_background">#F2F2F2</color>
+    <color name="settings_card_background">#FFFFFF</color>
 </resources>

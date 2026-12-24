@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/settings_background">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
@@ -29,125 +30,186 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ScoreHub.SettingsCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowLanguage"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_language" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/language" />
+
+                    <TextView
+                        android:id="@+id/textLanguageValue"
+                        style="@style/Widget.ScoreHub.SettingsValue" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rowTheme"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_theme" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/theme" />
+
+                    <TextView
+                        android:id="@+id/textThemeValue"
+                        style="@style/Widget.ScoreHub.SettingsValue" />
+                </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ScoreHub.SettingsCard"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowKeepScreenOn"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_screen_on" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/keep_screen_on" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchKeepScreenOn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rowSheetLimit"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_sheet" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/score_sheets_setting_title" />
+
+                    <TextView
+                        android:id="@+id/textSheetLimitValue"
+                        style="@style/Widget.ScoreHub.SettingsValue" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rowSheetsStorage"
+                    style="@style/Widget.ScoreHub.SettingsRow">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_storage" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/score_sheets_space_used" />
+
+                    <TextView
+                        android:id="@+id/textSheetsSize"
+                        style="@style/Widget.ScoreHub.SettingsValue" />
+                </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/language"
-                android:textSize="16sp"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/theme"
-                android:textSize="16sp"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="24dp" />
-
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchKeepScreenOn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/keep_screen_on"
-                android:textSize="16sp"
-                android:layout_marginBottom="4dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/keep_screen_on_hint"
-                android:textSize="13sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginBottom="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/score_sheets_setting_title"
-                android:textSize="16sp"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerSheetLimit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/score_sheets_setting_hint"
-                android:textSize="13sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginBottom="24dp" />
-
-            <TextView
-                android:id="@+id/textSheetsSize"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="13sp"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnDeleteAllSheets"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="@string/score_sheets_delete_all" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/listDivider"
-                android:layout_marginBottom="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="@string/backup_section_title"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ScoreHub.SettingsCard"
+                android:layout_marginTop="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowExportBackup"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_export" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/backup_export" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rowImportBackup"
+                    style="@style/Widget.ScoreHub.SettingsRow"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:clickable="true">
+
+                    <ImageView
+                        style="@style/Widget.ScoreHub.SettingsIcon"
+                        android:src="@drawable/ic_setting_import" />
+
+                    <TextView
+                        style="@style/Widget.ScoreHub.SettingsLabel"
+                        android:text="@string/backup_import" />
+                </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="@string/backup_beta_notice"
-                android:textSize="13sp"
                 android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginBottom="12dp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnExportBackup"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/backup_export" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnImportBackup"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/backup_import" />
+                android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Delete all the played games of a game or of a player from the general statistics
 
 ### Changed
+- Compact settings screen: grouped cards with an icon, a label and the current value on one row;
+  language, theme and score sheets limit are chosen in a radio button dialog
+- "Delete all score sheets" button removed from the settings (use the score sheets screen)
 - Game help of board games now links to the publisher page when available, instead of Wikipedia
 
 ## [1.22.0]

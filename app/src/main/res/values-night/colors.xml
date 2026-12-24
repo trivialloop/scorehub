@@ -21,4 +21,8 @@
     <color name="header_cell_text">#FFFFFF</color>
 
     <color name="cell_border">#555555</color>
+
+    <!-- Settings screen -->
+    <color name="settings_background">#101014</color>
+    <color name="settings_card_background">#1E1E22</color>
 </resources>
