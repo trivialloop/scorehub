@@ -47,6 +47,10 @@ board game night. **Disabled by default** (limit = 0).
     **even when it has no sheet yet**, and the player filter only lists players of that game.
   - Empty message: "disabled" when the feature is off, "none for this game" when opened from a game,
     "none" otherwise.
+  - The toolbar delete button (hidden when the list is empty) removes exactly the listed sheets,
+    after a confirmation that shows their number and the active filters. With a player filter, the
+    whole sheet goes, other players included.
+- Deleting played games from the general statistics does **not** delete their sheets.
 - `ScoreSheetViewerActivity`: browses the filtered list (`EXTRA_SHEET_IDS`). Previous = newer sheet,
   next = older sheet. Delete moves on to the next sheet, or closes when it was the last one.
   `ui/ZoomImageView`: pinch to zoom, drag, double-tap to zoom in / back to the fitted width.

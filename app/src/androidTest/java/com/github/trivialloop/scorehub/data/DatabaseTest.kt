@@ -205,6 +205,36 @@ class DatabaseTest {
         assertEquals(150, worstScore)
     }
 
+    private fun result(game: String, playedAt: Long, playerId: Long) = GameResult(
+        gameType = game, playerId = playerId, playerName = "P$playerId",
+        score = 10, isWinner = false, isDraw = false, playedAt = playedAt
+    )
+
+    @Test
+    fun deleteByGameKeepsOtherGames() = runBlocking {
+        gameResultDao.insertGameResults(listOf(result("flip7", 1, 1), result("skyjo", 2, 1)))
+
+        gameResultDao.deleteByGame("flip7")
+
+        assertEquals(listOf("skyjo"), gameResultDao.getAllResults().map { it.gameType })
+    }
+
+    @Test
+    fun deleteSessionsByPlayerRemovesWholeSessionsOnly() = runBlocking {
+        gameResultDao.insertGameResults(listOf(
+            result("flip7", 1, 1), result("flip7", 1, 2),
+            result("skyjo", 1, 2),   // same timestamp, another game
+            result("flip7", 2, 2)
+        ))
+
+        gameResultDao.deleteSessionsByPlayer(1)
+
+        assertEquals(
+            setOf("skyjo" to 1L, "flip7" to 2L),
+            gameResultDao.getAllResults().map { it.gameType to it.playedAt }.toSet()
+        )
+    }
+
     @Test
     fun updatePlayerNameInResults() = runBlocking {
         val playerId = playerDao.insertPlayer(Player(name = "Alice", color = 0xFF0000))

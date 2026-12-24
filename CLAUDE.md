@@ -335,6 +335,8 @@ Games with an in-play phase (Cribbage, Escoba, Farkle) use a `[−] score [+]` c
 ## Statistics
 
 - For most games, highest score = best. `getBestScoreByPlayer` = MAX. See each game's doc in `docs/games/` for the exception list (currently only **Skyjo**, where lowest score = best and `getBestScoreByPlayer` is inverted).
+- `GeneralStatsActivity` can delete all the games of one game type, or of one player (whole sessions,
+  so the other players of those sessions lose them too). Score sheets are kept.
 - `getCountedGamesPlayedByPlayer` excludes solo games (sessions where `playedAt` appears for only one player).
 
 ---

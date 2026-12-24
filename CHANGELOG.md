@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Delete all the score sheets listed by the current game / player filters
+- Delete all the played games of a game or of a player from the general statistics
+
 ## [1.22.0]
 
 ### Added

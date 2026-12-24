@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +12,8 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -24,7 +27,10 @@ import com.github.trivialloop.scorehub.databinding.ActivityScoreSheetsBinding
 import com.github.trivialloop.scorehub.utils.LocaleHelper
 import com.github.trivialloop.scorehub.utils.ScoreSheetManager
 import com.github.trivialloop.scorehub.utils.ScoreSheetPrefs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 
@@ -41,6 +47,8 @@ class ScoreSheetsActivity : AppCompatActivity() {
     private var playerValues: List<Long?> = listOf(null)
     private var gameFilter: String? = null
     private var playerFilter: Long? = null
+    /** Sheets matching the filters: the ones listed, and the ones the delete button removes. */
+    private var shownItems: List<SheetItem> = emptyList()
     private val fixedGame: String? get() = intent.getStringExtra(EXTRA_GAME_TYPE)
 
     companion object {
@@ -98,6 +106,10 @@ class ScoreSheetsActivity : AppCompatActivity() {
     // Reloaded on resume so a deletion made in the viewer is reflected immediately
     override fun onResume() {
         super.onResume()
+        reload()
+    }
+
+    private fun reload() {
         lifecycleScope.launch {
             val dao = database.scoreSheetDao()
             val all = dao.getAll()
@@ -128,6 +140,8 @@ class ScoreSheetsActivity : AppCompatActivity() {
         val games = if (fixed != null) listOf(fixed)
         else items.map { it.sheet.gameType }.distinct().sortedBy { gameName(it) }
         gameValues = if (fixed != null) games else listOf<String?>(null) + games
+        // The filtered game may have no sheet left after a deletion
+        if (gameFilter !in gameValues) gameFilter = null
         binding.spinnerGameFilter.adapter = spinnerAdapter(
             (if (fixed != null) emptyList() else listOf(getString(R.string.filter_all_games))) +
                 games.map { gameName(it) })
@@ -137,6 +151,7 @@ class ScoreSheetsActivity : AppCompatActivity() {
         val scoped = if (fixed != null) items.filter { it.sheet.gameType == fixed } else items
         val players = scoped.flatMap { it.players }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
         playerValues = listOf<Long?>(null) + players.map { it.first }
+        if (playerFilter !in playerValues) playerFilter = null
         binding.spinnerPlayerFilter.adapter = spinnerAdapter(
             listOf(getString(R.string.filter_all_players)) + players.map { it.second })
         binding.spinnerPlayerFilter.setSelection(playerValues.indexOf(playerFilter).coerceAtLeast(0))
@@ -147,6 +162,8 @@ class ScoreSheetsActivity : AppCompatActivity() {
             (gameFilter == null || item.sheet.gameType == gameFilter) &&
                 (playerFilter == null || item.players.any { it.first == playerFilter })
         }
+        shownItems = shown
+        invalidateOptionsMenu()
         binding.recyclerView.adapter = ScoreSheetAdapter(shown) { sheet ->
             startActivity(Intent(this, ScoreSheetViewerActivity::class.java)
                 .putExtra(ScoreSheetViewerActivity.EXTRA_SHEET_ID, sheet.id)
@@ -172,8 +189,60 @@ class ScoreSheetsActivity : AppCompatActivity() {
         override fun onNothingSelected(parent: AdapterView<*>?) {}
     }
 
+    /** Asks before deleting the listed sheets, spelling out the active filters. */
+    private fun confirmDeleteShown() {
+        val targets = shownItems.map { it.sheet }
+        if (targets.isEmpty()) return
+
+        val gameLabel = gameFilter?.let { gameName(it) } ?: getString(R.string.filter_all_games)
+        val playerLabel = playerFilter?.let { id ->
+            shownItems.flatMap { it.players }.firstOrNull { it.first == id }?.second
+        } ?: getString(R.string.filter_all_players)
+
+        val message = listOfNotNull(
+            resources.getQuantityString(R.plurals.score_sheets_delete_shown_message, targets.size, targets.size),
+            getString(R.string.score_sheets_delete_filters, gameLabel, playerLabel),
+            // A sheet is a picture of the whole grid: the other players' columns go with it
+            if (playerFilter != null) getString(R.string.score_sheets_delete_shared_note) else null,
+            getString(R.string.score_sheets_delete_stats_note)
+        ).joinToString("\n\n")
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.score_sheets_delete_shown)
+            .setMessage(message)
+            .setPositiveButton(R.string.yes) { _, _ -> deleteSheets(targets) }
+            .setNegativeButton(R.string.no, null)
+            .show()
+    }
+
+    private fun deleteSheets(sheets: List<ScoreSheet>) {
+        lifecycleScope.launch {
+            // NonCancellable: leaving the screen must not stop halfway through
+            withContext(Dispatchers.IO + NonCancellable) {
+                sheets.forEach { ScoreSheetManager.delete(applicationContext, it) }
+            }
+            Toast.makeText(
+                this@ScoreSheetsActivity,
+                resources.getQuantityString(R.plurals.score_sheets_deleted_count, sheets.size, sheets.size),
+                Toast.LENGTH_SHORT
+            ).show()
+            reload()
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_score_sheets, menu)
+        return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.action_delete_shown_sheets).isVisible = shownItems.isNotEmpty()
+        return super.onPrepareOptionsMenu(menu)
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
         android.R.id.home -> { finish(); true }
+        R.id.action_delete_shown_sheets -> { confirmDeleteShown(); true }
         else -> super.onOptionsItemSelected(item)
     }
 }
