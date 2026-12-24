@@ -18,13 +18,16 @@ import com.github.trivialloop.scorehub.R
  * Centralised help content for all games.
  *
  * Every game provides:
- *  - [GameHelp] for the Player Selection screen (rules summary + Wikipedia link)
+ *  - [GameHelp] for the Player Selection screen (rules summary + external link)
  *  - [AppHelp] for the Game screen (how to use the app for that game)
  *
- * Wikipedia URLs are stored in string resources so that each locale can define
- * a different URL. If a localized Wikipedia article does not exist, simply use
- * the same URL in both `values/strings.xml` and `values-fr/strings.xml`.
- * Naming convention: `help_<game>_wikipedia_url`
+ * Game links are stored in `strings_help.xml` so that each locale can define
+ * a different URL. Naming convention: `help_<game>_url`. Each locale holds the
+ * best link available for its language:
+ *  - Board games: publisher page in that language, else publisher page in English,
+ *    else Wikipedia (that language, then English, then any other language).
+ *  - Dice and card games (including Tarot): Wikipedia in that language, then
+ *    English, then any other language.
  */
 object HelpDialogs {
 
@@ -35,7 +38,7 @@ object HelpDialogs {
         val objective: String,
         val scoring: String,
         val endCondition: String,
-        val wikipediaUrl: String
+        val url: String
     )
 
     data class AppHelp(
@@ -51,7 +54,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_akropolis_objective),
             scoring      = context.getString(R.string.help_akropolis_scoring),
             endCondition = context.getString(R.string.help_akropolis_end),
-            wikipediaUrl = context.getString(R.string.help_akropolis_wikipedia_url)
+            url          = context.getString(R.string.help_akropolis_url)
         )
 
         "belote" -> GameHelp(
@@ -59,7 +62,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_belote_objective),
             scoring      = context.getString(R.string.help_belote_scoring),
             endCondition = context.getString(R.string.help_belote_end),
-            wikipediaUrl = context.getString(R.string.help_belote_wikipedia_url)
+            url          = context.getString(R.string.help_belote_url)
         )
 
         "cactus" -> GameHelp(
@@ -67,7 +70,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_cactus_objective),
             scoring      = context.getString(R.string.help_cactus_scoring),
             endCondition = context.getString(R.string.help_cactus_end),
-            wikipediaUrl = context.getString(R.string.help_cactus_wikipedia_url)
+            url          = context.getString(R.string.help_cactus_url)
         )
 
         "cribbage" -> GameHelp(
@@ -75,7 +78,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_cribbage_objective),
             scoring      = context.getString(R.string.help_cribbage_scoring),
             endCondition = context.getString(R.string.help_cribbage_end),
-            wikipediaUrl = context.getString(R.string.help_cribbage_wikipedia_url)
+            url          = context.getString(R.string.help_cribbage_url)
         )
 
         "escoba" -> GameHelp(
@@ -83,7 +86,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_escoba_objective),
             scoring      = context.getString(R.string.help_escoba_scoring),
             endCondition = context.getString(R.string.help_escoba_end),
-            wikipediaUrl = context.getString(R.string.help_escoba_wikipedia_url)
+            url          = context.getString(R.string.help_escoba_url)
         )
 
         "farkle" -> GameHelp(
@@ -91,7 +94,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_farkle_objective),
             scoring      = context.getString(R.string.help_farkle_scoring),
             endCondition = context.getString(R.string.help_farkle_end),
-            wikipediaUrl = context.getString(R.string.help_farkle_wikipedia_url)
+            url          = context.getString(R.string.help_farkle_url)
         )
 
         "flip7" -> GameHelp(
@@ -99,7 +102,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_flip7_objective),
             scoring      = context.getString(R.string.help_flip7_scoring),
             endCondition = context.getString(R.string.help_flip7_end),
-            wikipediaUrl = context.getString(R.string.help_flip7_wikipedia_url)
+            url          = context.getString(R.string.help_flip7_url)
         )
 
         "hanginggardens" -> GameHelp(
@@ -107,7 +110,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_hanginggardens_objective),
             scoring      = context.getString(R.string.help_hanginggardens_scoring),
             endCondition = context.getString(R.string.help_hanginggardens_end),
-            wikipediaUrl = context.getString(R.string.help_hanginggardens_wikipedia_url)
+            url          = context.getString(R.string.help_hanginggardens_url)
         )
 
         "forest_shuffle" -> GameHelp(
@@ -115,14 +118,14 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_forestshuffle_objective),
             scoring      = context.getString(R.string.help_forestshuffle_scoring),
             endCondition = context.getString(R.string.help_forestshuffle_end),
-            wikipediaUrl = context.getString(R.string.help_forestshuffle_wikipedia_url)
+            url          = context.getString(R.string.help_forestshuffle_url)
         )
         "harmonies" -> GameHelp(
             players      = context.getString(R.string.help_harmonies_players),
             objective    = context.getString(R.string.help_harmonies_objective),
             scoring      = context.getString(R.string.help_harmonies_scoring),
             endCondition = context.getString(R.string.help_harmonies_end),
-            wikipediaUrl = context.getString(R.string.help_harmonies_wikipedia_url)
+            url          = context.getString(R.string.help_harmonies_url)
         )
 
         "ligretto" -> GameHelp(
@@ -130,7 +133,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_ligretto_objective),
             scoring      = context.getString(R.string.help_ligretto_scoring),
             endCondition = context.getString(R.string.help_ligretto_end),
-            wikipediaUrl = context.getString(R.string.help_ligretto_wikipedia_url)
+            url          = context.getString(R.string.help_ligretto_url)
         )
 
         "oh_hell" -> GameHelp(
@@ -138,7 +141,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_ohhell_objective),
             scoring      = context.getString(R.string.help_ohhell_scoring),
             endCondition = context.getString(R.string.help_ohhell_end),
-            wikipediaUrl = context.getString(R.string.help_ohhell_wikipedia_url)
+            url          = context.getString(R.string.help_ohhell_url)
         )
 
         "qwixx" -> GameHelp(
@@ -146,7 +149,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_qwixx_objective),
             scoring      = context.getString(R.string.help_qwixx_scoring),
             endCondition = context.getString(R.string.help_qwixx_end),
-            wikipediaUrl = context.getString(R.string.help_qwixx_wikipedia_url)
+            url          = context.getString(R.string.help_qwixx_url)
         )
 
         "scrabble" -> GameHelp(
@@ -154,7 +157,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_scrabble_objective),
             scoring      = context.getString(R.string.help_scrabble_scoring),
             endCondition = context.getString(R.string.help_scrabble_end),
-            wikipediaUrl = context.getString(R.string.help_scrabble_wikipedia_url)
+            url          = context.getString(R.string.help_scrabble_url)
         )
 
         "sevenwonders" -> GameHelp(
@@ -162,7 +165,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_sevenwonders_objective),
             scoring      = context.getString(R.string.help_sevenwonders_scoring),
             endCondition = context.getString(R.string.help_sevenwonders_end),
-            wikipediaUrl = context.getString(R.string.help_sevenwonders_wikipedia_url)
+            url          = context.getString(R.string.help_sevenwonders_url)
         )
 
         "skyjo" -> GameHelp(
@@ -170,7 +173,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_skyjo_objective),
             scoring      = context.getString(R.string.help_skyjo_scoring),
             endCondition = context.getString(R.string.help_skyjo_end),
-            wikipediaUrl = context.getString(R.string.help_skyjo_wikipedia_url)
+            url          = context.getString(R.string.help_skyjo_url)
         )
 
         "tarot" -> GameHelp(
@@ -178,7 +181,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_tarot_objective),
             scoring      = context.getString(R.string.help_tarot_scoring),
             endCondition = context.getString(R.string.help_tarot_end),
-            wikipediaUrl = context.getString(R.string.help_tarot_wikipedia_url)
+            url          = context.getString(R.string.help_tarot_url)
         )
 
         "ticket_to_ride" -> GameHelp(
@@ -186,7 +189,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_tickettoride_objective),
             scoring      = context.getString(R.string.help_tickettoride_scoring),
             endCondition = context.getString(R.string.help_tickettoride_end),
-            wikipediaUrl = context.getString(R.string.help_tickettoride_wikipedia_url)
+            url          = context.getString(R.string.help_tickettoride_url)
         )
 
         "wingspan" -> GameHelp(
@@ -194,7 +197,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_wingspan_objective),
             scoring      = context.getString(R.string.help_wingspan_scoring),
             endCondition = context.getString(R.string.help_wingspan_end),
-            wikipediaUrl = context.getString(R.string.help_wingspan_wikipedia_url)
+            url          = context.getString(R.string.help_wingspan_url)
         )
 
         "yahtzee" -> GameHelp(
@@ -202,7 +205,7 @@ object HelpDialogs {
             objective    = context.getString(R.string.help_yahtzee_objective),
             scoring      = context.getString(R.string.help_yahtzee_scoring),
             endCondition = context.getString(R.string.help_yahtzee_end),
-            wikipediaUrl = context.getString(R.string.help_yahtzee_wikipedia_url)
+            url          = context.getString(R.string.help_yahtzee_url)
         )
 
         else -> null
@@ -353,7 +356,7 @@ object HelpDialogs {
 
     /**
      * Shows the game rules dialog (player selection screen).
-     * The Wikipedia URL is resolved automatically from the current locale's string resources.
+     * The game link is resolved automatically from the current locale's string resources.
      */
     fun showGameHelp(context: Context, gameType: String) {
         val help = getGameHelp(gameType, context) ?: return
@@ -364,7 +367,7 @@ object HelpDialogs {
         addSection(context, container, context.getString(R.string.help_label_objective), help.objective)
         addSection(context, container, context.getString(R.string.help_label_scoring), help.scoring)
         addSection(context, container, context.getString(R.string.help_label_end), help.endCondition)
-        addWikiLink(context, container, help.wikipediaUrl)
+        addGameLink(context, container, help.url)
 
         AlertDialog.Builder(context)
             .setTitle(context.getString(R.string.help_game_title))
@@ -465,11 +468,11 @@ object HelpDialogs {
         parent.addView(row)
     }
 
-    private fun addWikiLink(context: Context, parent: LinearLayout, url: String) {
+    private fun addGameLink(context: Context, parent: LinearLayout, url: String) {
         val density = context.resources.displayMetrics.density
         val marginPx = (12 * density).toInt()
 
-        val linkLabel = context.getString(R.string.help_wikipedia_link)
+        val linkLabel = context.getString(R.string.help_game_link)
         val spannable = SpannableString(linkLabel)
         val clickable = object : ClickableSpan() {
             override fun onClick(widget: View) {

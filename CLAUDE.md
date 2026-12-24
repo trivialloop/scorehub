@@ -470,8 +470,8 @@ The main screen reads its game list from a **central registry** — no change to
   - `objective` — one-sentence summary of the game goal
   - `scoring` — how points are counted
   - `endCondition` — what triggers the end of the game
-  - `wikipediaUrl` — Wikipedia URL for the game (resolved per-locale via string resources)
+  - `url` — external link for the game (resolved per-locale via string resources). Priority for board games: publisher page in the locale's language, then publisher page in English, then Wikipedia (locale's language, English, any other). Dice and card games (including Tarot): Wikipedia only, in the same language order
 - In `getAppHelp()`: add an `AppHelp` entry with 3–4 concise steps explaining how to use the ScoreHub interface for that game (e.g. how to pick the finisher, how to enter scores, when the game ends in the app).
 - Add the corresponding strings in both `values/strings_help.xml` and `values-fr/strings_help.xml` following the naming convention:
-  - Game rules: `help_<game>_players`, `help_<game>_objective`, `help_<game>_scoring`, `help_<game>_end`, `help_<game>_wikipedia_url`
+  - Game rules: `help_<game>_players`, `help_<game>_objective`, `help_<game>_scoring`, `help_<game>_end`, `help_<game>_url`
   - App usage: `app_help_<game>_1` through `app_help_<game>_N`
