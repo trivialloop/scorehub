@@ -231,9 +231,4 @@ object ScoreSheetManager {
         fileOf(context, sheet).delete()
         AppDatabase.getDatabase(context).scoreSheetDao().deleteById(sheet.id)
     }
-
-    suspend fun deleteAll(context: Context) {
-        AppDatabase.getDatabase(context).scoreSheetDao().deleteAll()
-        sheetsDir(context).listFiles()?.forEach { it.delete() }
-    }
 }

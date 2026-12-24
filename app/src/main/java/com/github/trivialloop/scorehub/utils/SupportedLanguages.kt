@@ -5,7 +5,7 @@ package com.github.trivialloop.scorehub.utils
  *
  * Update this list whenever a new `values-XX` folder is added (e.g. once
  * Weblate provides a complete-enough `values-de`). This is the single
- * source of truth used by SettingsActivity's language spinner and by
+ * source of truth used by SettingsActivity's language dialog and by
  * LocaleHelper, instead of hardcoding "en"/"fr" in multiple places.
  */
 object SupportedLanguages {

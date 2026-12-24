@@ -11,7 +11,6 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="keep_screen_on">Keep screen on</string>
-    <string name="keep_screen_on_hint">Prevents the screen from turning off and locking while ScoreHub is open.</string>
 
     <!-- Backup -->
     <string name="backup_section_title">Backup (beta)</string>

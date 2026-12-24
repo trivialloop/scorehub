@@ -37,7 +37,8 @@ board game night. **Disabled by default** (limit = 0).
   unlimited` (`ScoreSheetPrefs.LIMITS`), stored in the `settings` prefs.
 - The limit is **per game**. After each save, the oldest sheets of that game above the limit are
   deleted (`prune`). Lowering the limit therefore takes effect when the next game of that game is saved.
-- Settings also show the space used and a "Delete all score sheets" button.
+- Settings also show the space used. Sheets are deleted from the list screen (with no filter, the
+  delete button removes all of them).
 
 ## Screens
 

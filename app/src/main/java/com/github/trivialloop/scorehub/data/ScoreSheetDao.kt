@@ -26,7 +26,4 @@ interface ScoreSheetDao {
 
     @Query("DELETE FROM score_sheets WHERE id = :id")
     suspend fun deleteById(id: Long)
-
-    @Query("DELETE FROM score_sheets")
-    suspend fun deleteAll()
 }
