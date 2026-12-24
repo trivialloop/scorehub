@@ -1,13 +1,4 @@
 ### Ajout
-- Ajout du jeu Forêt mixte
-
-### Correction
-- Corrige ligne vide dans la feuille de score
-- Corrige screenshot pour les feuilles de score
-
-
-
-### Ajout
 - Ajout la suppression des feuilles de jeux
 - Ajout la suppression des scores de jeux
 
